@@ -5,6 +5,7 @@
 // and JS for https://articles.edgarasneverdauskas.com, served by GitHub Pages from /docs.
 // Links inside the site are relative; canonical, og:url, og:image and the sitemap are absolute.
 // No dependencies. The source folders are only read, never written.
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import os from 'node:os';
@@ -1218,17 +1219,45 @@ function syncProjectArticle(a, body, md, kitData) {
   console.log(`synced ${a.project}/article/ -> ${out}`);
 }
 
+/* When each story was added to this site: the commit that first added its page, from git. A story
+   not committed yet is dated today, since this build is what adds it. The home page sorts by this
+   date, newest first, and each card says it, so the order is never a mystery. */
+function addedDates() {
+  const out = {}; let day = '';
+  try {
+    const log = execFileSync('git', ['log', '--diff-filter=A', '--format=%cs', '--name-only', '--', 'docs/*/index.html'], { encoding: 'utf8' });
+    for (const line of log.split('\n')) {
+      if (/^\d{4}-\d{2}-\d{2}$/.test(line)) day = line;
+      else { const m = /^docs\/([^/]+)\/index\.html$/.exec(line); if (m) out[m[1]] = day; } // later lines are older: the last wins
+    }
+  } catch { /* no git here: every story is dated today */ }
+  return out;
+}
+function today() { return new Date().toISOString().slice(0, 10); }
+function dayLabel(d) { return new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }); }
+
+/* The search and sort that sit in the middle of a home page's header, and only there: a story's
+   own page has none. site.js does the work; without it the cards stay as built, newest first. */
+function finderHtml(what) {
+  return `<div class="finder" role="search" hidden>
+    <input type="search" id="find" placeholder="Search ${what}" aria-label="Search ${what}" autocomplete="off" spellcheck="false">
+    <select id="sort" aria-label="Order"><option value="new">Newest first</option><option value="old">Oldest first</option></select>
+  </div>`;
+}
+
 function indexPage(list) {
+  const added = addedDates();
+  list = list.map((a, i) => ({ ...a, added: added[a.slug] || today(), i })).sort((x, y) => (y.added > x.added) - (y.added < x.added) || x.i - y.i);
   /* Eleven covers at about 420 KB each is four and a half megabytes, and every one of them was
      asked for at once: the page showed eleven black rectangles for several seconds and looked
      broken. Only the first is wanted before you scroll, so the rest wait until they are near. */
-  const cards = list.map((a, i) => `<article class="card" data-accent="${a.slug}">
+  const cards = list.map((a, i) => `<article class="card" data-accent="${a.slug}" data-added="${a.added}" data-order="${a.i}">
       <div class="frame"><img src="${a.slug}/${a.cover.file}" alt="${attr(a.cover.alt)}" width="${a.cover.w}" height="${a.cover.h}" decoding="async"${i === 0 ? " fetchpriority=\"high\"" : " loading=\"lazy\""}></div>
       <div class="card-body">
         <p class="kicker">${esc(a.kicker)}</p>
         <h2><a class="card-link" href="${a.slug}/">${esc(a.title)}</a></h2>
         <p class="sub">${esc(a.subtitle)}</p>
-        <p class="meta">${a.minutes} min read</p>
+        <p class="meta">${a.minutes} min read · <time datetime="${a.added}" title="When it was added to this site">${dayLabel(a.added)}</time></p>
         <p class="links"><a href="${a.slug}/">Read the article<span aria-hidden="true"> →</span></a></p>
         <p class="elsewhere">${a.medium || a.linkedin ? `<span class="grp"><span class="also-label">Also on</span>${a.medium ? ext(a.medium, 'Medium') : ''}${a.linkedin ? ext(a.linkedin, 'LinkedIn') : ''}</span>` : ''}${a.project ? `<span class="grp"><span class="also-label">Project</span>${ext(a.project, esc(hostOf(a.project)))}</span>` : ''}</p>
       </div>
@@ -1245,6 +1274,7 @@ function indexPage(list) {
        printing it again beside a logo that already says it was the third time on one screen. The
        accessible name carries it, because a logo is a picture to anything that cannot see it. -->
   <nav aria-label="Site"><a class="home" href="${HOME_URL}" aria-label="${attr(AUTHOR)} — the portfolio">${markSvg()}</a></nav>
+  ${finderHtml('articles')}
   <div class="head-end"><a class="head-link" href="${POSTS_URL}/">Posts</a>${themeSwitchHtml()}</div>
 </header>
 <main class="index" id="main" tabindex="-1">
@@ -1253,6 +1283,7 @@ function indexPage(list) {
     <h1>Articles</h1>
     <p class="dek">Build stories, counted from the logs.</p>
   </header>
+  <p class="find-status" id="find-status" role="status" aria-live="polite" hidden></p>
   <div class="cards">
     ${cards}
   </div>

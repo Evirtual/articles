@@ -1,6 +1,6 @@
 # Seven games in a week, and what the numbers say
 
-*A slot, blackjack, poker, scratch tickets, Sudoku, an escape game and a match-three puzzle, built by Claude Code in one week while I directed and played. This tab is the numbers behind them, counted from git, CI and the session logs.*
+*A slot, blackjack, poker, scratch tickets, Sudoku, an escape game and a match-three puzzle, built by Claude Code in one week while I directed and played. The numbers behind them, counted from git, CI and the session logs.*
 
 ## What this tab is
 
