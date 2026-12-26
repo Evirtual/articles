@@ -1,0 +1,8 @@
+Poker against robots that "should not be stupid".
+
+Velvet River: poker, one of seven free browser games Claude Code built in a week while I directed and played.
+
+Each robot has a style, a skill level and a face that shows a mood. A test plays 2,400 hands and fails unless experts beat regulars and regulars beat beginners, and another checks that no robot peeks at cards it shouldn't see.
+
+Play it free: https://velvetriver.edgarasneverdauskas.com
+The story, with a tour of the screens: https://articles.edgarasneverdauskas.com/arcade-velvet-river/

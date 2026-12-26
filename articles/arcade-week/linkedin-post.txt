@@ -1,0 +1,15 @@
+Seven browser games in one week: a slot, blackjack, poker, scratch tickets, Sudoku, an escape game and a match-three puzzle. Claude Code built them while I played them on my phone and said what felt off.
+
+The ideas are ordinary, the kind people have made for decades. What surprised me was everything in between: how fast one sentence became a game I could play, how much was checked before I ever saw it, and how much carried on while I slept.
+
+A few numbers from the week:
+• 479 commits to the games
+• 776 tests every deploy has to pass; 20 of 284 test runs failed, and none of those went live
+• 487 messages from me, 16,638 tool calls by Claude
+
+I wrote it up five ways, as tabs on one page: the short story, how it was built, common questions, what directing meant, and the numbers.
+
+What would you have built first?
+
+Play them free: https://arcade.edgarasneverdauskas.com
+The whole story: https://articles.edgarasneverdauskas.com/arcade-week/
