@@ -50,7 +50,7 @@ const ALL_ARTICLES = [
   },
   {
     slug: 'arcade-week',
-    // the arcade story: seven browser games in a week. A draft until Edgaras publishes it.
+    // the arcade story: seven browser games in a week
     dir: path.join(here, 'articles', 'arcade-week'),
     sourceHtml: 'source.html',
     medium: '',
@@ -62,7 +62,7 @@ const ALL_ARTICLES = [
     theme: 'index',
     closeNote: false,
     fontsLink: '',
-    draft: true,
+    // listed since 26 December 2026; it was a draft while it was written
     labels: { 'agents-1400.png': 'How the work moved' },
     // the same week told five ways, as tabs on one page; article.md is the numbers version
     versions: [
@@ -93,7 +93,7 @@ const ALL_ARTICLES = [
     theme: 'index',
     closeNote: false,
     fontsLink: '',
-    draft: true,
+    // listed with the main story since 26 December 2026
   })),
   {
     slug: 'css-3d-lab-shapes',
