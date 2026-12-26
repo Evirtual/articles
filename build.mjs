@@ -201,7 +201,7 @@ const ALL_ARTICLES = [
     ['ampuno', 'ampuno-article', 'https://ampuno.com', '56 days · 86 commits'],
     ['bitcoin-analytics', 'bitcoin-analytics-article', 'https://bitcoin.edgarasneverdauskas.com', '12 days · 116 commits'],
     ['social-blockchain-network', 'social-blockchain-network-article', 'https://social.edgarasneverdauskas.com', '42 days · 352 commits'],
-    ['atunicorn', 'atunicorn-article', 'https://atunicorn.io', 'Since 2021 · 369 commits'],
+    ['atunicorn', 'atunicorn-article', 'https://unicorn.edgarasneverdauskas.com', 'Since 2021 · 369 commits'],
   ].map(([slug, dir, project, kicker = 'Counted from the logs']) => ({
     slug,
     dir: path.join(desktop, dir),
