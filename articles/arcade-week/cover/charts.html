@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<!-- The arcade-week story's diagrams, drawn 1000 px wide with large type so they still read on a
+     phone, where the page shows them about 340 px wide. One section per #hash; render.mjs shoots each.
+     All numbers are the article's own, counted to Sat 26 Dec 2026 10:00 UTC+7. -->
+<style>
+@font-face{font-family:'DM Sans';src:url(../../../docs/assets/fonts/dm-sans-latin.woff2) format('woff2');font-weight:100 1000}
+*{box-sizing:border-box;margin:0}
+html,body{background:#12131a;color:#ecebf5;font-family:'DM Sans',system-ui,sans-serif;overflow:hidden}
+section{display:none;width:1000px;padding:28px 28px 20px}
+section:target{display:block}
+.k{font-size:26px;letter-spacing:.12em;text-transform:uppercase;color:#aeabff;font-weight:700}
+h1{font-size:54px;line-height:1.1;margin-top:12px;font-weight:800;letter-spacing:-.01em}
+.src{margin-top:40px;font-size:26px;line-height:1.35;color:#a3a2b8}
+/* games */
+.phones{display:flex;flex-wrap:wrap;justify-content:center;gap:28px 24px}
+#games{width:1960px}#games .phones{flex-wrap:nowrap;gap:22px}#games .phones figure{width:calc((100% - 132px)/7)}#games .phones figcaption{font-size:30px;white-space:nowrap}.phones figure{width:calc((100% - 72px)/4)}
+.phones figure{text-align:center}
+.phones img{width:100%;aspect-ratio:562/1218;object-fit:cover;border-radius:22px;border:3px solid #2c2d3a;display:block}
+.phones figcaption{font-size:28px;font-weight:700;margin-top:12px}
+.phones .note{display:flex;align-items:center;justify-content:center;font-size:30px;line-height:1.3;color:#a3a2b8;text-align:center;padding:0 10px}
+/* stages */
+.stage{margin-top:34px}
+.stage .t{display:flex;justify-content:space-between;align-items:baseline;font-size:34px;font-weight:800}
+.stage .t span{font-size:28px;font-weight:500;color:#b9b8cc}
+.track{position:relative;height:40px;margin-top:10px;background:#1d1e29;border-radius:10px}
+.track i{position:absolute;top:0;bottom:0;right:0;border-radius:10px}
+.days{position:relative;height:40px;margin-top:22px;font-size:26px;color:#a3a2b8}
+.days span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+/* tests */
+.big{display:flex;height:120px;margin-top:40px;border-radius:14px;overflow:hidden;font-weight:800;font-size:40px;color:#12131a}
+.big div{display:flex;align-items:center;justify-content:center}
+.why{margin-top:36px;display:grid;grid-template-columns:110px 1fr;gap:18px 22px;align-items:center}
+.why b{height:84px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:44px;color:#12131a}
+.why p{font-size:32px;line-height:1.25}
+.why p small{display:block;font-size:26px;color:#b9b8cc;margin-top:4px}
+/* per game */
+.legend{display:flex;gap:36px;margin-top:30px;font-size:28px;color:#c9c8da}
+.legend i{display:inline-block;width:26px;height:26px;border-radius:6px;vertical-align:-3px;margin-right:10px}
+.g{margin-top:22px;display:grid;grid-template-columns:300px 1fr;gap:0 20px;align-items:center}
+.g .n{font-size:30px;font-weight:800;line-height:1.15}
+.g .bars{display:grid;gap:6px}
+.hb{height:36px;border-radius:8px;display:flex;align-items:center;padding-left:12px;font-size:26px;font-weight:800;color:#12131a;white-space:nowrap;min-width:120px}
+.sep{margin-top:34px;border-top:2px solid #2c2d3a}
+.grey .n{color:#b9b8cc}
+/* agents */
+.me{margin:36px auto 0;width:420px;text-align:center;background:#2a2850;border:2px solid #aeabff;border-radius:18px;padding:18px}
+.me b{display:block;font-size:36px}.me span{font-size:26px;color:#c9c8da}
+.arrow{width:4px;height:44px;margin:0 auto;background:#5b5a75;position:relative}
+.arrow:after{content:'';position:absolute;bottom:-10px;left:-9px;border:11px solid transparent;border-top:12px solid #5b5a75}
+.lbl2{text-align:center;font-size:26px;color:#c9c8da;margin:6px 0}
+.chats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.chats div{background:#1d1e29;border:2px solid #3a3b4f;border-radius:14px;padding:14px 10px;text-align:center;font-size:27px;font-weight:700}
+.chats div.k2{border-color:#7ee0b5}
+.talk{margin-top:16px;display:flex;gap:14px}
+.talk div{flex:1;background:#16241f;border:2px solid #7ee0b5;border-radius:14px;padding:14px;text-align:center;font-size:26px;line-height:1.25}
+.talk b{display:block;font-size:40px}
+.helpers{margin-top:8px;background:#2a2417;border:2px solid #ffcf5c;border-radius:16px;padding:18px 22px;font-size:26px;line-height:1.3}
+.helpers b{font-size:40px}.dots{margin-top:10px;display:flex;flex-wrap:wrap;gap:7px}.dots i{width:18px;height:18px;border-radius:50%;background:#ffcf5c}
+.tools{margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tools div{background:#1d1e29;border-radius:14px;padding:14px 18px;font-size:26px;color:#c9c8da;line-height:1.2}.tools b{display:block;font-size:40px;color:#ecebf5}
+.gcard{display:grid;grid-template-columns:300px 1fr;gap:44px;align-items:center}.gcard img{width:300px;aspect-ratio:562/1218;object-fit:cover;border-radius:22px;border:3px solid #2c2d3a;display:block}.gcard .k{font-size:22px;letter-spacing:.14em;text-transform:uppercase;color:#a99bff;font-weight:700}.gcard h2{font-size:64px;line-height:1.05;margin:10px 0 18px;font-weight:800}.gcard p{font-size:32px;line-height:1.35;color:#d6d5e6}.gcard .u{font-size:24px;color:#8e8da5;margin-top:22px}.gpair{display:grid;grid-template-columns:230px 230px 1fr;gap:28px;align-items:center}.gpair img{width:230px;aspect-ratio:562/1218;object-fit:cover;border-radius:20px;border:3px solid #2c2d3a;display:block}.gpair .cap{font-size:22px;font-weight:700;text-align:center;margin-top:10px}.gpair .k{font-size:22px;letter-spacing:.14em;text-transform:uppercase;color:#a99bff;font-weight:700}.gpair h2{font-size:48px;line-height:1.1;margin:10px 0 16px;font-weight:800}.gpair p{font-size:28px;line-height:1.35;color:#d6d5e6}.gc{display:grid;grid-template-columns:300px 1fr;gap:56px;align-items:center;padding:44px 56px;border-radius:28px;background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--c) 55%,#12131a) 0%,color-mix(in srgb,var(--c) 18%,#12131a) 55%,#191a24 100%);border:2px solid color-mix(in srgb,var(--c) 45%,transparent)}.gc img{width:300px;aspect-ratio:562/1218;object-fit:cover;border-radius:24px;border:3px solid rgb(255 255 255 / .18);box-shadow:0 24px 60px rgb(0 0 0 / .55);display:block}.gc .k{font-size:24px;letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--c) 60%,#fff);font-weight:700}.gc h2{font-size:72px;line-height:1.02;margin:12px 0 22px;font-weight:800;color:#fff}.gc .u{font-size:26px;color:rgb(255 255 255 / .7)}</style></head><body>
+
+<section id="g-chime" style="padding:0"><div class="gc" style="--c:#e0a526"><img src="shots/chime-rush-40-phone.png"><div><div class="k">Slot · 40 lines</div><h2>Chime Rush 40</h2><div class="u">chimerush40.edgarasneverdauskas.com</div></div></div></section>
+<section id="g-nightcap" style="padding:0"><div class="gc" style="--c:#3f7be0"><img src="shots/nightcap-phone.png"><div><div class="k">Blackjack</div><h2>Nightcap</h2><div class="u">nightcap.edgarasneverdauskas.com</div></div></div></section>
+<section id="g-velvet" style="padding:0"><div class="gc" style="--c:#c0396b"><img src="shots/velvet-river-games-phone.png"><div><div class="k">Poker</div><h2>Velvet River</h2><div class="u">velvetriver.edgarasneverdauskas.com</div></div></div></section>
+<section id="g-lucky" style="padding:0"><div class="gc" style="--c:#25b3a2"><img src="shots/lucky-foil-phone.png"><div><div class="k">Scratch tickets</div><h2>Lucky Foil</h2><div class="u">luckyfoil.edgarasneverdauskas.com</div></div></div></section>
+<section id="g-jade" style="padding:0"><div class="gc" style="--c:#2fa36e"><img src="shots/jade-lattice-phone.png"><div><div class="k">Sudoku</div><h2>Jade Lattice</h2><div class="u">jadelattice.edgarasneverdauskas.com</div></div></div></section>
+<section id="g-lilac" style="padding:0"><div class="gc" style="--c:#9b7bff"><img src="shots/lilac-lantern-phone.png"><div><div class="k">Escape game</div><h2>Lilac Lantern</h2><div class="u">lilaclantern.edgarasneverdauskas.com</div></div></div></section>
+<section id="g-pebble" style="padding:0"><div class="gc" style="--c:#f0875a"><img src="shots/pebble-tide-phone.png"><div><div class="k">Match-three</div><h2>Pebble Tide</h2><div class="u">pebbletide.edgarasneverdauskas.com</div></div></div></section>
+<section id="games">
+    <div class="phones">
+    <figure><img src="shots/chime-rush-40-phone.png"><figcaption>Chime Rush 40</figcaption></figure>
+    <figure><img src="shots/nightcap-phone.png"><figcaption>Nightcap</figcaption></figure>
+    <figure><img src="shots/velvet-river-games-phone.png"><figcaption>Velvet River</figcaption></figure>
+    <figure><img src="shots/lucky-foil-phone.png"><figcaption>Lucky Foil</figcaption></figure>
+    <figure><img src="shots/jade-lattice-phone.png"><figcaption>Jade Lattice</figcaption></figure>
+    <figure><img src="shots/lilac-lantern-phone.png"><figcaption>Lilac Lantern</figcaption></figure>
+    <figure><img src="shots/pebble-tide-phone.png"><figcaption>Pebble Tide</figcaption></figure>
+  </div>
+</section>
+
+<section id="stages">
+  <h1>Each stage began on top of the last. All five were still going at the cut-off.</h1>
+  <div id="st"></div>
+  <div class="days" id="days"></div>
+  <p class="src">Start times from git and the session logs, UTC+7. The cut-off is Saturday 26 December, 10:00.</p>
+</section>
+
+<section id="tests">
+  <div class="k">The deploy gate</div>
+  <h1>284 test runs. 20 failed, and nothing from them went live.</h1>
+  <div class="big"><div style="flex:264;background:#7ee0b5">264 passed</div><div style="flex:20;background:#ff8f8f;font-size:34px">20</div></div>
+  <div class="why">
+    <b style="background:#ffcf5c">13</b><p>caught a real problem, 11 in all<small>Text too wide for its space, seats out of place, a board too small on older browsers</small></p>
+    <b style="background:#b7b4ff">2</b><p>were tests that were wrong</p>
+    <b style="background:#9fd3ff">3</b><p>failed on a workflow file</p>
+    <b style="background:#d4d3e0">2</b><p>were GitHub's own errors</p>
+  </div>
+  <p class="src">"Test and deploy" runs on GitHub Actions, Sun 20 to Sat 26 Dec.</p>
+</section>
+
+<section id="pergame">
+  <div class="k">Game by game · estimates</div>
+  <h1>Where Claude's time and the cost went</h1>
+  <div class="legend"><span><i style="background:#aeabff"></i>Claude, hours</span><span><i style="background:#ffcf5c"></i>At API prices</span></div>
+  <div id="pg"></div>
+  <p class="src">From the session logs. Prices: API list prices, December 2026. The work ran on a $100-a-month subscription.</p>
+</section>
+
+<section id="agents">
+  <div class="k">Behind the scenes · up to Sat 26 Dec, 10:00</div>
+  <h1>How the work moved</h1>
+  <div class="me"><b>Me</b><span>487 messages, to whichever chat</span></div>
+  <div class="arrow"></div>
+  <div class="chats"><div>Chime Rush 40</div><div>Nightcap</div><div>Velvet River</div><div>Lucky Foil</div><div>Jade Lattice</div><div>Lilac Lantern</div><div>Pebble Tide</div><div class="k2">arcade-kit</div><div class="k2">The arcade</div></div>
+  <div class="lbl2">9 long-running chats; up to 9 busy at once</div>
+  <div class="talk"><div><b>637</b>messages between chats</div><div><b>17</b>chats started by other chats</div></div>
+  <div class="arrow"></div>
+  <div class="helpers"><b>63</b> helper launches: one job, a written brief, a report back. Up to 12 at once; 24 reviewed Lilac Lantern overnight.<div class="dots" id="dots"></div></div>
+  <div class="arrow"></div>
+  <div class="tools"><div><b>8,725</b>shell commands</div><div><b>383</b>PowerShell commands</div><div><b>~2,500</b>browser actions</div><div><b>3</b>desktop-control actions</div></div>
+  <p class="src">Agent and tool counts come from the surviving session logs; the session deleted on Thursday isn't in them.</p>
+</section>
+
+<script>
+// stages: Sat 19 Dec 12:00 to Sat 26 Dec 12:00 UTC+7 across the track
+const T0 = Date.UTC(2026,11,19,12), T1 = Date.UTC(2026,11,26,12), f = (d,h,m=0) => (Date.UTC(2026,11,d,h,m) - T0) / (T1 - T0);
+const cut = f(26,10);
+document.getElementById('st').innerHTML = [['Web games','Sat 17:51',19,17,51,'#aeabff'],['A kit and a gate','Sun 17:42',20,17,42,'#7ee0b5'],['The arcade','Tue 16:32',22,16,32,'#9fd3ff'],['Android apps','Thu, midday',24,12,0,'#ffcf5c'],['Making them fast','Thu, evening',24,19,0,'#ff8f8f']]
+  .map(([n,s,d,h,m,c]) => `<div class="stage"><div class="t">${n}<span>${s}</span></div><div class="track"><i style="left:${f(d,h,m)*100}%;right:${(1-cut)*100}%;background:${c}"></i></div></div>`).join('');
+document.getElementById('days').innerHTML = ['Sat','Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map((n,i) => `<span style="left:${i/7*100}%;${i==0?'transform:none':i==7?'transform:translateX(-100%)':''}">${n} ${19+i}</span>`).join('');
+// per game, largest first; shared work and the arcade page set apart in grey
+const G = [['Lilac Lantern',35.9,347],['Pebble Tide',18.5,87],['Chime Rush 40',16.4,97],['Lucky Foil',15.1,92],['Velvet River',14.8,112],['Nightcap',11.6,66],['Jade Lattice',7.3,41],['Shared work, kit',32.4,147],['The arcade page',17.5,81]];
+document.getElementById('pg').innerHTML = G.map(([n,h,c],i) => `${i==7?'<div class="sep"></div>':''}<div class="g ${i>=7?'grey':''}"><div class="n">${n}</div><div class="bars">
+  <div class="hb" style="width:${h/36*100}%;background:${i>=7?'#8a88a8':'#aeabff'}">${h} h</div>
+  <div class="hb" style="width:${c/347*100}%;background:${i>=7?'#b8a676':'#ffcf5c'}">$${c}</div></div></div>`).join('');
+document.getElementById("dots").innerHTML = "<i></i>".repeat(63);
+// heights, for render.mjs: every section measured once, read back with --dump-dom
+const hs = {}; for (const s of document.querySelectorAll("section")) { s.style.display = "block"; hs[s.id] = Math.ceil(s.getBoundingClientRect().height); s.style.display = ""; }
+document.body.insertAdjacentHTML("beforeend", `<pre id="heights" hidden>${JSON.stringify(hs)}</pre>`);
+</script>
+</body></html>

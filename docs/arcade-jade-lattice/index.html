@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en" data-page="index">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jade Lattice: the game that needed the least of me</title>
+<meta name="description" content="A Sudoku from a three-word message, live 22 minutes later. It got fewer of my messages than any other game, and its one blocked deploy is still my favourite catch of the week.">
+<meta name="author" content="Edgaras Neverdauskas">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('articles-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="canonical" href="https://articles.edgarasneverdauskas.com/arcade-jade-lattice/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://articles.edgarasneverdauskas.com/arcade-jade-lattice/">
+<meta property="og:site_name" content="Articles — Edgaras Neverdauskas">
+<meta property="og:title" content="Jade Lattice: the game that needed the least of me">
+<meta property="og:description" content="A Sudoku from a three-word message, live 22 minutes later. It got fewer of my messages than any other game, and its one blocked deploy is still my favourite catch of the week.">
+<meta property="og:image" content="https://articles.edgarasneverdauskas.com/arcade-jade-lattice/cover-medium-1500x750.png">
+<meta property="og:image:alt" content="Cover in Jade Lattice's colours. On the left, the label Sudoku, the title Jade Lattice and the line: A Sudoku from a three-word message, graded by how a person would solve it. On the right, three phone screens from the game.">
+<meta property="og:image:width" content="1500">
+<meta property="og:image:height" content="750">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jade Lattice: the game that needed the least of me">
+<meta name="twitter:description" content="A Sudoku from a three-word message, live 22 minutes later. It got fewer of my messages than any other game, and its one blocked deploy is still my favourite catch of the week.">
+<meta name="twitter:image" content="https://articles.edgarasneverdauskas.com/arcade-jade-lattice/cover-medium-1500x750.png">
+<meta name="twitter:image:alt" content="Cover in Jade Lattice's colours. On the left, the label Sudoku, the title Jade Lattice and the line: A Sudoku from a three-word message, graded by how a person would solve it. On the right, three phone screens from the game.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<script>try{var k=localStorage.getItem('kit');}catch(e){}document.documentElement.dataset.kit=k||(matchMedia('(min-width: 1100px)').matches?'open':'closed');</script>
+<a class="skip" href="#story">Skip to the article</a>
+<header class="site-head">
+  <nav aria-label="Site"><a class="home" href="../"><span aria-hidden="true">←</span> All articles</a></nav>
+  <div class="head-end"><button type="button" class="kit-switch" aria-controls="kit-aside" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg><span>Share kit</span></button><a class="head-link" href="https://posts.edgarasneverdauskas.com/">Posts</a><button type="button" class="theme-switch" data-theme-cycle hidden aria-label="Colour theme: following the system. Click for light." title="Colour theme: following the system. Click for light.">
+      <svg class="ti ti-system" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      <svg class="ti ti-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="ti ti-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    </button></div>
+</header>
+<main class="layout" id="main">
+  <aside class="kit" id="kit-aside" aria-label="Share kit">
+    <details class="kit-box" id="kit" open>
+      <summary><span class="kit-sum"><span class="kit-title">Share kit</span><span class="kit-hint">Copy the story, images and posts</span></span></summary>
+      <div class="kit-body">
+        <section aria-labelledby="kit-story">
+          <h2 id="kit-story"><span data-kit-version>Story</span></h2>
+          <div class="btn-grid">
+            <button type="button" class="btn primary" data-copy-rich>Copy article as rich text</button>
+            <button type="button" class="btn" data-copy="story-title" data-kit="title">Copy title</button>
+            <button type="button" class="btn" data-copy="story-dek" data-kit="dek">Copy subtitle</button>
+            <button type="button" class="btn wide" data-copy="md-source">Copy article as Markdown</button>
+          </div>
+          <p class="kit-note">Rich text keeps the headings, bold, lists and links when pasted into an editor such as Medium or LinkedIn. Images aren’t included: the copy has a bold line where each one goes, with its address, caption and alt text.</p>
+          <details class="alt"><summary>Show the Markdown</summary><textarea id="md-source" rows="8" readonly aria-label="The article as Markdown"># Jade Lattice: the game that needed the least of me
+
+*A Sudoku from a three-word message, live 22 minutes later. It got fewer of my messages than any other game, and its one blocked deploy is still my favourite catch of the week.*
+
+[game jade-tour]
+name | Jade Lattice
+kind | Sudoku
+about | Sudoku with one solution per puzzle, graded by the techniques a solver needs.
+code | https://github.com/Evirtual/jade-lattice
+url | https://jadelattice.edgarasneverdauskas.com/
+color | #2fa36e
+screen | jade-t1.jpg | A new puzzle, with its level and time on top.
+screen | jade-t2.jpg | A hint points at one cell and says why.
+screen | jade-t3.jpg | Pencil notes for the digits you are unsure of.
+screen | jade-t4.jpg | The Menu: your puzzle, new puzzles and help.
+screen | jade-t5.jpg | Colours and highlights.
+screen | jade-t6.jpg | Stats for each level, kept on this device.
+
+## How it came together
+
+- **Sunday 20:41** "k next sudoku" was my whole brief. Another chat turned it into a page-long one, and fourteen minutes later the first commit held the game and its tests.
+- **Sunday evening** The levels are graded by what a person would need to solve them, not just by how many digits are given. An Expert puzzle needs at least one X-Wing, Swordfish or XY-Wing.
+- **Monday to Thursday** I hardly spoke to this chat. What I asked for in other games was passed on to it and done.
+- **Friday 09:54** Every test passed on the laptop, and GitHub blocked the deploy: in its older browser the board came out a few pixels smaller. The first guess, fonts, was wrong. Fixed and live by 10:04.
+
+## By the numbers
+
+| Jade Lattice | |
+| --- | ---: |
+| First commit | Sun 20 Dec, 20:55 |
+| Commits | 42 |
+| Code (lines) | 1,417 |
+| Tests (lines) | 821 |
+| Engine tests | 9 |
+| Browser tests | 82 |
+| Claude, hours (estimate) | 7.3 |
+| Me, hours (estimate) | 1.2 |
+| My messages | 12 |
+| Tool calls | 528 |
+| Tokens | 82 M |
+| At API prices (estimate) | $41 |
+
+Counted to Saturday 26 December, 10:00 (UTC+7), as in the main article. Hours and cost are estimates from the session logs. Of Jade's 32 test-and-deploy runs, the one on Friday morning was the only failure.
+
+## What I'd take from it
+
+When an idea is well known and its rules are fixed, a few words are enough. It got fewer of my messages than any other game.
+
+*Back to [the seven games](../arcade-week/#game-jade).*</textarea></details>
+        </section>
+        <section aria-labelledby="kit-images">
+          <h2 id="kit-images">Images (2)</h2>
+          <ul class="img-list">
+        <li class="img-row">
+          <img src="cover-medium-1500x750.png" alt="" width="1500" height="750" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Open medium cover full size">
+          <p class="img-name">Medium cover<span>cover-medium-1500x750.png · 1500&nbsp;×&nbsp;750</span></p>
+          <div class="img-more">
+            <div class="fig-tools">
+              <button type="button" class="chip" data-copy="k-cap-cover-medium" aria-label="Copy caption, medium cover">Copy caption</button>
+              <button type="button" class="chip" data-copy="k-alt-cover-medium" aria-label="Copy alt text, medium cover">Copy alt</button>
+              <a class="chip" href="cover-medium-1500x750.png" download aria-label="Download image, medium cover (cover-medium-1500x750.png)">Download</a>
+            </div>
+            <details class="alt"><summary>Caption and alt text</summary>
+              <p class="lbl">Caption</p><p id="k-cap-cover-medium">Jade Lattice, one of seven games built in a week. Image and game: Edgaras Neverdauskas.</p>
+              <p class="lbl">Alt text · 224 characters</p><p id="k-alt-cover-medium">Cover in Jade Lattice's colours. On the left, the label Sudoku, the title Jade Lattice and the line: A Sudoku from a three-word message, graded by how a person would solve it. On the right, three phone screens from the game.</p>
+            </details>
+          </div>
+        </li>
+<li class="img-row">
+          <img src="cover-linkedin-1920x1080.png" alt="" width="1920" height="1080" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Open linkedin cover full size">
+          <p class="img-name">LinkedIn cover<span>cover-linkedin-1920x1080.png · 1920&nbsp;×&nbsp;1080</span></p>
+          <div class="img-more">
+            <div class="fig-tools">
+              <button type="button" class="chip" data-copy="k-cap-cover-linkedin" aria-label="Copy caption, linkedin cover">Copy caption</button>
+              <button type="button" class="chip" data-copy="k-alt-cover-linkedin" aria-label="Copy alt text, linkedin cover">Copy alt</button>
+              <a class="chip" href="cover-linkedin-1920x1080.png" download aria-label="Download image, linkedin cover (cover-linkedin-1920x1080.png)">Download</a>
+            </div>
+            <details class="alt"><summary>Caption and alt text</summary>
+              <p class="lbl">Caption</p><p id="k-cap-cover-linkedin">Jade Lattice, one of seven games built in a week. Image and game: Edgaras Neverdauskas.</p>
+              <p class="lbl">Alt text · 224 characters</p><p id="k-alt-cover-linkedin">Cover in Jade Lattice's colours. On the left, the label Sudoku, the title Jade Lattice and the line: A Sudoku from a three-word message, graded by how a person would solve it. On the right, three phone screens from the game.</p>
+            </details>
+          </div>
+        </li>
+          </ul>
+        </section>
+        
+      </div>
+    </details>
+  </aside>
+  <article class="story" id="story" aria-labelledby="story-title" tabindex="-1">
+    
+    <div>
+    <header class="story-head">
+      <p class="kicker">One of seven games · Sudoku</p>
+      <h1 id="story-title">Jade Lattice: the game that needed the least of me</h1>
+      <p class="dek" id="story-dek">A Sudoku from a three-word message, live 22 minutes later. It got fewer of my messages than any other game, and its one blocked deploy is still my favourite catch of the week.</p>
+      <p class="byline"><span>Edgaras Neverdauskas</span><span>2 min read</span><span>382 words</span></p>
+      <nav class="also" aria-label="This story elsewhere">
+        
+        <p><span class="also-label">Project</span><a href="https://jadelattice.edgarasneverdauskas.com" rel="noopener">jadelattice.edgarasneverdauskas.com<span aria-hidden="true"> ↗</span></a></p>
+      </nav>
+    </header>
+    <figure class="fig fig-cover" id="fig-cover-medium">
+  <div class="frame"><img src="cover-medium-1500x750.png" alt="Cover in Jade Lattice's colours. On the left, the label Sudoku, the title Jade Lattice and the line: A Sudoku from a three-word message, graded by how a person would solve it. On the right, three phone screens from the game." width="1500" height="750" decoding="async" tabindex="0" role="button" aria-label="Open this picture" fetchpriority="high"></div>
+  <figcaption>
+    <p class="cap" id="cap-cover-medium">Jade Lattice, one of seven games built in a week. Image and game: Edgaras Neverdauskas.</p>
+    <div class="fig-tools">
+      <button type="button" class="chip" data-copy="cap-cover-medium" aria-label="Copy caption, medium cover">Copy caption</button>
+      <button type="button" class="chip" data-copy="alt-cover-medium" aria-label="Copy alt text, medium cover">Copy alt</button>
+      <a class="chip" href="cover-medium-1500x750.png" download aria-label="Download image, medium cover (cover-medium-1500x750.png)">Download</a>
+    </div>
+    <details class="alt"><summary>Alt text <span>· 224 characters</span></summary><p id="alt-cover-medium">Cover in Jade Lattice's colours. On the left, the label Sudoku, the title Jade Lattice and the line: A Sudoku from a three-word message, graded by how a person would solve it. On the right, three phone screens from the game.</p></details>
+  </figcaption>
+</figure>
+    <div class="prose" id="article-body">
+<section class="game" id="game-jade-tour" style="--c:#2fa36e" aria-label="Jade Lattice">
+  <div class="game-phone">
+    <ul class="game-shots" tabindex="0" aria-label="Jade Lattice screens, swipe or use the steps"><li><img src="screens/jade-t1.jpg" alt="Jade Lattice, screen 1 of 6: A new puzzle, with its level and time on top." width="750" height="1624" loading="lazy" decoding="async"></li><li><img src="screens/jade-t2.jpg" alt="Jade Lattice, screen 2 of 6: A hint points at one cell and says why." width="750" height="1624" loading="lazy" decoding="async"></li><li><img src="screens/jade-t3.jpg" alt="Jade Lattice, screen 3 of 6: Pencil notes for the digits you are unsure of." width="750" height="1624" loading="lazy" decoding="async"></li><li><img src="screens/jade-t4.jpg" alt="Jade Lattice, screen 4 of 6: The Menu: your puzzle, new puzzles and help." width="750" height="1624" loading="lazy" decoding="async"></li><li><img src="screens/jade-t5.jpg" alt="Jade Lattice, screen 5 of 6: Colours and highlights." width="750" height="1624" loading="lazy" decoding="async"></li><li><img src="screens/jade-t6.jpg" alt="Jade Lattice, screen 6 of 6: Stats for each level, kept on this device." width="750" height="1624" loading="lazy" decoding="async"></li></ul>
+    <button type="button" class="game-nav prev" data-dir="-1" aria-label="Previous screen">‹</button><button type="button" class="game-nav next" data-dir="1" aria-label="Next screen">›</button>
+  </div>
+  <div class="game-side">
+    <p class="game-kind">Sudoku</p>
+    <h3 class="game-name">Jade Lattice</h3>
+    <p class="game-about">Sudoku with one solution per puzzle, graded by the techniques a solver needs.</p>
+    <ol class="game-steps"><li><button type="button" data-step="0" aria-current="step"><span class="n">1</span>A new puzzle, with its level and time on top.</button></li><li><button type="button" data-step="1"><span class="n">2</span>A hint points at one cell and says why.</button></li><li><button type="button" data-step="2"><span class="n">3</span>Pencil notes for the digits you are unsure of.</button></li><li><button type="button" data-step="3"><span class="n">4</span>The Menu: your puzzle, new puzzles and help.</button></li><li><button type="button" data-step="4"><span class="n">5</span>Colours and highlights.</button></li><li><button type="button" data-step="5"><span class="n">6</span>Stats for each level, kept on this device.</button></li></ol>
+    <a class="game-play" href="https://jadelattice.edgarasneverdauskas.com/" rel="noopener">Play Jade Lattice<span aria-hidden="true"> ↗</span></a>
+    <p class="game-links"><a href="https://github.com/Evirtual/jade-lattice">Code on GitHub ↗</a></p>
+  </div>
+</section>
+<h2>How it came together</h2>
+<ul>
+<li><strong>Sunday 20:41</strong> "k next sudoku" was my whole brief. Another chat turned it into a page-long one, and fourteen minutes later the first commit held the game and its tests.</li>
+<li><strong>Sunday evening</strong> The levels are graded by what a person would need to solve them, not just by how many digits are given. An Expert puzzle needs at least one X-Wing, Swordfish or XY-Wing.</li>
+<li><strong>Monday to Thursday</strong> I hardly spoke to this chat. What I asked for in other games was passed on to it and done.</li>
+<li><strong>Friday 09:54</strong> Every test passed on the laptop, and GitHub blocked the deploy: in its older browser the board came out a few pixels smaller. The first guess, fonts, was wrong. Fixed and live by 10:04.</li>
+</ul>
+<h2>By the numbers</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Jade Lattice</th><th class="num"></th></tr></thead>
+<tbody>
+<tr><td data-label="Jade Lattice">First commit</td><td class="num" data-label="">Sun 20 Dec, 20:55</td></tr>
+<tr><td data-label="Jade Lattice">Commits</td><td class="num" data-label="">42</td></tr>
+<tr><td data-label="Jade Lattice">Code (lines)</td><td class="num" data-label="">1,417</td></tr>
+<tr><td data-label="Jade Lattice">Tests (lines)</td><td class="num" data-label="">821</td></tr>
+<tr><td data-label="Jade Lattice">Engine tests</td><td class="num" data-label="">9</td></tr>
+<tr><td data-label="Jade Lattice">Browser tests</td><td class="num" data-label="">82</td></tr>
+<tr><td data-label="Jade Lattice">Claude, hours (estimate)</td><td class="num" data-label="">7.3</td></tr>
+<tr><td data-label="Jade Lattice">Me, hours (estimate)</td><td class="num" data-label="">1.2</td></tr>
+<tr><td data-label="Jade Lattice">My messages</td><td class="num" data-label="">12</td></tr>
+<tr><td data-label="Jade Lattice">Tool calls</td><td class="num" data-label="">528</td></tr>
+<tr><td data-label="Jade Lattice">Tokens</td><td class="num" data-label="">82 M</td></tr>
+<tr><td data-label="Jade Lattice">At API prices (estimate)</td><td class="num" data-label="">$41</td></tr>
+</tbody>
+</table></div>
+<p>Counted to Saturday 26 December, 10:00 (UTC+7), as in the main article. Hours and cost are estimates from the session logs. Of Jade's 32 test-and-deploy runs, the one on Friday morning was the only failure.</p>
+<h2>What I'd take from it</h2>
+<p>When an idea is well known and its rules are fixed, a few words are enough. It got fewer of my messages than any other game.</p>
+<p><em>Back to <a href="../arcade-week/#game-jade">the seven games</a>.</em></p>
+    </div>
+    </div>
+
+    <footer class="story-foot">
+      <p class="also-end"><span><a href="https://jadelattice.edgarasneverdauskas.com" rel="noopener">Visit the project<span aria-hidden="true"> ↗</span></a></span></p>
+      <nav class="more" aria-labelledby="more-arcade-jade-lattice">
+        <div class="more-head"><h2 id="more-arcade-jade-lattice">More build stories</h2><span class="more-btns" hidden><button type="button" class="chip" data-more="-1" aria-label="Previous stories">←</button><button type="button" class="chip" data-more="1" aria-label="Next stories">→</button></span></div>
+        <ul class="more-row"><li><a class="mini" data-accent="css-3d-lab-export" href="../css-3d-lab-export/"><img src="../assets/thumbs/css-3d-lab-export-7ea7e8d19d.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Three weeks · 10 free minutes a day</span><span class="mini-t">Ten free minutes a day</span></a></li><li><a class="mini" data-accent="css-3d-lab-shapes" href="../css-3d-lab-shapes/"><img src="../assets/thumbs/css-3d-lab-shapes-4ec3ed13be.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Shapes &amp; solids · 30 models</span><span class="mini-t">Every solid in CSS is made of paper</span></a></li><li><a class="mini" data-accent="css-3d-lab-reddit" href="../css-3d-lab-reddit/"><img src="../assets/thumbs/css-3d-lab-reddit-92479285ed.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One Reddit post · ~20,000 views</span><span class="mini-t">When my CSS experiment became an AI experiment</span></a></li><li><a class="mini" data-accent="css-3d-lab-ledger" href="../css-3d-lab-ledger/"><img src="../assets/thumbs/css-3d-lab-ledger-1608cdf9c2.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Twelve days · 949 commits</span><span class="mini-t">A green tick is a date, not a fact</span></a></li><li><a class="mini" data-accent="css-3d-lab" href="../css-3d-lab/"><img src="../assets/thumbs/css-3d-lab-f9ddb37f6f.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">About a day · 135 models</span><span class="mini-t">CSS 3D Lab: learning 3D on the web by playing with it</span></a></li><li><a class="mini" data-accent="self-aware-writing" href="../self-aware-writing/"><img src="../assets/thumbs/self-aware-writing-fc301ba610.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Four weeks · 4 chapters</span><span class="mini-t">A book that knows you're reading it</span></a></li><li><a class="mini" data-accent="jarvis" href="../jarvis/"><img src="../assets/thumbs/jarvis-8b307f5e99.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Five days · 39 hours</span><span class="mini-t">Five days building J.A.R.V.I.S. with Claude</span></a></li><li><a class="mini" data-accent="portfolio" href="../portfolio/"><img src="../assets/thumbs/portfolio-652afe783f.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">11 days · 55 commits</span><span class="mini-t">My portfolio, rebuilt to tell the truth</span></a></li><li><a class="mini" data-accent="timeline" href="../timeline/"><img src="../assets/thumbs/timeline-85fb052ca9.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">30 commits · 8 organisations</span><span class="mini-t">The AI race: who shipped what, and when</span></a></li><li><a class="mini" data-accent="agi-watch" href="../agi-watch/"><img src="../assets/thumbs/agi-watch-5eb5951c06.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One afternoon · 92 minutes</span><span class="mini-t">AGI Watch: are we getting there?</span></a></li><li><a class="mini" data-accent="ampuno" href="../ampuno/"><img src="../assets/thumbs/ampuno-d4d0f0bf53.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">56 days · 86 commits</span><span class="mini-t">Ampuno: 28 minutes to build, eight weeks to draw the cars</span></a></li><li><a class="mini" data-accent="bitcoin-analytics" href="../bitcoin-analytics/"><img src="../assets/thumbs/bitcoin-analytics-a3b6192320.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">12 days · 116 commits</span><span class="mini-t">Bitcoin Analytics: an hour to start, months to trust</span></a></li><li><a class="mini" data-accent="social-blockchain-network" href="../social-blockchain-network/"><img src="../assets/thumbs/social-blockchain-network-72cb2ddc26.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">42 days · 352 commits</span><span class="mini-t">Social Blockchain Network: refactor, don't rebuild</span></a></li><li><a class="mini" data-accent="atunicorn" href="../atunicorn/"><img src="../assets/thumbs/atunicorn-b1b925d7d4.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Since 2021 · 369 commits</span><span class="mini-t">@unicorn: an old app, a new stack, and two AI tools</span></a></li></ul>
+      </nav>
+    </footer>
+  </article>
+</main>
+<footer class="site-foot">
+  <a href="../"><span aria-hidden="true">←</span> All articles</a>
+  <a href="https://edgarasneverdauskas.com">edgarasneverdauskas.com</a>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="application/json" id="kit-data">{"richHtml":"\u003ch1>Jade Lattice: the game that needed the least of me\u003c/h1>\n\u003cp>\u003cem>A Sudoku from a three-word message, live 22 minutes later. It got fewer of my messages than any other game, and its one blocked deploy is still my favourite catch of the week.\u003c/em>\u003c/p>\n\u003cp>\u003cstrong>[Image: https://articles.edgarasneverdauskas.com/arcade-jade-lattice/cover-medium-1500x750.png Caption: Jade Lattice, one of seven games built in a week. Image and game: Edgaras Neverdauskas. Alt text: Cover in Jade Lattice's colours. On the left, the label Sudoku, the title Jade Lattice and the line: A Sudoku from a three-word message, graded by how a person would solve it. On the right, three phone screens from the game.]\u003c/strong>\u003c/p>\n\u003cp>\u003cstrong>Jade Lattice\u003c/strong>, Sudoku: \u003ca href=\"https://jadelattice.edgarasneverdauskas.com/\">jadelattice.edgarasneverdauskas.com\u003c/a>\u003c/p>\n\u003ch2>How it came together\u003c/h2>\n\u003cul>\n\u003cli>\u003cstrong>Sunday 20:41\u003c/strong> \"k next sudoku\" was my whole brief. Another chat turned it into a page-long one, and fourteen minutes later the first commit held the game and its tests.\u003c/li>\n\u003cli>\u003cstrong>Sunday evening\u003c/strong> The levels are graded by what a person would need to solve them, not just by how many digits are given. An Expert puzzle needs at least one X-Wing, Swordfish or XY-Wing.\u003c/li>\n\u003cli>\u003cstrong>Monday to Thursday\u003c/strong> I hardly spoke to this chat. What I asked for in other games was passed on to it and done.\u003c/li>\n\u003cli>\u003cstrong>Friday 09:54\u003c/strong> Every test passed on the laptop, and GitHub blocked the deploy: in its older browser the board came out a few pixels smaller. The first guess, fonts, was wrong. Fixed and live by 10:04.\u003c/li>\n\u003c/ul>\n\u003ch2>By the numbers\u003c/h2>\n\u003cdiv class=\"table-wrap\">\u003ctable>\n\u003cthead>\u003ctr>\u003cth>Jade Lattice\u003c/th>\u003cth class=\"num\">\u003c/th>\u003c/tr>\u003c/thead>\n\u003ctbody>\n\u003ctr>\u003ctd>First commit\u003c/td>\u003ctd class=\"num\">Sun 20 Dec, 20:55\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Commits\u003c/td>\u003ctd class=\"num\">42\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Code (lines)\u003c/td>\u003ctd class=\"num\">1,417\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Tests (lines)\u003c/td>\u003ctd class=\"num\">821\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Engine tests\u003c/td>\u003ctd class=\"num\">9\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Browser tests\u003c/td>\u003ctd class=\"num\">82\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Claude, hours (estimate)\u003c/td>\u003ctd class=\"num\">7.3\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Me, hours (estimate)\u003c/td>\u003ctd class=\"num\">1.2\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>My messages\u003c/td>\u003ctd class=\"num\">12\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Tool calls\u003c/td>\u003ctd class=\"num\">528\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Tokens\u003c/td>\u003ctd class=\"num\">82 M\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>At API prices (estimate)\u003c/td>\u003ctd class=\"num\">$41\u003c/td>\u003c/tr>\n\u003c/tbody>\n\u003c/table>\u003c/div>\n\u003cp>Counted to Saturday 26 December, 10:00 (UTC+7), as in the main article. Hours and cost are estimates from the session logs. Of Jade's 32 test-and-deploy runs, the one on Friday morning was the only failure.\u003c/p>\n\u003ch2>What I'd take from it\u003c/h2>\n\u003cp>When an idea is well known and its rules are fixed, a few words are enough. It got fewer of my messages than any other game.\u003c/p>\n\u003cp>\u003cem>Back to \u003ca href=\"../arcade-week/#game-jade\">the seven games\u003c/a>.\u003c/em>\u003c/p>","versions":{}}</script>
+</body>
+</html>

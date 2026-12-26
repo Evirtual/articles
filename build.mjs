@@ -49,6 +49,53 @@ const ALL_ARTICLES = [
     fontsLink: '',
   },
   {
+    slug: 'arcade-week',
+    // the arcade story: seven browser games in a week. A draft until Edgaras publishes it.
+    dir: path.join(here, 'articles', 'arcade-week'),
+    sourceHtml: 'source.html',
+    medium: '',
+    linkedin: '',
+    project: 'https://arcade.edgarasneverdauskas.com',
+    mirrorDir: null,
+    kicker: 'One week · 7 games · 479 commits',
+    coverInCopy: true,
+    theme: 'index',
+    closeNote: false,
+    fontsLink: '',
+    draft: true,
+    labels: { 'agents-1400.png': 'How the work moved' },
+    // the same week told five ways, as tabs on one page; article.md is the numbers version
+    versions: [
+      { id: 'story', file: 'versions/story.md', label: 'Story', sub: 'The short version', icon: 'book' },
+      { id: 'inside', file: 'versions/inside.md', label: 'Inside', sub: 'How it was built', icon: 'agents' },
+      { id: 'questions', file: 'versions/questions.md', label: 'Q&A', sub: 'Common questions', icon: 'question' },
+      { id: 'directing', file: 'versions/directing.md', label: 'Directing', sub: 'On the role', icon: 'clapper' },
+      { id: 'numbers', main: true, label: 'Numbers', sub: 'The week, counted', icon: 'chart' },
+    ],
+    // its diagrams carry their own dark background, so they sit without the frame's padding
+    bareFigures: true,
+    // the row of seven phones: each phone goes to that game's card in the Story tab
+    imageLinks: { 'games-1400.png': [['chime', 'Chime Rush 40'], ['nightcap', 'Nightcap'], ['velvet', 'Velvet River'], ['lucky', 'Lucky Foil'], ['jade', 'Jade Lattice'], ['lilac', 'Lilac Lantern'], ['pebble', 'Pebble Tide']].map(([k, n]) => [`#game-${k}`, n]) },
+  },
+  // each of the seven games has its own short story: a tour, a timeline and its numbers. Drafts too,
+  // written by arcade-article/tools/site-copy.mjs, with covers from tools/game-covers.mjs.
+  ...[['chime-rush-40', 'chimerush40', 'Slot · 40 lines'], ['nightcap', 'nightcap', 'Blackjack'], ['velvet-river', 'velvetriver', 'Poker'], ['lucky-foil', 'luckyfoil', 'Scratch tickets'],
+    ['jade-lattice', 'jadelattice', 'Sudoku'], ['lilac-lantern', 'lilaclantern', 'Escape game'], ['pebble-tide', 'pebbletide', 'Match-three']].map(([game, host, kind]) => ({
+    slug: `arcade-${game}`,
+    dir: path.join(here, 'articles', `arcade-${game}`),
+    sourceHtml: 'source.html',
+    medium: '',
+    linkedin: '',
+    project: `https://${host}.edgarasneverdauskas.com`,
+    mirrorDir: null,
+    kicker: `One of seven games · ${kind}`,
+    coverInCopy: true,
+    theme: 'index',
+    closeNote: false,
+    fontsLink: '',
+    draft: true,
+  })),
+  {
     slug: 'css-3d-lab-shapes',
     dir: path.join(here, 'articles', 'css-3d-lab-shapes'),
     sourceHtml: 'source.html',
@@ -201,6 +248,11 @@ const IMAGE_LABELS = {
   'torus-1400.png': 'The torus',
   'gear-1400.png': 'The gears',
   'cover-linkedin-1920x1080.png': 'LinkedIn cover',
+  // the arcade story
+  'games-1400.png': 'The seven games',
+  'stages-1400.png': 'The week in five stages',
+  'tests-1400.png': 'What the test runs caught',
+  'pergame-1400.png': 'Hours and cost per game',
   'numbers-1400.png': 'Numbers card',
   'arrows-1400.png': 'Ledger strip',
   'cost-1400.png': 'Cost chart',
@@ -522,6 +574,12 @@ for (const a of ARTICLES) {
   const storyText = fs.readFileSync(path.join(a.dir, 'article.md'), 'utf8');
   const placeOf = (f) => (f.startsWith('cover-') ? -1 : (storyText.indexOf('](' + f + ')') + 1 || Infinity));
   const inStoryOrder = Object.keys(IMAGE_LABELS).filter((f) => fs.existsSync(path.join(a.dir, f))).sort((x, y) => placeOf(x) - placeOf(y));
+  // screens/: phone screenshots the [game] cards step through; copied as they are
+  const screensDir = path.join(a.dir, 'screens');
+  if (fs.existsSync(screensDir)) {
+    fs.mkdirSync(path.join(out, 'screens'), { recursive: true });
+    for (const f of fs.readdirSync(screensDir)) fs.copyFileSync(path.join(screensDir, f), path.join(out, 'screens', f));
+  }
   const images = inStoryOrder.map((file) => {
     fs.copyFileSync(path.join(a.dir, file), path.join(out, file));
     let from = src.figures[file];
@@ -544,7 +602,8 @@ for (const a of ARTICLES) {
     // sheet of a bookshelf in the ledger one. An article may name its own, the same way it may
     // give its own caption.
     const label = a.labels?.[file] ?? IMAGE_LABELS[file];
-    return { file, key, label, alt: from.alt, caption, w, h };
+    // imageLinks: a picture of several things in a row, each part a link to where the story tells it
+    return { file, key, label, alt: from.alt, caption, w, h, bare: !!a.bareFigures, links: a.imageLinks?.[file] };
   });
   const img = Object.fromEntries(images.map((i) => [i.file, i]));
   const cover = img['cover-medium-1500x750.png'];
@@ -563,15 +622,16 @@ for (const a of ARTICLES) {
   // The page gets figures; the copy for other editors gets a bold line with the image's address,
   // caption and alt text, since pasted images don't travel.
   const marker = (i) => `<p><strong>[Image: ${esc(pageUrl(a.slug) + i.file)} Caption: ${esc(i.caption)} Alt text: ${esc(i.alt)}]</strong></p>`;
-  const page = [];
-  const mirror = [];
-  const copy = [`<h1>${inline(blocks[0].slice(2), a, 'copy')}</h1>`, `<p><em>${inline(blocks[1].slice(1, -1), a, 'copy')}</em></p>`];
+  let page = [];
+  let mirror = [];
+  let copy = [`<h1>${inline(blocks[0].slice(2), a, 'copy')}</h1>`, `<p><em>${inline(blocks[1].slice(1, -1), a, 'copy')}</em></p>`];
   if (a.coverInCopy && cover) copy.push(marker(cover));
   let numbersPlaced = false;
-  const placed = new Set(); // every picture that is not a cover has to be placed somewhere
+  let placed = new Set(); // every picture that is not a cover has to be placed somewhere
   const both = (render) => { page.push(render('page')); mirror.push(render('mirror')); copy.push(render('copy')); };
   const pushNumbers = () => { if (!numbers || numbersPlaced) return; page.push(figure(numbers)); mirror.push(figure(numbers)); copy.push(marker(numbers)); numbersPlaced = true; };
-  blocks.slice(2).forEach((b, j, rest) => {
+  let keyPrefix = ''; // a version tab places the same picture again, under its own ids
+  const renderBlock = (b, j, rest) => {
     // Two heading levels, because one stopped being enough once a story went past about
     // eight thousand words: ## is a part, ### is a section inside it. Order matters -- ###
     // has to be tested first, since '### x'.startsWith('## ') is also true.
@@ -588,13 +648,19 @@ for (const a of ARTICLES) {
     else if (b.startsWith('![')) {
       // ![alt](file.png): any picture the folder has for this story, placed where the line is
       const file = /\(([^)]+)\)/.exec(b)?.[1];
-      const im = file && img[file];
-      if (!im) throw new Error(`${a.slug}: unknown image line ${b}`);
-      if (im === numbers) { pushNumbers(); return; }
+      const base = file && img[file];
+      if (!base) throw new Error(`${a.slug}: unknown image line ${b}`);
+      if (base === numbers) { pushNumbers(); return; }
+      const im = keyPrefix ? { ...base, key: keyPrefix + base.key } : base;
       if (placed.has(im.file)) throw new Error(`${a.slug}: ${im.file} is placed twice`);
       placed.add(im.file);
       page.push(figure(im)); mirror.push(figure(im)); copy.push(marker(im));
-    } else if (b.startsWith('[numbers]')) both((m) => {
+    } else if (b.startsWith('[game ')) both((m) => gameCard(b, a, m));
+    else if (b.startsWith('[bars ')) both((m) => barChart(b, a, m));
+    else if (b.startsWith('[stages ')) both((m) => stagesChart(b, a, m));
+    else if (b.startsWith('[split ')) both((m) => splitChart(b, a, m));
+    else if (b.startsWith('[flow ')) both((m) => flowChart(b, a, m));
+    else if (b.startsWith('[numbers]')) both((m) => {
       // A row of figures to land on: "614 | commits, none pushed" per line. The page draws cards;
       // the paste copy is a plain list, since a grid does not survive being pasted anywhere.
       const rows = b.split('\n').slice(1).map((l) => l.split('|').map((s) => s.trim()));
@@ -619,6 +685,19 @@ for (const a of ARTICLES) {
       const said = `<p>${inline(lines.join(' '), a, m)}</p>`;
       return `<blockquote class="say">\n${said}${who ? `\n<p class="who">${inline(who, a, m)}</p>` : ''}\n</blockquote>`;
     });
+    // a Markdown table: header row, alignment row (---: is right-aligned), then rows
+    else if (b.startsWith('|')) both((m) => {
+      const cells = (l) => l.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
+      const [head, align, ...rows] = b.split('\n');
+      const al = cells(align).map((c) => (/:$/.test(c) ? ' class="num"' : ''));
+      const th = cells(head).map((c, k) => `<th${al[k]}>${inline(c, a, m)}</th>`).join('');
+      // a short cell after the first (a date, a number) stays on one line, so "Sun 20, 20:55" never splits
+      const td = (c, k) => (k > 0 && !al[k] && c.length <= 16 ? ' class="nw"' : al[k]);
+      // each cell carries its column's name, so on a narrow screen a row can be drawn as a card
+      const names = cells(head).map((c) => esc(plain(c)));
+      const tr = rows.map((r) => '<tr>' + cells(r).map((c, k) => `<td${td(c, k)}${m === 'copy' ? '' : ` data-label="${names[k]}"`}>${inline(c, a, m)}</td>`).join('') + '</tr>').join('\n');
+      return `<div class="table-wrap"><table>\n<thead><tr>${th}</tr></thead>\n<tbody>\n${tr}\n</tbody>\n</table></div>`;
+    });
     else if (b.startsWith('- ')) both((m) => `<ul>\n${b.split('\n').map((l) => `<li>${inline(l.replace(/^- /, ''), a, m)}</li>`).join('\n')}\n</ul>`);
     else if (j === rest.length - 1 && a.closeNote !== false) both((m) => `<p class="close">${a.closeEm ? `<em>${inline(b, a, m)}</em>` : inline(b, a, m)}</p>`);
     // a fenced code block: kept as written, never run through inline(), so its backticks do not
@@ -627,13 +706,36 @@ for (const a of ARTICLES) {
     else if (b.startsWith('```')) both((m) => (m === 'copy' ? `<pre><code>${esc(b.replace(/^```[^\n]*\n?/, '').replace(/\n?```$/, ''))}</code></pre>` : codeBlock(b)));
     else both((m) => `<p>${inline(b, a, m)}</p>`);
     if (a.numbersAfter?.test(b)) pushNumbers();
-  });
+  };
+  blocks.slice(2).forEach(renderBlock);
   if (numbers && !numbersPlaced) throw new Error(`${a.slug}: the numbers card has no place in the article`);
-  const unplaced = images.filter((i) => !i.file.startsWith('cover-') && i !== numbers && !placed.has(i.file));
+  const placedAnywhere = new Set(placed); // a picture may live in one version tab only
+
+  // Other versions of the same story, each a tab on this page: the same renderer, its own ids.
+  // The share kit and the copy buttons stay with the main version (article.md).
+  const main = { page, mirror, copy };
+  const versions = (a.versions ?? []).map((v) => {
+    if (v.main) return { ...v, main: true, title, subtitle, words, minutes };
+    const vmd = fs.readFileSync(path.join(a.dir, v.file), 'utf8').replace(/\r/g, '');
+    const vb = vmd.split(/\n{2,}/).map((x) => x.trim()).filter(Boolean);
+    if (!vb[0].startsWith('# ') || !/^\*.*\*$/.test(vb[1])) throw new Error(`${a.slug}: ${v.file} must start with "# Title" and an *italic subtitle*`);
+    page = []; mirror = []; placed = new Set(); keyPrefix = v.id + '-';
+    copy = [`<h1>${inline(vb[0].slice(2), a, 'copy')}</h1>`, `<p><em>${inline(vb[1].slice(1, -1), a, 'copy')}</em></p>`];
+    vb.slice(2).forEach(renderBlock);
+    placed.forEach((f) => placedAnywhere.add(f));
+    const vw = vmd.replace(/!\[[^\]]*\]\([^)]*\)/g, ' ').replace(/[#*`\[\]|]|\((#|http)[^)]*\)/g, ' ').split(/\s+/).filter(Boolean).length;
+    return { ...v, title: plain(vb[0].slice(2)), subtitle: plain(vb[1].slice(1, -1)), words: vw, minutes: Math.max(1, Math.round(vw / 230)), body: page.join('\n'),
+      // for the share kit: what the copy buttons give while this tab is open; a #tab link becomes absolute
+      richHtml: copy.join('\n').replace(/href="#([a-z-]+)"/g, `href="${pageUrl(a.slug)}#$1"`),
+      md: vmd.replace(/\]\(#([a-z-]+)\)/g, `](${pageUrl(a.slug)}#$1)`).replace(/\]\(([a-z0-9-]+\.png)\)/g, `](${pageUrl(a.slug)}$1)`).trim() };
+  });
+  ({ page, mirror, copy } = main); keyPrefix = '';
+  const unplaced = images.filter((i) => !i.file.startsWith('cover-') && i !== numbers && !placedAnywhere.has(i.file));
   if (unplaced.length) throw new Error(`${a.slug}: no place in the article for ${unplaced.map((i) => i.file).join(', ')}`);
 
   // The Markdown copy: sibling-article links and the image point at this site, absolutely.
   const mdCopy = md
+    .replace(/\]\(#([a-z-]+)\)/g, `](${pageUrl(a.slug)}#$1)`)
     .replace(/\]\((https?:[^)\s]+)\)/g, (m, url) => `](${linkFor(url, 'copy')})`)
     .replace(/\]\(([a-z0-9-]+\.png)\)/g, `](${pageUrl(a.slug)}$1)`);
 
@@ -651,10 +753,10 @@ for (const a of ARTICLES) {
     } else shares.push({ id, label, file, text });
   }
 
-  const info = { ...a, title, subtitle, words, minutes, cover, images, shares };
+  const info = { ...a, title, subtitle, words, minutes, cover, images, shares, versionList: versions };
   built.push(info);
 
-  const kitData = JSON.stringify({ richHtml: copy.join('\n') }).replace(/</g, '\\u003c');
+  const kitData = JSON.stringify({ richHtml: copy.join('\n').replace(/href="#([a-z-]+)"/g, `href="${pageUrl(a.slug)}#$1"`), versions: Object.fromEntries(versions.filter((v) => !v.main).map((v) => [v.id, { title: v.title, richHtml: v.richHtml, md: v.md }])) }).replace(/</g, '\\u003c');
   fs.writeFileSync(path.join(out, 'index.html'), articlePage(info, page.join('\n'), mdCopy, kitData));
   writeIcon(out, info.theme ?? info.slug, info.slug);
   if (SYNC_PROJECTS && a.mirrorDir) syncProjectArticle(info, mirror.join('\n'), mdCopy, kitData);
@@ -742,9 +844,148 @@ function themeSwitchHtml() { return `<button type="button" class="theme-switch" 
       <svg class="ti ti-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
     </button>`; }
 
+/*
+ * A game card: the game on a phone, a short guide that steps through its screens, and a real link
+ * to play it. In the article:
+ *   [game chime]
+ *   name | Chime Rush 40
+ *   kind | Slot · 40 lines
+ *   url | https://chimerush40.edgarasneverdauskas.com/
+ *   color | #e0a526
+ *   screen | chime-1.jpg | Set your bet and press Start.
+ * Each step is a button that shows its screen; the screens also swipe. A paste (copy) gets the
+ * name, the kind and the link, since a guide like this doesn't survive being pasted anywhere.
+ */
+/* A bar chart you can switch between measures:
+ *   [bars Title]
+ *   metrics | Claude, hours (estimate) | My messages | ...
+ *   Lilac Lantern | #9b7bff | 35.9 | 43 | ...      (a value is shown as typed; its number sets the bar)
+ *   note | Where the numbers come from.
+ * The bars re-sort for each measure. A paste gets nothing: the same numbers follow as a table. */
+function barChart(b, a, mode) {
+  if (mode === 'copy') return '';
+  const [head, ...lines] = b.split('\n');
+  const title = head.slice(6, -1).trim();
+  const cells = (l) => l.split('|').map((s) => s.trim());
+  const metrics = cells(lines.find((l) => l.startsWith('metrics |'))).slice(1);
+  const note = lines.find((l) => l.startsWith('note |'))?.slice(6).trim();
+  const rows = lines.filter((l) => !/^(metrics|note) \|/.test(l)).map(cells);
+  for (const r of rows) if (r.length !== metrics.length + 2) throw new Error(`${a.slug}: bar row "${r[0]}" needs a colour and ${metrics.length} values`);
+  const n = (s) => parseFloat(s.replace(/[^0-9.]/g, '')) || 0;
+  const uid = 'bars-' + title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const tabs = metrics.map((m, k) => `<button type="button" data-metric="${k}" aria-pressed="${k === 0}">${esc(m)}</button>`).join('');
+  const bars = rows.map(([name, color, ...v]) => `<li style="--c:${attr(color)}" data-v="${attr(v.map(n).join(','))}" data-t="${attr(v.join('|'))}"><span class="bar-name">${esc(name)}</span><span class="bar-track"><span class="bar-fill"></span></span><span class="bar-val">${esc(v[0])}</span></li>`).join('');
+  return `<figure class="bars" id="${uid}">
+  <figcaption class="bars-title">${esc(title)}</figcaption>
+  <div class="bars-tabs" role="group" aria-label="Measure to show">${tabs}</div>
+  <ol class="bars-list">${bars}</ol>
+  ${note ? `<p class="bars-note">${inline(note, a, mode)}</p>` : ''}
+</figure>`;
+}
+
+// lines of a block as arrays of cells, by their first word: "row | a | b" → rows.row = [[a, b], ...]
+function blockLines(b) {
+  const [head, ...lines] = b.split('\n');
+  const by = {};
+  for (const l of lines) { const [k, ...v] = l.split('|').map((s) => s.trim()); (by[k] ??= []).push(v); }
+  return { title: head.replace(/^\[[a-z]+ /, '').replace(/\]$/, '').trim(), by };
+}
+function blockId(kind, title) { return kind + '-' + title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40); }
+
+/* [stages Title] — bars on a week's axis; tap one to read it. A paste gets the table.
+ *   axis | 0 | 178 | Sat 19, Sun 20, ...          (hours from the first day's midnight, and day labels)
+ *   stage | Web games | #b0a8ff | 17.85 | Sat 17:51 | What it was | By Saturday
+ *   note | ... */
+function stagesChart(b, a, mode) {
+  const { title, by } = blockLines(b);
+  const [from, to, days] = by.axis[0]; const span = +to - +from;
+  const stages = by.stage;
+  if (mode === 'copy') return `<table><thead><tr><th>Stage</th><th>Started</th><th>What it was</th><th>By Saturday</th></tr></thead><tbody>${stages.map(([n, , , when, what, end]) => `<tr><td>${esc(n)}</td><td>${esc(when)}</td><td>${inline(what, a, mode)}</td><td>${inline(end, a, mode)}</td></tr>`).join('')}</tbody></table>`;
+  const dl = days.split(',').map((s) => s.trim());
+  const rows = stages.map(([n, c, at, when, what, end], k) => `<li style="--c:${attr(c)};--at:${((+at - +from) / span * 100).toFixed(2)}%"><button type="button" class="st-row" aria-expanded="${k === 0}" aria-controls="${blockId('st', title)}-${k}"><span class="st-head"><span class="st-name">${esc(n)}</span><span class="st-when">${esc(when)}</span></span><span class="st-track"><span class="st-bar"></span></span></button><div class="st-more" id="${blockId('st', title)}-${k}"${k === 0 ? '' : ' hidden'}><p><b>What it was.</b> ${inline(what, a, mode)}</p><p><b>By Saturday.</b> ${inline(end, a, mode)}</p></div></li>`).join('');
+  return `<figure class="chart stages" id="${blockId('stages', title)}">
+  <figcaption class="chart-title">${esc(title)}</figcaption>
+  <p class="chart-hint">Tap a stage to read it.</p>
+  <ol class="st-list">${rows}</ol>
+  <div class="st-axis" aria-hidden="true">${dl.map((d, k) => `<span style="--at:${(k * 24 / span * 100).toFixed(2)}%">${esc(d)}</span>`).join('')}</div>
+  ${by.note ? `<p class="chart-note">${inline(by.note[0].join('|'), a, mode)}</p>` : ''}
+</figure>`;
+}
+
+/* [split Title] — one bar split into parts, and a list below it; tap a part to read it.
+ *   part | 264 | passed | #7ee0b8 | detail      (the first part is the whole's main share)
+ *   note | ... */
+function splitChart(b, a, mode) {
+  const { title, by } = blockLines(b);
+  const parts = by.part; const total = parts.reduce((s, p) => s + +p[0], 0);
+  if (mode === 'copy') return `<ul>${parts.map(([n, l, , d]) => `<li><strong>${esc(n)} ${inline(l, a, mode)}</strong>${d ? `: ${inline(d, a, mode)}` : ''}</li>`).join('')}</ul>`;
+  const id = blockId('split', title);
+  const seg = parts.map(([n, l, c], k) => `<button type="button" class="sp-seg" data-part="${k}" style="--c:${attr(c)};flex:${n} 0 0" aria-label="${attr(n + ' ' + l)}"><span>${+n / total > 0.12 ? `${esc(n)} ${esc(l)}` : esc(n)}</span></button>`).join('');
+  const list = parts.map(([n, l, c, d], k) => `<li style="--c:${attr(c)}"><button type="button" class="sp-item" data-part="${k}" aria-pressed="false"><span class="sp-n">${esc(n)}</span><span class="sp-l">${inline(l, a, mode)}</span></button>${d ? `<p class="sp-d" hidden>${inline(d, a, mode)}</p>` : ''}</li>`).join('');
+  return `<figure class="chart split" id="${id}">
+  <figcaption class="chart-title">${esc(title)}</figcaption>
+  <div class="sp-bar">${seg}</div>
+  <ul class="sp-list">${list}</ul>
+  ${by.note ? `<p class="chart-note">${inline(by.note[0].join('|'), a, mode)}</p>` : ''}
+</figure>`;
+}
+
+/* [flow Title] — how the work moved, top to bottom. Tap a step to read it; the helpers' dots
+ * light up by group.
+ *   me | Me | 487 messages, to whichever chat | what it means
+ *   chats | 9 long-running chats; up to 9 busy at once | Chime Rush 40, Nightcap, ...
+ *   between | 637 | messages between chats
+ *   group | 24 | #ffd166 | Christmas night | review passes over the escape game
+ *   tools | 8,725 | shell commands
+ *   note | ... */
+function flowChart(b, a, mode) {
+  const { title, by } = blockLines(b);
+  const groups = by.group; const helpers = groups.reduce((s, g) => s + +g[0], 0);
+  if (mode === 'copy') return '';
+  const [me] = by.me; const [chatsLine, chatList] = by.chats[0];
+  const dots = groups.flatMap(([n, c], k) => Array.from({ length: +n }, () => `<i style="--c:${attr(c)}" data-g="${k}"></i>`)).join('');
+  const legend = groups.map(([n, c, when, what], k) => `<li style="--c:${attr(c)}"><button type="button" data-g="${k}" aria-pressed="false"><span class="fl-n">${esc(n)}</span><span><b>${esc(when)}</b> ${inline(what, a, mode)}</span></button></li>`).join('');
+  return `<figure class="chart flow" id="${blockId('flow', title)}">
+  <figcaption class="chart-title">${esc(title)}</figcaption>
+  <div class="fl-step fl-me"><b>${esc(me[0])}</b><span>${inline(me[1], a, mode)}</span></div>
+  <div class="fl-step"><ul class="fl-chats">${chatList.split(',').map((c) => `<li>${esc(c.trim())}</li>`).join('')}</ul><span class="fl-sub">${inline(chatsLine, a, mode)}</span></div>
+  <div class="fl-step fl-pair">${by.between.map(([n, l]) => `<div><b>${esc(n)}</b><span>${inline(l, a, mode)}</span></div>`).join('')}</div>
+  <div class="fl-step fl-helpers"><p><b>${helpers}</b> helper launches. Tap a group to light it up.</p><div class="fl-dots" aria-hidden="true">${dots}</div><ul class="fl-legend">${legend}</ul></div>
+  <div class="fl-step fl-tools">${by.tools.map(([n, l]) => `<div><b>${esc(n)}</b><span>${inline(l, a, mode)}</span></div>`).join('')}</div>
+  ${by.note ? `<p class="chart-note">${inline(by.note[0].join('|'), a, mode)}</p>` : ''}
+</figure>`;
+}
+
+function gameCard(b, a, mode) {
+  const [head, ...lines] = b.split('\n');
+  const id = /^\[game ([a-z0-9-]+)\]/.exec(head)?.[1];
+  const f = {}; const screens = [];
+  for (const l of lines) { const [k, ...v] = l.split('|').map((s) => s.trim()); if (k === 'screen') screens.push(v); else f[k] = v.join('|'); }
+  if (!id || !f.name || !f.url || !screens.length) throw new Error(`${a.slug}: a [game] block needs an id, a name, a url and screens`);
+  for (const [file] of screens) if (!fs.existsSync(path.join(a.dir, 'screens', file))) throw new Error(`${a.slug}: screens/${file} is missing`);
+  const host = new URL(f.url).host;
+  if (mode === 'copy') return `<p><strong>${esc(f.name)}</strong>, ${esc(f.kind ?? '')}: <a href="${attr(f.url)}">${esc(host)}</a></p>`;
+  const shots = screens.map(([file, cap], k) => `<li><img src="screens/${attr(file)}" alt="${attr(f.name)}, screen ${k + 1} of ${screens.length}: ${attr(cap)}" width="750" height="1624" loading="lazy" decoding="async"></li>`).join('');
+  const steps = screens.map(([, cap], k) => `<li><button type="button" data-step="${k}"${k === 0 ? ' aria-current="step"' : ''}><span class="n">${k + 1}</span>${esc(cap)}</button></li>`).join('');
+  return `<section class="game" id="game-${id}" style="--c:${attr(f.color ?? 'var(--accent)')}" aria-label="${attr(f.name)}">
+  <div class="game-phone">
+    <ul class="game-shots" tabindex="0" aria-label="${attr(f.name)} screens, swipe or use the steps">${shots}</ul>
+    <button type="button" class="game-nav prev" data-dir="-1" aria-label="Previous screen">‹</button><button type="button" class="game-nav next" data-dir="1" aria-label="Next screen">›</button>
+  </div>
+  <div class="game-side">
+    <p class="game-kind">${esc(f.kind ?? '')}</p>
+    <h3 class="game-name">${esc(f.name)}</h3>
+    ${f.about ? `<p class="game-about">${inline(f.about, a, mode)}</p>` : ''}
+    <ol class="game-steps">${steps}</ol>
+    <a class="game-play" href="${attr(f.url)}" rel="noopener">Play ${esc(f.name)}<span aria-hidden="true"> ↗</span></a>
+    <p class="game-links">${f.story ? `<a href="${attr(f.story)}">Read its story</a>` : ''}${f.code ? `<a href="${attr(f.code)}">Code on GitHub ↗</a>` : ''}</p>
+  </div>
+</section>`;
+}
+
 function figure(i, { hero = false } = {}) {
-  return `<figure class="fig${hero ? ' fig-cover' : ''}" id="fig-${i.key}">
-  <div class="frame"><img src="${i.file}" alt="${attr(i.alt)}" width="${i.w}" height="${i.h}" decoding="async" tabindex="0" role="button" aria-label="Open this picture"${hero ? ' fetchpriority="high"' : ' loading="lazy"'}></div>
+  return `<figure class="fig${hero ? ' fig-cover' : ''}${i.bare && !hero ? ' fig-bare' : ''}" id="fig-${i.key}">
+  <div class="frame${i.links ? ' has-spots' : ''}"><img src="${i.file}" alt="${attr(i.alt)}" width="${i.w}" height="${i.h}" decoding="async" tabindex="0" role="button" aria-label="Open this picture"${hero ? ' fetchpriority="high"' : ' loading="lazy"'}>${i.links ? `<div class="spots">${i.links.map(([href, name]) => `<a href="${href}" aria-label="Go to ${attr(name)}" title="${attr(name)}"></a>`).join('')}</div>` : ''}</div>
   <figcaption>
     <p class="cap" id="cap-${i.key}">${esc(i.caption)}</p>
     <div class="fig-tools">
@@ -822,16 +1063,16 @@ function kit(a, md) {
           <p class="share-meta">${num([...s.text].length)} characters</p>
           <pre id="share-${s.id}" tabindex="0">${esc(s.text)}</pre>
         </div>`).join('\n');
-  return `<aside class="kit" aria-label="Share kit">
-    <details class="kit-box" id="kit">
+  return `<aside class="kit" id="kit-aside" aria-label="Share kit">
+    <details class="kit-box" id="kit" open>
       <summary><span class="kit-sum"><span class="kit-title">Share kit</span><span class="kit-hint">Copy the story, images and posts</span></span></summary>
       <div class="kit-body">
         <section aria-labelledby="kit-story">
-          <h2 id="kit-story">Story</h2>
+          <h2 id="kit-story"><span data-kit-version>Story</span></h2>
           <div class="btn-grid">
             <button type="button" class="btn primary" data-copy-rich>Copy article as rich text</button>
-            <button type="button" class="btn" data-copy="story-title">Copy title</button>
-            <button type="button" class="btn" data-copy="story-dek">Copy subtitle</button>
+            <button type="button" class="btn" data-copy="story-title" data-kit="title">Copy title</button>
+            <button type="button" class="btn" data-copy="story-dek" data-kit="dek">Copy subtitle</button>
             <button type="button" class="btn wide" data-copy="md-source">Copy article as Markdown</button>
           </div>
           <p class="kit-note">Rich text keeps the headings, bold, lists and links when pasted into an editor such as Medium or LinkedIn. Images aren’t included: the copy has a bold line where each one goes, with its address, caption and alt text.</p>
@@ -859,18 +1100,85 @@ function siteFoot(back, mirror = false) {
 </footer>`;
 }
 
+// Version tabs: one story told several ways on one page. Each tab has an address (#id), so a link
+// can open a given version; without JavaScript every version shows, one after another.
+
+function mainVersionAttrs(a) {
+  const v = a.versionList?.find((x) => x.main);
+  return v ? ` class="version" id="v-${v.id}" data-version="${v.id}"` : '';
+}
+function versionTabs(a) {
+  const VERSION_ICONS = {
+    book: '<path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2z"/><path d="M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/>',
+    agents: '<rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-2.5a2.5 2.5 0 0 1 2.5-2.5h9a2.5 2.5 0 0 1 2.5 2.5V17"/>',
+    question: '<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+    clapper: '<path d="M4 11h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="m4 11-.9-3.4a1 1 0 0 1 .7-1.2l13.5-3.6a1 1 0 0 1 1.2.7L19.4 7"/><path d="m8.5 5.3 2.4 4M14 3.9l2.4 4"/>',
+    chart: '<path d="M3 3v18h18"/><path d="M8 17v-5M13 17V8M18 17v-9"/>',
+  };
+  const icon = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${VERSION_ICONS[k]}</svg>`;
+  // a hidden version (a game's own story) has no tab: it opens from a link, under its parent's tab
+  const tabs = a.versionList.filter((v) => !v.hidden).map((v) => `<li><a href="#${v.id}" data-version-tab="${v.id}">${icon(v.icon)}<span>${esc(v.label)}<small>${esc(v.sub)}</small></span></a></li>`).join('');
+  return `<nav class="vtabs" aria-label="Ways to read this story"><ul>${tabs}</ul></nav>
+    <script>
+    (() => {
+      const ids = ${JSON.stringify(a.versionList.map((v) => v.id))};
+      const parent = ${JSON.stringify(Object.fromEntries(a.versionList.filter((v) => v.parent).map((v) => [v.id, v.parent])))};
+      const show = (scroll) => {
+        // a link to something inside one version (a game's card) opens that version and scrolls to it
+        const target = location.hash.length > 1 && !ids.includes(location.hash.slice(1)) ? document.getElementById(location.hash.slice(1)) : null;
+        const inside = target?.closest('.version[data-version]')?.dataset.version;
+        const id = inside ?? (ids.includes(location.hash.slice(1)) ? location.hash.slice(1) : ids[0]);
+        document.querySelectorAll('.version[data-version]').forEach((p) => { p.hidden = p.dataset.version !== id; });
+        document.querySelectorAll('[data-version-tab]').forEach((t) => (t.dataset.versionTab === (parent[id] ?? id) ? t.setAttribute('aria-current', 'page') : t.removeAttribute('aria-current')));
+        // the share kit follows the open tab: title, subtitle, Markdown and rich text are this version's
+        const main = !document.getElementById(id + '-title');
+        document.documentElement.dataset.openVersion = main ? '' : id;
+        const kd = JSON.parse(document.getElementById('kit-data')?.textContent || '{}');
+        const md = document.getElementById('md-source');
+        if (md) { md.dataset.main ??= md.value; md.value = main ? md.dataset.main : kd.versions[id].md; }
+        const t = document.querySelector('[data-kit="title"]'); if (t) t.dataset.copy = main ? 'story-title' : id + '-title';
+        const d = document.querySelector('[data-kit="dek"]'); if (d) d.dataset.copy = main ? 'story-dek' : id + '-dek';
+        const label = document.querySelector('[data-kit-version]'); if (label) label.textContent = 'This tab: ' + document.querySelector('[data-version-tab="' + (parent[id] ?? id) + '"] span').firstChild.textContent;
+        document.title = (main ? document.getElementById('story-title') : document.getElementById(id + '-title')).textContent;
+        // back to the top of the story: a stuck bar is always "in view", so scrollIntoView would not move
+        const bar = document.querySelector('.vtabs').offsetHeight + (document.querySelector('.site-head')?.offsetHeight ?? 0);
+        if (inside) requestAnimationFrame(() => scrollTo({ top: target.getBoundingClientRect().top + scrollY - bar - 16, behavior: scroll ? 'smooth' : 'auto' }));
+        else if (scroll) scrollTo(0, Math.max(0, document.getElementById('story').getBoundingClientRect().top + scrollY - (document.querySelector('.site-head')?.offsetHeight ?? 0) - 8));
+      };
+      addEventListener('hashchange', () => show(true));
+      document.addEventListener('DOMContentLoaded', () => show(false));
+    })();
+    </script>`;
+}
+function versionPanel(v) {
+  return `    <div class="version${v.hidden ? ' version-game' : ''}" id="v-${v.id}" data-version="${v.id}">
+    <header class="story-head">
+      <p class="kicker">${esc(v.sub)}</p>
+      <h1 id="${v.id}-title">${esc(v.title)}</h1>
+      <p class="dek" id="${v.id}-dek">${esc(v.subtitle)}</p>
+      <p class="byline"><span>${AUTHOR}</span><span>${v.minutes} min read</span><span>${num(v.words)} words</span></p>
+    </header>
+    <div class="prose">
+${v.body}
+    </div>
+    </div>`;
+}
+
 function articlePage(a, body, md, kitData, { mirror = false } = {}) {
   const url = mirror ? `${a.project}/article/` : pageUrl(a.slug);
   return `${head({ pageKey: a.theme ?? a.slug, slug: a.slug, title: a.title, description: a.subtitle, image: url + a.cover.file, imageAlt: a.cover.alt, imageW: a.cover.w, imageH: a.cover.h, url, canonical: pageUrl(a.slug), type: 'article', fontsLink: a.fontsLink, base: mirror ? './' : '../', counted: !mirror && !a.draft, noindex: !!a.draft })}
 <body>
+<script>try{var k=localStorage.getItem('kit');}catch(e){}document.documentElement.dataset.kit=k||(matchMedia('(min-width: 1100px)').matches?'open':'closed');</script>
 <a class="skip" href="#story">Skip to the article</a>
 <header class="site-head">
   <nav aria-label="Site"><a class="home" href="${mirror ? `${SITE_URL}/` : '../'}"><span aria-hidden="true">←</span> All articles</a></nav>
-  <div class="head-end"><a class="head-link" href="${POSTS_URL}/">Posts</a>${themeSwitchHtml()}</div>
+  <div class="head-end"><button type="button" class="kit-switch" aria-controls="kit-aside" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg><span>Share kit</span></button><a class="head-link" href="${POSTS_URL}/">Posts</a>${themeSwitchHtml()}</div>
 </header>
 <main class="layout" id="main">
   ${kit(a, md)}
   <article class="story" id="story" aria-labelledby="story-title" tabindex="-1">
+    ${a.versionList?.length ? versionTabs(a) : ''}
+    <div${mainVersionAttrs(a)}>
     <header class="story-head">
       <p class="kicker">${esc(a.kicker)}</p>
       <h1 id="story-title">${esc(a.title)}</h1>
@@ -882,6 +1190,8 @@ function articlePage(a, body, md, kitData, { mirror = false } = {}) {
     <div class="prose" id="article-body">
 ${body}
     </div>
+    </div>
+${(a.versionList ?? []).filter((v) => !v.main).map((v) => versionPanel(v)).join('\n')}
     ${alsoEnd(a, LISTED, mirror)}
   </article>
 </main>
