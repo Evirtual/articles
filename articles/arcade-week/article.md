@@ -17,7 +17,7 @@ All seven open from **[the arcade](https://arcade.edgarasneverdauskas.com/)**, f
 - **[Velvet River](https://velvetriver.edgarasneverdauskas.com/)**: No-Limit Hold'em against computer players with styles, skill levels and moods, up to a 10,000-player tournament.
 - **[Lucky Foil](https://luckyfoil.edgarasneverdauskas.com/)**: six scratch tickets, each with an exact prize table.
 - **[Jade Lattice](https://jadelattice.edgarasneverdauskas.com/)**: Sudoku with one solution per puzzle, graded by the techniques a solver needs.
-- **[Lilac Lantern](https://lilaclantern.edgarasneverdauskas.com/)**: an escape game played by lantern light, with rooms, puzzle boxes and dark rooms. Four levels of each kind are built, of six planned, and the game says so.
+- **[Lilac Lantern](https://lilaclantern.edgarasneverdauskas.com/)**: an escape game played by lantern light, with rooms, puzzle boxes and dark rooms. Five levels of each kind are built, of six planned, and the game says so.
 - **[Pebble Tide](https://pebbletide.edgarasneverdauskas.com/)**: a match-three puzzle in a tide pool, with bosses and a gate to space.
 
 Each is plain HTML, CSS and JavaScript in its own repository on GitHub Pages. An eighth repository, arcade-kit, holds what they share.
@@ -143,6 +143,6 @@ How sure is $1,070? The token counts are measured: every reply in the logs recor
 
 ## Where it stands
 
-The arcade is live at [arcade.edgarasneverdauskas.com](https://arcade.edgarasneverdauskas.com/), with a cabinet for each game that turns round to show its facts, its source code and an Android download. The downloads are test builds, in no store. The games are in the optimisation stage now, and Lilac Lantern still has two levels of each kind to build. Some of them will go to Google Play once they've been tested thoroughly. Each game will also get its own story: where the idea came from, what went wrong and how it got fixed.
+The arcade is live at [arcade.edgarasneverdauskas.com](https://arcade.edgarasneverdauskas.com/), with a cabinet for each game that turns round to show its facts, its source code and an Android download. The downloads are test builds, in no store. The games are in the optimisation stage now, and Lilac Lantern still has one level of each kind to build. Some of them will go to Google Play once they've been tested thoroughly. Each game will also get its own story: where the idea came from, what went wrong and how it got fixed.
 
 *Play them at [arcade.edgarasneverdauskas.com](https://arcade.edgarasneverdauskas.com/). The code is on GitHub at [github.com/Evirtual](https://github.com/Evirtual). Built with Claude Code, Claude Opus 5.5 and Claude Opus 5.6.*

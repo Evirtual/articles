@@ -1,6 +1,6 @@
 # Lilac Lantern: the game built three times
 
-*An escape game played by lantern light. It took three versions, a night of review agents and about a third of the week's cost, and it still has two levels of each kind to build.*
+*An escape game played by lantern light. It took three versions, a night of review agents and about a third of the week's cost, and it still has one level of each kind to build.*
 
 [game lilac-tour]
 name | Lilac Lantern
