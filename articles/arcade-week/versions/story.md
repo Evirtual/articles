@@ -93,12 +93,12 @@ screen | lilac-3.jpg | The Menu shows what you have escaped and what's next.
 [game pebble]
 name | Pebble Tide
 kind | Match-three
-about | A match-three puzzle in a tide pool, with bosses and a gate to space.
+about | A match-three puzzle from a tide pool to space: 56 stops in eight places, a guardian at the end of each, and 16 special levels played out beside the board.
 story | ../arcade-pebble-tide/
 code | https://github.com/Evirtual/pebble-tide
 url | https://pebbletide.edgarasneverdauskas.com/
 color | #f0875a
-screen | pebble-1.jpg | Levels run along the shore.
+screen | pebble-1.jpg | The way starts at the shore, seven stops to a place.
 screen | pebble-2.jpg | Each level has a goal and a move count.
 screen | pebble-3.jpg | Slide a piece to line up three.
 

@@ -18,7 +18,7 @@ All seven open from **[the arcade](https://arcade.edgarasneverdauskas.com/)**, f
 - **[Lucky Foil](https://luckyfoil.edgarasneverdauskas.com/)**: six scratch tickets, each with an exact prize table.
 - **[Jade Lattice](https://jadelattice.edgarasneverdauskas.com/)**: Sudoku with one solution per puzzle, graded by the techniques a solver needs.
 - **[Lilac Lantern](https://lilaclantern.edgarasneverdauskas.com/)**: an escape game played by lantern light, with rooms, puzzle boxes and dark rooms. Five levels of each kind are built, of six planned, and the game says so.
-- **[Pebble Tide](https://pebbletide.edgarasneverdauskas.com/)**: a match-three puzzle in a tide pool, with bosses and a gate to space.
+- **[Pebble Tide](https://pebbletide.edgarasneverdauskas.com/)**: a match-three puzzle from a tide pool to space: 56 stops in eight places, a guardian at the end of each, and 16 special levels played out beside the board.
 
 Each is plain HTML, CSS and JavaScript in its own repository on GitHub Pages. An eighth repository, arcade-kit, holds what they share.
 
