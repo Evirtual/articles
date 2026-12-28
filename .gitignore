@@ -1,4 +1,4 @@
 node_modules/
-screens/
+/articles/*/screens/
 .DS_Store
 Thumbs.db
