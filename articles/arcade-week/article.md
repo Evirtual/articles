@@ -57,7 +57,7 @@ The best one came on Friday. Jade Lattice passed every test on the laptop, and C
 
 **A faster way that was slower.** To stop Pebble Tide's lag, its splashes were moved into a thread of their own. On a phone with slow graphics that was worse: the thread drew so many more frames that the pieces had to wait. It was undone 33 minutes later.
 
-**A shuffle from a small pool.** Velvet River's deals started from one secure 32-bit number, so only about 4.3 billion different decks could ever come up. "So the card shuffle was not random before?" It was random, but from a pool that's tiny for a deck of cards. Now each step of the shuffle draws its own secure number. That was committed on Saturday morning and wasn't live yet at the cut-off.
+**A shuffle from a small pool.** Velvet River's deals started from one secure 32-bit number, so only about 4.3 billion different decks could ever come up. "So the card shuffle was not random before?" It was random, but from a pool that's tiny for a deck of cards. Now each step of the shuffle draws its own secure number. That was committed on Saturday morning, wasn't live yet at the cut-off, and is live now.
 
 ## The numbers
 

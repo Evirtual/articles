@@ -10,7 +10,7 @@ code | https://github.com/Evirtual/jade-lattice
 url | https://jadelattice.edgarasneverdauskas.com/
 color | #2fa36e
 screen | jade-t1.jpg | A new puzzle, with its level and time on top.
-screen | jade-t2.jpg | A hint points at one cell and says why.
+screen | jade-t2.jpg | A hint fills in one cell, and every hint is counted.
 screen | jade-t3.jpg | Pencil notes for the digits you are unsure of.
 screen | jade-t4.jpg | The Menu: your puzzle, new puzzles and help.
 screen | jade-t5.jpg | Colours and highlights.
