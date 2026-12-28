@@ -5,12 +5,13 @@
 [game lilac-tour]
 name | Lilac Lantern
 kind | Escape game
-about | An escape game played by lantern light, with rooms, puzzle boxes and dark rooms.
+about | An escape game played by lantern light, with rooms, puzzle boxes that turn in 3D, and dark rooms: five levels of each so far.
 code | https://github.com/Evirtual/lilac-lantern
 url | https://lilaclantern.edgarasneverdauskas.com/
 color | #9b7bff
 screen | lilac-t1.jpg | Swipe between doorways, then step in.
-screen | lilac-t2.jpg | Puzzle boxes: drawers, lids and panels.
+screen | lilac-t2.jpg | Puzzle boxes turn in 3D on their table.
+screen | lilac-t7.jpg | One turn shows the next side, here with a small drawer.
 screen | lilac-t3.jpg | Lights out: a dark room and a small light.
 screen | lilac-t4.jpg | Levels as windows along a path, each opening after the one before.
 screen | lilac-t6.jpg | What you have escaped, kind by kind.
@@ -22,6 +23,7 @@ screen | lilac-t6.jpg | What you have escaped, kind by kind.
 - **Wednesday 12:20** From two mockups I picked the one lit by a lantern. By 12:47 the game was rebuilt from nothing.
 - **Thursday and Friday** Test tools played every level with real finger taps and found two ways to get stuck for good. A light you couldn't drag with a finger failed 273 checks before its fix and none after.
 - **Christmas night** I said objects were "still not at the production level" and went to bed. By morning five rounds of review had gone through every room and lock.
+- **Since then** The puzzle boxes turn in 3D on their table, by a swipe or the arrows. Tools work as in life: a knife lifts a floorboard, keys fit their keyholes, matches light the wall lamps.
 
 ## By the numbers
 

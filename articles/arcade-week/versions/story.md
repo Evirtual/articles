@@ -81,7 +81,7 @@ screen | jade-3.jpg | The Menu shows your puzzle and starts a new one.
 [game lilac]
 name | Lilac Lantern
 kind | Escape game
-about | An escape game played by lantern light, with rooms, puzzle boxes and dark rooms.
+about | An escape game played by lantern light, with rooms, puzzle boxes that turn in 3D, and dark rooms: five levels of each so far.
 story | ../arcade-lilac-lantern/
 code | https://github.com/Evirtual/lilac-lantern
 url | https://lilaclantern.edgarasneverdauskas.com/
