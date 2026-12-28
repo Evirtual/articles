@@ -23,7 +23,7 @@ screen | pebble-t7.jpg | Your progress, place by place.
 - **Thursday 10:02** "ok make it live, I want my girlfriend to test it." Within the hour it had guardians to beat and, my idea, a gate to space behind the last one.
 - **Thursday evening** It lagged on my Pixel 6 when animations played. That started the speed work on every game.
 - **Friday** Space creatures tried and taken back within half an hour. And one speed fix made things worse on slow graphics, so it was undone 33 minutes later.
-- **Since then** Every one of the eight places has seven stops now, 56 in all. Sixteen of them are played out beside the board, like a castle the waves keep washing at.
+- **Since then** Every one of the eight places has seven stops now, 56 in all. Sixteen of them are played out beside the board, like a castle the waves keep washing at. They and the guardians are played on seven columns, so the pieces are larger.
 
 ## By the numbers
 
