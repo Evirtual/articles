@@ -1,6 +1,6 @@
 # The arcade dashboard: watching seven games while they're built
 
-*The arcade shows finished games to everybody. This shows them unfinished, to me. It started as a loose idea between two bug reports, and the first version was there eight minutes after I'd finished describing it.*
+*The arcade shows finished games to everybody. This shows them unfinished, to me. It started as a loose idea in the middle of bug reports, and the first version was there eight minutes after I'd finished describing it.*
 
 ## Why I wanted it
 
@@ -20,7 +20,7 @@ That was 14:05. At 14:13 the first version was saved.
 - **Working now.** What each game's chat says it's doing, and when it last gave a sign.
 - **Tasks with time left.** The job in hand has a yellow bar and an estimate. Finished ones show the real time.
 - **Activity and changes.** What just happened, which files changed, and what is saved but not live yet. A click on a commit opens its details.
-- **Seven steps to live.** From looking a game over to releasing it, as a ring around its icon.
+- **Seven steps to live.** From looking a game over to releasing it, as a row of seven bars.
 - **Memory.** How much Claude's work is using, because at one point my laptop stopped answering.
 
 It only reads. It can't change a game, and it only answers on my own laptop.
