@@ -46,6 +46,8 @@ const ALL_ARTICLES = [
     project: 'https://arcade.edgarasneverdauskas.com',
     mirrorDir: null,
     kicker: 'Seven games · one screen',
+    // the gold card is a narrow piece of the screen: shown at its real size (348 px), not stretched
+    figureWidths: { 'dash-goldcard-696.png': 348 },
     coverInCopy: true,
     theme: 'index',
     closeNote: false,
@@ -287,6 +289,10 @@ const IMAGE_LABELS = {
   'week-1400.png': 'The week, day by day',
   'agents-1400.png': 'Agents per day',
   'machine-1400.png': 'What it cost the machine',
+  // the dashboard story: screenshots of the dashboard itself
+  'dash-seven-2160.png': 'All seven games at once',
+  'dash-nextlive-2160.png': 'Being built next to live',
+  'dash-goldcard-696.png': 'The gold card',
   'fonts-1400.png': 'What the export embedded',
 };
 const SHARE_FILES = [
@@ -619,7 +625,7 @@ for (const a of ARTICLES) {
     // give its own caption.
     const label = a.labels?.[file] ?? IMAGE_LABELS[file];
     // imageLinks: a picture of several things in a row, each part a link to where the story tells it
-    return { file, key, label, alt: from.alt, caption, w, h, bare: !!a.bareFigures, links: a.imageLinks?.[file] };
+    return { file, key, label, alt: from.alt, caption, w, h, bare: !!a.bareFigures, links: a.imageLinks?.[file], maxW: a.figureWidths?.[file] };
   });
   const img = Object.fromEntries(images.map((i) => [i.file, i]));
   const cover = img['cover-medium-1500x750.png'];
@@ -1000,7 +1006,7 @@ function gameCard(b, a, mode) {
 }
 
 function figure(i, { hero = false } = {}) {
-  return `<figure class="fig${hero ? ' fig-cover' : ''}${i.bare && !hero ? ' fig-bare' : ''}" id="fig-${i.key}">
+  return `<figure class="fig${hero ? ' fig-cover' : ''}${i.bare && !hero ? ' fig-bare' : ''}${i.maxW && !hero ? ' fig-narrow' : ''}" id="fig-${i.key}"${i.maxW && !hero ? ` style="--fig-w:${+i.maxW}px"` : ''}>
   <div class="frame${i.links ? ' has-spots' : ''}"><img src="${i.file}" alt="${attr(i.alt)}" width="${i.w}" height="${i.h}" decoding="async" tabindex="0" role="button" aria-label="Open this picture"${hero ? ' fetchpriority="high"' : ' loading="lazy"'}>${i.links ? `<div class="spots">${i.links.map(([href, name]) => `<a href="${href}" aria-label="Go to ${attr(name)}" title="${attr(name)}"></a>`).join('')}</div>` : ''}</div>
   <figcaption>
     <p class="cap" id="cap-${i.key}">${esc(i.caption)}</p>

@@ -10,6 +10,8 @@ So on Wednesday afternoon I asked how to make "the whole building fixing and stu
 
 That was 14:05. At 14:13 the first version was saved.
 
+![All seven games](dash-seven-2160.png)
+
 ## What it does
 
 - **The real games, playable.** Not pictures of them. A second or so after Claude saves a file, the game on my screen changes.
@@ -22,6 +24,8 @@ That was 14:05. At 14:13 the first version was saved.
 - **Memory.** How much Claude's work is using, because at one point my laptop stopped answering.
 
 It only reads. It can't change a game, and it only answers on my own laptop.
+
+![Being built next to live](dash-nextlive-2160.png)
 
 ## How it looks
 
@@ -38,6 +42,8 @@ Most of the design came from saying no.
 | Finished game | A plain message | A golden card, with what changed folded away below it |
 
 The golden card took the most tries. The first didn't match the rest. The next said too much: a version and two texts. I asked for examples, picked one, then asked for a small divider and a number. Now a finished game shows one gold card, and that's enough.
+
+![The gold card](dash-goldcard-696.png)
 
 One idea we left out on purpose: the chat itself, inside the dashboard. It was possible. Then I asked whether we were over-engineering, and we were. I already have a chat.
 
