@@ -9,7 +9,7 @@ about | Six scratch tickets, each with an exact prize table you can read.
 code | https://github.com/Evirtual/lucky-foil
 url | https://luckyfoil.edgarasneverdauskas.com/
 color | #25b3a2
-screen | lucky-t1.jpg | Six tickets, from 1.00 to 20.00.
+screen | lucky-t1.jpg | Six tickets on a rack, from 1.00 to 20.00.
 screen | lucky-t2.jpg | Tap one to buy it and open it full size.
 screen | lucky-t3.jpg | Scratch with a finger, or reveal it all.
 screen | lucky-t4.jpg | Every ticket lists its exact prizes and odds.
@@ -22,6 +22,7 @@ screen | lucky-t6.jpg | The rules: the result is set when you buy.
 - **Sunday 19:42** The whole play area became one sheet of foil. CI blocked it: in GitHub's test browser "10,000.00" spilled out of its spot. Two minutes later prize amounts shrank to fit.
 - **Monday afternoon** The ticket picker changed three times in half an hour and ended as a grid of six tickets. The two in between were never live.
 - **Saturday 03:35** Faster scratching: only the spots under your finger are checked. When one frame got slower, Claude reported it and looked for the cause instead of shipping.
+- **Since then** The six tickets hang on a rack now, as in a shop.
 
 ## By the numbers
 

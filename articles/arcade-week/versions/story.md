@@ -62,7 +62,7 @@ story | ../arcade-lucky-foil/
 code | https://github.com/Evirtual/lucky-foil
 url | https://luckyfoil.edgarasneverdauskas.com/
 color | #25b3a2
-screen | lucky-1.jpg | Six tickets, each with its own prizes.
+screen | lucky-1.jpg | Six tickets on a rack, each with its own prizes.
 screen | lucky-2.jpg | Scratch the foil, or reveal it all.
 screen | lucky-3.jpg | Every ticket lists its exact prizes and odds.
 
@@ -74,9 +74,9 @@ story | ../arcade-jade-lattice/
 code | https://github.com/Evirtual/jade-lattice
 url | https://jadelattice.edgarasneverdauskas.com/
 color | #2fa36e
-screen | jade-1.jpg | A new puzzle every time.
-screen | jade-2.jpg | A hint points at one cell to look at.
-screen | jade-3.jpg | The Menu shows your puzzle and starts a new one.
+screen | jade-1.jpg | Pick a level. Every puzzle is new.
+screen | jade-2.jpg | A hint fills in one cell.
+screen | jade-3.jpg | The Menu shows your puzzle and the way back to the levels.
 
 [game lilac]
 name | Lilac Lantern

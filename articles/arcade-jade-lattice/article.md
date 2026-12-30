@@ -9,11 +9,11 @@ about | Sudoku with one solution per puzzle, graded by the techniques a solver n
 code | https://github.com/Evirtual/jade-lattice
 url | https://jadelattice.edgarasneverdauskas.com/
 color | #2fa36e
-screen | jade-t1.jpg | A new puzzle, with its level and time on top.
+screen | jade-t1.jpg | The game opens on a garden window. Pick a level, then play.
 screen | jade-t2.jpg | A hint fills in one cell, and every hint is counted.
 screen | jade-t3.jpg | Pencil notes for the digits you are unsure of.
-screen | jade-t4.jpg | The Menu: your puzzle, new puzzles and help.
-screen | jade-t5.jpg | Colours and highlights.
+screen | jade-t4.jpg | The Menu: your puzzle, help while you play and your record.
+screen | jade-t5.jpg | Colours, highlights and the garden behind the board.
 screen | jade-t6.jpg | Stats for each level, kept on this device.
 
 ## How it came together
@@ -22,6 +22,7 @@ screen | jade-t6.jpg | Stats for each level, kept on this device.
 - **Sunday evening** The levels are graded by what a person would need to solve them, not just by how many digits are given. An Expert puzzle needs at least one X-Wing, Swordfish or XY-Wing.
 - **Monday to Thursday** I hardly spoke to this chat. What I asked for in other games was passed on to it and done.
 - **Friday 09:54** Every test passed on the laptop, and GitHub blocked the deploy: in its older browser the board came out a few pixels smaller. The first guess, fonts, was wrong. Fixed and live by 10:04.
+- **Since then** It opens on a level screen now, with a round window onto a garden. The garden stays behind the board while you play, faded so the numbers stay clear.
 
 ## By the numbers
 
