@@ -10,8 +10,8 @@ code | https://github.com/Evirtual/chime-rush-40
 url | https://chimerush40.edgarasneverdauskas.com/
 color | #e0a526
 screen | chime-t1.jpg | Five reels, 40 lines and four jackpots on top.
-screen | chime-t2.jpg | Raise the bet and spin; a win draws its lines.
-screen | chime-t3.jpg | The win is added to your credit.
+screen | chime-t2.jpg | Raise the bet and spin.
+screen | chime-t3.jpg | A win draws its line along the symbols.
 screen | chime-t4.jpg | Pick a cabinet. The Android test app is here too.
 screen | chime-t6.jpg | The rules show what every symbol pays at your bet.
 
@@ -21,6 +21,7 @@ screen | chime-t6.jpg | The rules show what every symbol pays at your bet.
 - **Saturday evening** Twice I reported a bug that wasn't one. The held bells never moved, the screen just didn't show it; and five bells don't start Bell Rush, six do. Both times the game was right and didn't explain itself.
 - **Sunday 12:47** A winning line got stuck and kept repeating. Fixed a minute later. Then I asked whether we had tests. Nine minutes later there were, and their first run found a bug I hadn't noticed.
 - **Sunday afternoon** I asked about the Play Store and whether it could make money. The honest answer was: maybe a little, and very hard with one slot. Two minutes later I asked for blackjack instead.
+- **Since then** Winning lines draw themselves along the symbols now, and a win counts into the credit where you can see it.
 
 ## By the numbers
 

@@ -65,18 +65,20 @@ And it says what it doesn't know. The time left is an estimate and is called one
 | --- | --- |
 | Asked for | Wed 30 Dec, 14:05 |
 | First version | 14:13 the same day |
-| Saved changes on the first day | {{DAY1}} |
-| Code | about {{LINES}} lines, no packages |
+| Saved changes on the first day | 50 |
+| Code | about 800 lines, no packages |
 | Its own tests | 12, on a small made-up game |
 | Runs on | my laptop, and nowhere else |
 
-Counted from its git history on {{DATE}}. The code is in a private repository, because it reads my own folders and chats.
+Counted from its git history on 31 December 2026. The code is in a private repository, because it reads my own folders and chats.
 
 ## The first night
 
 That evening I went to bed and left the main chat in charge, with all seven games to finish. It used the dashboard's data to see which chat was working, which was waiting, and whose turn it was. That mattered more than I'd thought: speed can only be measured on a quiet laptop, and twice a measurement had to be thrown away because another game was still testing beside it.
 
-{{MORNING}}
+By a quarter to six in the morning all seven were live. Not without a mistake. Jade Lattice went out with every hint sitting on an empty gold bar, and all its tests had passed. A new picture taken for these articles gave it away. Within half an hour the fix was live too; the picture above shows both versions side by side, just before.
+
+The dashboard was wrong once more that night as well. It asked GitHub only once an hour what was live, so a game that had just gone out still read "not live yet". Now it asks every five minutes.
 
 ## What I'd take from it
 
