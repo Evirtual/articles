@@ -403,7 +403,7 @@ function highlightCss(src) {
 }
 const attr = (s) => esc(s).replace(/"/g, '&quot;');
 const decode = (s) => String(s ?? '').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
-const stripTags = (s) => decode(String(s).replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
+const stripTags = (s) => decode(String(s).replace(/<[^>]+>/g, '')).replace(/[ \t\r\n]+/g, ' ').trim();
 const pngSize = (file) => { const b = fs.readFileSync(file); return { w: b.readUInt32BE(16), h: b.readUInt32BE(20) }; };
 const num = (n) => n.toLocaleString('en-US');
 const pageUrl = (slug) => `${SITE_URL}/${slug}/`;
