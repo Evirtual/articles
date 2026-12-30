@@ -22,7 +22,7 @@ screen | lucky-t6.jpg | The rules: the result is set when you buy.
 - **Sunday 19:42** The whole play area became one sheet of foil. CI blocked it: in GitHub's test browser "10,000.00" spilled out of its spot. Two minutes later prize amounts shrank to fit.
 - **Monday afternoon** The ticket picker changed three times in half an hour and ended as a grid of six tickets. The two in between were never live.
 - **Saturday 03:35** Faster scratching: only the spots under your finger are checked. When one frame got slower, Claude reported it and looked for the cause instead of shipping.
-- **Since then** The six tickets hang on a rack now, as in a shop.
+- **Since then** The six tickets stand on a rack now, as in a shop.
 
 ## By the numbers
 

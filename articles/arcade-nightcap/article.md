@@ -21,6 +21,7 @@ screen | nightcap-t6.jpg | Change the table, here to emerald.
 - **Sunday 14:32** Cards were being dealt twice. Claude wrote a test that failed on the old code, fixed it, and a QA pass found three more problems for the same commit, six minutes after my message.
 - **Sunday 14:55** "Or keep it simple?" Claude suggested a moon meter: five winning rounds in a row pay a bonus. It simulated 200,000 rounds first, and the Rules now say the moon tips the game your way by about 5%.
 - **Tuesday afternoon** Twenty minutes of me nudging a robot dealer's face into place. One number settled it: the face sits in the middle, 25% over the table.
+- **Since then** The table has a card shoe and a discard tray now, chips move across to the bet, and a pair can be split into up to four hands.
 
 ## By the numbers
 
