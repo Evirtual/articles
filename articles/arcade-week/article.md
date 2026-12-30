@@ -143,6 +143,6 @@ How sure is $1,070? The token counts are measured: every reply in the logs recor
 
 ## Where it stands
 
-The arcade is live at [arcade.edgarasneverdauskas.com](https://arcade.edgarasneverdauskas.com/), with a cabinet for each game that turns round to show its facts, its source code and an Android download. The downloads are test builds, in no store. The games are in the optimisation stage now, and Lilac Lantern still has one level of each kind to build. Some of them will go to Google Play once they've been tested thoroughly. Each game will also get its own story: where the idea came from, what went wrong and how it got fixed.
+The arcade is live at [arcade.edgarasneverdauskas.com](https://arcade.edgarasneverdauskas.com/), with a cabinet for each game that turns round to show its facts, its source code and an Android download. The downloads are test builds, in no store. The games are in the optimisation stage now, and Lilac Lantern still has one level of each kind to build. Some of them will go to Google Play once they've been tested thoroughly. Each game also has its own story now: where the idea came from, what went wrong and how it got fixed. And the screen I watch them on while they're built has one too: [the arcade dashboard](../arcade-dashboard/).
 
 *Play them at [arcade.edgarasneverdauskas.com](https://arcade.edgarasneverdauskas.com/). The code is on GitHub at [github.com/Evirtual](https://github.com/Evirtual). Built with Claude Code, Claude Opus 5.5 and Claude Opus 5.6.*

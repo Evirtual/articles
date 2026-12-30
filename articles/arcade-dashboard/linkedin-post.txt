@@ -1,0 +1,9 @@
+I wanted to see my games while they're being built, not just hear about it.
+
+Seven games, seven chats with Claude Code, and me reading messages about what changed. So I asked for a dashboard: one screen on my laptop where the real games run, playable, and change about a second after a file is saved. The new version on the left, what players have on the right, and beside them what's being worked on and how long it may take.
+
+I described it at 14:05. The first version was there at 14:13. Then came the slower part: progress bars that pulsed too much, a list I got lost in, a "finished" card that didn't fit until it turned gold.
+
+It wasn't always right, either. It once showed a game as resting while it was in the middle of a long test. A dashboard that's wrong is worse than none, so that got fixed for every game, not just that one.
+
+The story: https://articles.edgarasneverdauskas.com/arcade-dashboard/

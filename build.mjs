@@ -37,6 +37,21 @@ const ANALYTICS = 'https://articles.goatcounter.com/count';
 // medium / linkedin: the story's other copies. project: the thing the story is about.
 const ALL_ARTICLES = [
   {
+    slug: 'arcade-dashboard',
+    // the screen that shows the seven games while they're built; written 31 December 2026
+    dir: path.join(here, 'articles', 'arcade-dashboard'),
+    sourceHtml: 'source.html',
+    medium: '',
+    linkedin: '',
+    project: 'https://arcade.edgarasneverdauskas.com',
+    mirrorDir: null,
+    kicker: 'Seven games · one screen',
+    coverInCopy: true,
+    theme: 'index',
+    closeNote: false,
+    fontsLink: '',
+  },
+  {
     slug: 'css-3d-lab-export',
     dir: path.join(here, 'articles', 'css-3d-lab-export'),
     sourceHtml: 'source.html',

@@ -106,4 +106,6 @@ screen | pebble-3.jpg | Slide a piece to line up three.
 
 One week, seven ordinary games, and a lot of work I didn't see happen. If you have questions, the [Q&A tab](#questions) answers the ones people ask most.
 
+To watch the games while they're built, I later had a screen made for that too: [the arcade dashboard](../arcade-dashboard/).
+
 *All seven games are free to play at [arcade.edgarasneverdauskas.com](https://arcade.edgarasneverdauskas.com/). Claude drafted this story from the session logs, git and CI; I checked it.*

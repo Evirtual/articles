@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en" data-page="index">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The arcade dashboard: watching seven games while they're built</title>
+<meta name="description" content="The arcade shows finished games to everybody. This shows them unfinished, to me. It started as a loose idea between two bug reports, and the first version was there eight minutes after I'd finished describing it.">
+<meta name="author" content="Edgaras Neverdauskas">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('articles-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="canonical" href="https://articles.edgarasneverdauskas.com/arcade-dashboard/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://articles.edgarasneverdauskas.com/arcade-dashboard/">
+<meta property="og:site_name" content="Articles — Edgaras Neverdauskas">
+<meta property="og:title" content="The arcade dashboard: watching seven games while they're built">
+<meta property="og:description" content="The arcade shows finished games to everybody. This shows them unfinished, to me. It started as a loose idea between two bug reports, and the first version was there eight minutes after I'd finished describing it.">
+<meta property="og:image" content="https://articles.edgarasneverdauskas.com/arcade-dashboard/cover-medium-1500x750.png">
+<meta property="og:image:alt" content="Cover in the arcade's night purple. On the left, the label Arcade · the dashboard, the title The arcade dashboard and the line: One screen that shows seven games while they're being built, on my laptop only. On the right, the icons of the seven games.">
+<meta property="og:image:width" content="1500">
+<meta property="og:image:height" content="750">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The arcade dashboard: watching seven games while they're built">
+<meta name="twitter:description" content="The arcade shows finished games to everybody. This shows them unfinished, to me. It started as a loose idea between two bug reports, and the first version was there eight minutes after I'd finished describing it.">
+<meta name="twitter:image" content="https://articles.edgarasneverdauskas.com/arcade-dashboard/cover-medium-1500x750.png">
+<meta name="twitter:image:alt" content="Cover in the arcade's night purple. On the left, the label Arcade · the dashboard, the title The arcade dashboard and the line: One screen that shows seven games while they're being built, on my laptop only. On the right, the icons of the seven games.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?v=a01b5db96f">
+<script src="../assets/site.js?v=ba01b40857" defer></script>
+<script data-goatcounter="https://articles.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<script>try{var k=localStorage.getItem('kit');}catch(e){}document.documentElement.dataset.kit=k||(matchMedia('(min-width: 1100px)').matches?'open':'closed');</script>
+<a class="skip" href="#story">Skip to the article</a>
+<header class="site-head">
+  <nav aria-label="Site"><a class="home" href="../"><span aria-hidden="true">←</span> All articles</a></nav>
+  <div class="head-end"><button type="button" class="kit-switch" aria-controls="kit-aside" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg><span>Share kit</span></button><a class="head-link" href="https://posts.edgarasneverdauskas.com/">Posts</a><button type="button" class="theme-switch" data-theme-cycle hidden aria-label="Colour theme: following the system. Click for light." title="Colour theme: following the system. Click for light.">
+      <svg class="ti ti-system" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      <svg class="ti ti-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="ti ti-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    </button></div>
+</header>
+<main class="layout" id="main">
+  <aside class="kit" id="kit-aside" aria-label="Share kit">
+    <details class="kit-box" id="kit" open>
+      <summary><span class="kit-sum"><span class="kit-title">Share kit</span><span class="kit-hint">Copy the story, images and posts</span></span></summary>
+      <div class="kit-body">
+        <section aria-labelledby="kit-story">
+          <h2 id="kit-story"><span data-kit-version>Story</span></h2>
+          <div class="btn-grid">
+            <button type="button" class="btn primary" data-copy-rich>Copy article as rich text</button>
+            <button type="button" class="btn" data-copy="story-title" data-kit="title">Copy title</button>
+            <button type="button" class="btn" data-copy="story-dek" data-kit="dek">Copy subtitle</button>
+            <button type="button" class="btn wide" data-copy="md-source">Copy article as Markdown</button>
+          </div>
+          <p class="kit-note">Rich text keeps the headings, bold, lists and links when pasted into an editor such as Medium or LinkedIn. Images aren’t included: the copy has a bold line where each one goes, with its address, caption and alt text.</p>
+          <details class="alt"><summary>Show the Markdown</summary><textarea id="md-source" rows="8" readonly aria-label="The article as Markdown"># The arcade dashboard: watching seven games while they're built
+
+*The arcade shows finished games to everybody. This shows them unfinished, to me. It started as a loose idea between two bug reports, and the first version was there eight minutes after I'd finished describing it.*
+
+## Why I wanted it
+
+Seven games, each with its own chat in Claude Code, and one main chat that hands out the work. I heard about changes in messages and saw them in pictures. That works, but it's like following a building site by post.
+
+So on Wednesday afternoon I asked how to make "the whole building fixing and stuff, more interesting and more alive". A minute later I had it clearer. The games are web pages, so they can run on my laptop all the time: "I would need like my current the not arcade, but like more like a dashboard of what is happening while it's building."
+
+That was 14:05. At 14:13 the first version was saved.
+
+## What it does
+
+- **The real games, playable.** Not pictures of them. A second or so after Claude saves a file, the game on my screen changes.
+- **Now next to live.** The version being built on the left, what players have on the right.
+- **Any screen.** Big phone, small phone, tablet, laptop, and sideways.
+- **Working now.** What each game's chat says it's doing, and when it last gave a sign.
+- **Tasks with time left.** The job in hand has a yellow bar and an estimate. Finished ones show the real time.
+- **Activity and changes.** What just happened, which files changed, and what is saved but not live yet. A click on a commit opens its details.
+- **Seven steps to live.** From looking a game over to releasing it, as a ring around its icon.
+- **Memory.** How much Claude's work is using, because at one point my laptop stopped answering.
+
+It only reads. It can't change a game, and it only answers on my own laptop.
+
+## How it looks
+
+It had to belong to the arcade: the same night purple, the same yellow, and the arcade's blocky letters for the names. Yellow means one thing here: this is moving, or this is done. Everything else stays quiet.
+
+Most of the design came from saying no.
+
+| What | First | Now |
+| --- | --- | --- |
+| Progress bar | It pulsed, then a light glided along it | Soft slanted waves that drift slowly |
+| Right side | One long list to scroll | Three tabs: Tasks, Activity, Changes |
+| Tasks | Split into done, now and prepared. I got lost in it | One list of what is going on; the rest is in Activity |
+| Pictures from the chats | A strip of them | Gone. I never looked at it |
+| Finished game | A plain message | A golden card, with what changed folded away below it |
+
+The golden card took the most tries. The first didn't match the rest. The next said too much: a version and two texts. I asked for examples, picked one, then asked for a small divider and a number. Now a finished game shows one gold card, and that's enough.
+
+One idea we left out on purpose: the chat itself, inside the dashboard. It was possible. Then I asked whether we were over-engineering, and we were. I already have a chat.
+
+## Where it was wrong
+
+A dashboard is only worth something if it's true, and this one wasn't always.
+
+**It said a game was resting while it was working.** Velvet River was in the middle of a long test, and the screen showed nothing. The test's command had the word "serve" in it, so the dashboard took it for a server that just stands there. Fixing that one case wasn't enough: "you need to show it everywhere". So every way of working was tried on all seven games: long commands, commands moved to the background, helper agents, releases, a chat that was interrupted. Several more turned out to be missing.
+
+**It said seven of seven while the last step was still running.** Now the last step says "going live" until the new version really is.
+
+**The golden card cut off its own text.** The measuring test said it fitted. A picture showed it didn't. Now both are checked.
+
+And it says what it doesn't know. The time left is an estimate and is called one. If a task runs over, the bar says so instead of waiting at 99%. A chat that has given no sign for a while isn't shown as working.
+
+## By the numbers
+
+| Arcade dashboard | |
+| --- | --- |
+| Asked for | Wed 30 Dec, 14:05 |
+| First version | 14:13 the same day |
+| Saved changes on the first day | {{DAY1}} |
+| Code | about {{LINES}} lines, no packages |
+| Its own tests | 12, on a small made-up game |
+| Runs on | my laptop, and nowhere else |
+
+Counted from its git history on {{DATE}}. The code is in a private repository, because it reads my own folders and chats.
+
+## The first night
+
+That evening I went to bed and left the main chat in charge, with all seven games to finish. It used the dashboard's data to see which chat was working, which was waiting, and whose turn it was. That mattered more than I'd thought: speed can only be measured on a quiet laptop, and twice a measurement had to be thrown away because another game was still testing beside it.
+
+{{MORNING}}
+
+## What I'd take from it
+
+Build the thing that lets you see the work, even if nobody else ever opens it. And check what it tells you, because a screen that looks sure of itself is easy to believe.
+
+*The finished games are in [the arcade](https://arcade.edgarasneverdauskas.com/). How they were made is in [seven games in a week](../arcade-week/).*</textarea></details>
+        </section>
+        <section aria-labelledby="kit-images">
+          <h2 id="kit-images">Images (2)</h2>
+          <ul class="img-list">
+        <li class="img-row">
+          <img src="cover-medium-1500x750.png" alt="" width="1500" height="750" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Open medium cover full size">
+          <p class="img-name">Medium cover<span>cover-medium-1500x750.png · 1500&nbsp;×&nbsp;750</span></p>
+          <div class="img-more">
+            <div class="fig-tools">
+              <button type="button" class="chip" data-copy="k-cap-cover-medium" aria-label="Copy caption, medium cover">Copy caption</button>
+              <button type="button" class="chip" data-copy="k-alt-cover-medium" aria-label="Copy alt text, medium cover">Copy alt</button>
+              <a class="chip" href="cover-medium-1500x750.png" download aria-label="Download image, medium cover (cover-medium-1500x750.png)">Download</a>
+            </div>
+            <details class="alt"><summary>Caption and alt text</summary>
+              <p class="lbl">Caption</p><p id="k-cap-cover-medium">The seven games the dashboard watches. Image: Edgaras Neverdauskas.</p>
+              <p class="lbl">Alt text · 251 characters</p><p id="k-alt-cover-medium">Cover in the arcade's night purple. On the left, the label Arcade · the dashboard, the title The arcade dashboard and the line: One screen that shows seven games while they're being built, on my laptop only. On the right, the icons of the seven games.</p>
+            </details>
+          </div>
+        </li>
+<li class="img-row">
+          <img src="cover-linkedin-1920x1080.png" alt="" width="1920" height="1080" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Open linkedin cover full size">
+          <p class="img-name">LinkedIn cover<span>cover-linkedin-1920x1080.png · 1920&nbsp;×&nbsp;1080</span></p>
+          <div class="img-more">
+            <div class="fig-tools">
+              <button type="button" class="chip" data-copy="k-cap-cover-linkedin" aria-label="Copy caption, linkedin cover">Copy caption</button>
+              <button type="button" class="chip" data-copy="k-alt-cover-linkedin" aria-label="Copy alt text, linkedin cover">Copy alt</button>
+              <a class="chip" href="cover-linkedin-1920x1080.png" download aria-label="Download image, linkedin cover (cover-linkedin-1920x1080.png)">Download</a>
+            </div>
+            <details class="alt"><summary>Caption and alt text</summary>
+              <p class="lbl">Caption</p><p id="k-cap-cover-linkedin">The seven games the dashboard watches. Image: Edgaras Neverdauskas.</p>
+              <p class="lbl">Alt text · 251 characters</p><p id="k-alt-cover-linkedin">Cover in the arcade's night purple. On the left, the label Arcade · the dashboard, the title The arcade dashboard and the line: One screen that shows seven games while they're being built, on my laptop only. On the right, the icons of the seven games.</p>
+            </details>
+          </div>
+        </li>
+          </ul>
+        </section>
+        <section aria-labelledby="kit-share">
+          <h2 id="kit-share">Posts (2)</h2>
+        <div class="share">
+          <div class="share-head">
+            <h3>LinkedIn post</h3>
+            <button type="button" class="chip" data-copy="share-linkedin" aria-label="Copy LinkedIn post">Copy</button>
+          </div>
+          <p class="share-meta">909 characters</p>
+          <pre id="share-linkedin" tabindex="0">I wanted to see my games while they're being built, not just hear about it.
+
+Seven games, seven chats with Claude Code, and me reading messages about what changed. So I asked for a dashboard: one screen on my laptop where the real games run, playable, and change about a second after a file is saved. The new version on the left, what players have on the right, and beside them what's being worked on and how long it may take.
+
+I described it at 14:05. The first version was there at 14:13. Then came the slower part: progress bars that pulsed too much, a list I got lost in, a "finished" card that didn't fit until it turned gold.
+
+It wasn't always right, either. It once showed a game as resting while it was in the middle of a long test. A dashboard that's wrong is worse than none, so that got fixed for every game, not just that one.
+
+The story: https://articles.edgarasneverdauskas.com/arcade-dashboard/</pre>
+        </div>
+<div class="share">
+          <div class="share-head">
+            <h3>Facebook post</h3>
+            <button type="button" class="chip" data-copy="share-facebook" aria-label="Copy Facebook post">Copy</button>
+          </div>
+          <p class="share-meta">909 characters</p>
+          <pre id="share-facebook" tabindex="0">I wanted to see my games while they're being built, not just hear about it.
+
+Seven games, seven chats with Claude Code, and me reading messages about what changed. So I asked for a dashboard: one screen on my laptop where the real games run, playable, and change about a second after a file is saved. The new version on the left, what players have on the right, and beside them what's being worked on and how long it may take.
+
+I described it at 14:05. The first version was there at 14:13. Then came the slower part: progress bars that pulsed too much, a list I got lost in, a "finished" card that didn't fit until it turned gold.
+
+It wasn't always right, either. It once showed a game as resting while it was in the middle of a long test. A dashboard that's wrong is worse than none, so that got fixed for every game, not just that one.
+
+The story: https://articles.edgarasneverdauskas.com/arcade-dashboard/</pre>
+        </div>
+        </section>
+      </div>
+    </details>
+  </aside>
+  <article class="story" id="story" aria-labelledby="story-title" tabindex="-1">
+    
+    <div>
+    <header class="story-head">
+      <p class="kicker">Seven games · one screen</p>
+      <h1 id="story-title">The arcade dashboard: watching seven games while they're built</h1>
+      <p class="dek" id="story-dek">The arcade shows finished games to everybody. This shows them unfinished, to me. It started as a loose idea between two bug reports, and the first version was there eight minutes after I'd finished describing it.</p>
+      <p class="byline"><span>Edgaras Neverdauskas</span><span>4 min read</span><span>957 words</span></p>
+      <nav class="also" aria-label="This story elsewhere">
+        
+        <p><span class="also-label">Project</span><a href="https://arcade.edgarasneverdauskas.com" rel="noopener">arcade.edgarasneverdauskas.com<span aria-hidden="true"> ↗</span></a></p>
+      </nav>
+    </header>
+    <figure class="fig fig-cover" id="fig-cover-medium">
+  <div class="frame"><img src="cover-medium-1500x750.png" alt="Cover in the arcade's night purple. On the left, the label Arcade · the dashboard, the title The arcade dashboard and the line: One screen that shows seven games while they're being built, on my laptop only. On the right, the icons of the seven games." width="1500" height="750" decoding="async" tabindex="0" role="button" aria-label="Open this picture" fetchpriority="high"></div>
+  <figcaption>
+    <p class="cap" id="cap-cover-medium">The seven games the dashboard watches. Image: Edgaras Neverdauskas.</p>
+    <div class="fig-tools">
+      <button type="button" class="chip" data-copy="cap-cover-medium" aria-label="Copy caption, medium cover">Copy caption</button>
+      <button type="button" class="chip" data-copy="alt-cover-medium" aria-label="Copy alt text, medium cover">Copy alt</button>
+      <a class="chip" href="cover-medium-1500x750.png" download aria-label="Download image, medium cover (cover-medium-1500x750.png)">Download</a>
+    </div>
+    <details class="alt"><summary>Alt text <span>· 251 characters</span></summary><p id="alt-cover-medium">Cover in the arcade's night purple. On the left, the label Arcade · the dashboard, the title The arcade dashboard and the line: One screen that shows seven games while they're being built, on my laptop only. On the right, the icons of the seven games.</p></details>
+  </figcaption>
+</figure>
+    <div class="prose" id="article-body">
+<h2>Why I wanted it</h2>
+<p>Seven games, each with its own chat in Claude Code, and one main chat that hands out the work. I heard about changes in messages and saw them in pictures. That works, but it's like following a building site by post.</p>
+<p>So on Wednesday afternoon I asked how to make "the whole building fixing and stuff, more interesting and more alive". A minute later I had it clearer. The games are web pages, so they can run on my laptop all the time: "I would need like my current the not arcade, but like more like a dashboard of what is happening while it's building."</p>
+<p>That was 14:05. At 14:13 the first version was saved.</p>
+<h2>What it does</h2>
+<ul>
+<li><strong>The real games, playable.</strong> Not pictures of them. A second or so after Claude saves a file, the game on my screen changes.</li>
+<li><strong>Now next to live.</strong> The version being built on the left, what players have on the right.</li>
+<li><strong>Any screen.</strong> Big phone, small phone, tablet, laptop, and sideways.</li>
+<li><strong>Working now.</strong> What each game's chat says it's doing, and when it last gave a sign.</li>
+<li><strong>Tasks with time left.</strong> The job in hand has a yellow bar and an estimate. Finished ones show the real time.</li>
+<li><strong>Activity and changes.</strong> What just happened, which files changed, and what is saved but not live yet. A click on a commit opens its details.</li>
+<li><strong>Seven steps to live.</strong> From looking a game over to releasing it, as a ring around its icon.</li>
+<li><strong>Memory.</strong> How much Claude's work is using, because at one point my laptop stopped answering.</li>
+</ul>
+<p>It only reads. It can't change a game, and it only answers on my own laptop.</p>
+<h2>How it looks</h2>
+<p>It had to belong to the arcade: the same night purple, the same yellow, and the arcade's blocky letters for the names. Yellow means one thing here: this is moving, or this is done. Everything else stays quiet.</p>
+<p>Most of the design came from saying no.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>What</th><th>First</th><th>Now</th></tr></thead>
+<tbody>
+<tr><td data-label="What">Progress bar</td><td data-label="First">It pulsed, then a light glided along it</td><td data-label="Now">Soft slanted waves that drift slowly</td></tr>
+<tr><td data-label="What">Right side</td><td data-label="First">One long list to scroll</td><td data-label="Now">Three tabs: Tasks, Activity, Changes</td></tr>
+<tr><td data-label="What">Tasks</td><td data-label="First">Split into done, now and prepared. I got lost in it</td><td data-label="Now">One list of what is going on; the rest is in Activity</td></tr>
+<tr><td data-label="What">Pictures from the chats</td><td class="nw" data-label="First">A strip of them</td><td data-label="Now">Gone. I never looked at it</td></tr>
+<tr><td data-label="What">Finished game</td><td class="nw" data-label="First">A plain message</td><td data-label="Now">A golden card, with what changed folded away below it</td></tr>
+</tbody>
+</table></div>
+<p>The golden card took the most tries. The first didn't match the rest. The next said too much: a version and two texts. I asked for examples, picked one, then asked for a small divider and a number. Now a finished game shows one gold card, and that's enough.</p>
+<p>One idea we left out on purpose: the chat itself, inside the dashboard. It was possible. Then I asked whether we were over-engineering, and we were. I already have a chat.</p>
+<h2>Where it was wrong</h2>
+<p>A dashboard is only worth something if it's true, and this one wasn't always.</p>
+<p><strong>It said a game was resting while it was working.</strong> Velvet River was in the middle of a long test, and the screen showed nothing. The test's command had the word "serve" in it, so the dashboard took it for a server that just stands there. Fixing that one case wasn't enough: "you need to show it everywhere". So every way of working was tried on all seven games: long commands, commands moved to the background, helper agents, releases, a chat that was interrupted. Several more turned out to be missing.</p>
+<p><strong>It said seven of seven while the last step was still running.</strong> Now the last step says "going live" until the new version really is.</p>
+<p><strong>The golden card cut off its own text.</strong> The measuring test said it fitted. A picture showed it didn't. Now both are checked.</p>
+<p>And it says what it doesn't know. The time left is an estimate and is called one. If a task runs over, the bar says so instead of waiting at 99%. A chat that has given no sign for a while isn't shown as working.</p>
+<h2>By the numbers</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Arcade dashboard</th><th></th></tr></thead>
+<tbody>
+<tr><td data-label="Arcade dashboard">Asked for</td><td data-label="">Wed 30 Dec, 14:05</td></tr>
+<tr><td data-label="Arcade dashboard">First version</td><td data-label="">14:13 the same day</td></tr>
+<tr><td data-label="Arcade dashboard">Saved changes on the first day</td><td class="nw" data-label="">{{DAY1}}</td></tr>
+<tr><td data-label="Arcade dashboard">Code</td><td data-label="">about {{LINES}} lines, no packages</td></tr>
+<tr><td data-label="Arcade dashboard">Its own tests</td><td data-label="">12, on a small made-up game</td></tr>
+<tr><td data-label="Arcade dashboard">Runs on</td><td data-label="">my laptop, and nowhere else</td></tr>
+</tbody>
+</table></div>
+<p>Counted from its git history on {{DATE}}. The code is in a private repository, because it reads my own folders and chats.</p>
+<h2>The first night</h2>
+<p>That evening I went to bed and left the main chat in charge, with all seven games to finish. It used the dashboard's data to see which chat was working, which was waiting, and whose turn it was. That mattered more than I'd thought: speed can only be measured on a quiet laptop, and twice a measurement had to be thrown away because another game was still testing beside it.</p>
+<p>{{MORNING}}</p>
+<h2>What I'd take from it</h2>
+<p>Build the thing that lets you see the work, even if nobody else ever opens it. And check what it tells you, because a screen that looks sure of itself is easy to believe.</p>
+<p><em>The finished games are in <a href="https://arcade.edgarasneverdauskas.com/">the arcade</a>. How they were made is in <a href="../arcade-week/">seven games in a week</a>.</em></p>
+    </div>
+    </div>
+
+    <footer class="story-foot">
+      <p class="also-end"><span><a href="https://arcade.edgarasneverdauskas.com" rel="noopener">Visit the project<span aria-hidden="true"> ↗</span></a></span></p>
+      <nav class="more" aria-labelledby="more-arcade-dashboard">
+        <div class="more-head"><h2 id="more-arcade-dashboard">More build stories</h2><span class="more-btns" hidden><button type="button" class="chip" data-more="-1" aria-label="Previous stories">←</button><button type="button" class="chip" data-more="1" aria-label="Next stories">→</button></span></div>
+        <ul class="more-row"><li><a class="mini" data-accent="css-3d-lab-export" href="../css-3d-lab-export/"><img src="../assets/thumbs/css-3d-lab-export-7ea7e8d19d.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Three weeks · 10 free minutes a day</span><span class="mini-t">Ten free minutes a day</span></a></li><li><a class="mini" data-accent="arcade-week" href="../arcade-week/"><img src="../assets/thumbs/arcade-week-3ab13a105f.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One week · 7 games · 479 commits</span><span class="mini-t">Seven games in a week, and what the numbers say</span></a></li><li><a class="mini" data-accent="arcade-chime-rush-40" href="../arcade-chime-rush-40/"><img src="../assets/thumbs/arcade-chime-rush-40-ed64cd3202.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Slot · 40 lines</span><span class="mini-t">Chime Rush 40: where it started</span></a></li><li><a class="mini" data-accent="arcade-nightcap" href="../arcade-nightcap/"><img src="../assets/thumbs/arcade-nightcap-f2b83cae98.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Blackjack</span><span class="mini-t">Nightcap: blackjack, a moon and a robot dealer</span></a></li><li><a class="mini" data-accent="arcade-velvet-river" href="../arcade-velvet-river/"><img src="../assets/thumbs/arcade-velvet-river-552b82b3ea.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Poker</span><span class="mini-t">Velvet River: poker against robots with moods</span></a></li><li><a class="mini" data-accent="arcade-lucky-foil" href="../arcade-lucky-foil/"><img src="../assets/thumbs/arcade-lucky-foil-718557a7aa.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Scratch tickets</span><span class="mini-t">Lucky Foil: scratch tickets with the odds printed</span></a></li><li><a class="mini" data-accent="arcade-jade-lattice" href="../arcade-jade-lattice/"><img src="../assets/thumbs/arcade-jade-lattice-578d7b444d.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Sudoku</span><span class="mini-t">Jade Lattice: the game that needed the least of me</span></a></li><li><a class="mini" data-accent="arcade-lilac-lantern" href="../arcade-lilac-lantern/"><img src="../assets/thumbs/arcade-lilac-lantern-d4bd6a3196.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Escape game</span><span class="mini-t">Lilac Lantern: the game built three times</span></a></li><li><a class="mini" data-accent="arcade-pebble-tide" href="../arcade-pebble-tide/"><img src="../assets/thumbs/arcade-pebble-tide-a6becd1308.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Match-three</span><span class="mini-t">Pebble Tide: a tide pool, a crab and a lag I could feel</span></a></li><li><a class="mini" data-accent="css-3d-lab-shapes" href="../css-3d-lab-shapes/"><img src="../assets/thumbs/css-3d-lab-shapes-4ec3ed13be.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Shapes &amp; solids · 30 models</span><span class="mini-t">Every solid in CSS is made of paper</span></a></li><li><a class="mini" data-accent="css-3d-lab-reddit" href="../css-3d-lab-reddit/"><img src="../assets/thumbs/css-3d-lab-reddit-92479285ed.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One Reddit post · ~20,000 views</span><span class="mini-t">When my CSS experiment became an AI experiment</span></a></li><li><a class="mini" data-accent="css-3d-lab-ledger" href="../css-3d-lab-ledger/"><img src="../assets/thumbs/css-3d-lab-ledger-1608cdf9c2.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Twelve days · 949 commits</span><span class="mini-t">A green tick is a date, not a fact</span></a></li><li><a class="mini" data-accent="css-3d-lab" href="../css-3d-lab/"><img src="../assets/thumbs/css-3d-lab-f9ddb37f6f.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">About a day · 135 models</span><span class="mini-t">CSS 3D Lab: learning 3D on the web by playing with it</span></a></li><li><a class="mini" data-accent="self-aware-writing" href="../self-aware-writing/"><img src="../assets/thumbs/self-aware-writing-fc301ba610.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Four weeks · 4 chapters</span><span class="mini-t">A book that knows you're reading it</span></a></li><li><a class="mini" data-accent="jarvis" href="../jarvis/"><img src="../assets/thumbs/jarvis-8b307f5e99.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Five days · 39 hours</span><span class="mini-t">Five days building J.A.R.V.I.S. with Claude</span></a></li><li><a class="mini" data-accent="portfolio" href="../portfolio/"><img src="../assets/thumbs/portfolio-652afe783f.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">11 days · 55 commits</span><span class="mini-t">My portfolio, rebuilt to tell the truth</span></a></li><li><a class="mini" data-accent="timeline" href="../timeline/"><img src="../assets/thumbs/timeline-85fb052ca9.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">30 commits · 8 organisations</span><span class="mini-t">The AI race: who shipped what, and when</span></a></li><li><a class="mini" data-accent="agi-watch" href="../agi-watch/"><img src="../assets/thumbs/agi-watch-5eb5951c06.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One afternoon · 92 minutes</span><span class="mini-t">AGI Watch: are we getting there?</span></a></li><li><a class="mini" data-accent="ampuno" href="../ampuno/"><img src="../assets/thumbs/ampuno-d4d0f0bf53.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">56 days · 86 commits</span><span class="mini-t">Ampuno: 28 minutes to build, eight weeks to draw the cars</span></a></li><li><a class="mini" data-accent="bitcoin-analytics" href="../bitcoin-analytics/"><img src="../assets/thumbs/bitcoin-analytics-a3b6192320.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">12 days · 116 commits</span><span class="mini-t">Bitcoin Analytics: an hour to start, months to trust</span></a></li><li><a class="mini" data-accent="social-blockchain-network" href="../social-blockchain-network/"><img src="../assets/thumbs/social-blockchain-network-72cb2ddc26.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">42 days · 352 commits</span><span class="mini-t">Social Blockchain Network: refactor, don't rebuild</span></a></li><li><a class="mini" data-accent="atunicorn" href="../atunicorn/"><img src="../assets/thumbs/atunicorn-b1b925d7d4.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Since 2021 · 369 commits</span><span class="mini-t">@unicorn: an old app, a new stack, and two AI tools</span></a></li></ul>
+      </nav>
+    </footer>
+  </article>
+</main>
+<footer class="site-foot">
+  <a href="../"><span aria-hidden="true">←</span> All articles</a>
+  <a href="https://edgarasneverdauskas.com">edgarasneverdauskas.com</a>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="application/json" id="kit-data">{"richHtml":"\u003ch1>The arcade dashboard: watching seven games while they're built\u003c/h1>\n\u003cp>\u003cem>The arcade shows finished games to everybody. This shows them unfinished, to me. It started as a loose idea between two bug reports, and the first version was there eight minutes after I'd finished describing it.\u003c/em>\u003c/p>\n\u003cp>\u003cstrong>[Image: https://articles.edgarasneverdauskas.com/arcade-dashboard/cover-medium-1500x750.png Caption: The seven games the dashboard watches. Image: Edgaras Neverdauskas. Alt text: Cover in the arcade's night purple. On the left, the label Arcade · the dashboard, the title The arcade dashboard and the line: One screen that shows seven games while they're being built, on my laptop only. On the right, the icons of the seven games.]\u003c/strong>\u003c/p>\n\u003ch2>Why I wanted it\u003c/h2>\n\u003cp>Seven games, each with its own chat in Claude Code, and one main chat that hands out the work. I heard about changes in messages and saw them in pictures. That works, but it's like following a building site by post.\u003c/p>\n\u003cp>So on Wednesday afternoon I asked how to make \"the whole building fixing and stuff, more interesting and more alive\". A minute later I had it clearer. The games are web pages, so they can run on my laptop all the time: \"I would need like my current the not arcade, but like more like a dashboard of what is happening while it's building.\"\u003c/p>\n\u003cp>That was 14:05. At 14:13 the first version was saved.\u003c/p>\n\u003ch2>What it does\u003c/h2>\n\u003cul>\n\u003cli>\u003cstrong>The real games, playable.\u003c/strong> Not pictures of them. A second or so after Claude saves a file, the game on my screen changes.\u003c/li>\n\u003cli>\u003cstrong>Now next to live.\u003c/strong> The version being built on the left, what players have on the right.\u003c/li>\n\u003cli>\u003cstrong>Any screen.\u003c/strong> Big phone, small phone, tablet, laptop, and sideways.\u003c/li>\n\u003cli>\u003cstrong>Working now.\u003c/strong> What each game's chat says it's doing, and when it last gave a sign.\u003c/li>\n\u003cli>\u003cstrong>Tasks with time left.\u003c/strong> The job in hand has a yellow bar and an estimate. Finished ones show the real time.\u003c/li>\n\u003cli>\u003cstrong>Activity and changes.\u003c/strong> What just happened, which files changed, and what is saved but not live yet. A click on a commit opens its details.\u003c/li>\n\u003cli>\u003cstrong>Seven steps to live.\u003c/strong> From looking a game over to releasing it, as a ring around its icon.\u003c/li>\n\u003cli>\u003cstrong>Memory.\u003c/strong> How much Claude's work is using, because at one point my laptop stopped answering.\u003c/li>\n\u003c/ul>\n\u003cp>It only reads. It can't change a game, and it only answers on my own laptop.\u003c/p>\n\u003ch2>How it looks\u003c/h2>\n\u003cp>It had to belong to the arcade: the same night purple, the same yellow, and the arcade's blocky letters for the names. Yellow means one thing here: this is moving, or this is done. Everything else stays quiet.\u003c/p>\n\u003cp>Most of the design came from saying no.\u003c/p>\n\u003cdiv class=\"table-wrap\">\u003ctable>\n\u003cthead>\u003ctr>\u003cth>What\u003c/th>\u003cth>First\u003c/th>\u003cth>Now\u003c/th>\u003c/tr>\u003c/thead>\n\u003ctbody>\n\u003ctr>\u003ctd>Progress bar\u003c/td>\u003ctd>It pulsed, then a light glided along it\u003c/td>\u003ctd>Soft slanted waves that drift slowly\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Right side\u003c/td>\u003ctd>One long list to scroll\u003c/td>\u003ctd>Three tabs: Tasks, Activity, Changes\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Tasks\u003c/td>\u003ctd>Split into done, now and prepared. I got lost in it\u003c/td>\u003ctd>One list of what is going on; the rest is in Activity\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Pictures from the chats\u003c/td>\u003ctd class=\"nw\">A strip of them\u003c/td>\u003ctd>Gone. I never looked at it\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Finished game\u003c/td>\u003ctd class=\"nw\">A plain message\u003c/td>\u003ctd>A golden card, with what changed folded away below it\u003c/td>\u003c/tr>\n\u003c/tbody>\n\u003c/table>\u003c/div>\n\u003cp>The golden card took the most tries. The first didn't match the rest. The next said too much: a version and two texts. I asked for examples, picked one, then asked for a small divider and a number. Now a finished game shows one gold card, and that's enough.\u003c/p>\n\u003cp>One idea we left out on purpose: the chat itself, inside the dashboard. It was possible. Then I asked whether we were over-engineering, and we were. I already have a chat.\u003c/p>\n\u003ch2>Where it was wrong\u003c/h2>\n\u003cp>A dashboard is only worth something if it's true, and this one wasn't always.\u003c/p>\n\u003cp>\u003cstrong>It said a game was resting while it was working.\u003c/strong> Velvet River was in the middle of a long test, and the screen showed nothing. The test's command had the word \"serve\" in it, so the dashboard took it for a server that just stands there. Fixing that one case wasn't enough: \"you need to show it everywhere\". So every way of working was tried on all seven games: long commands, commands moved to the background, helper agents, releases, a chat that was interrupted. Several more turned out to be missing.\u003c/p>\n\u003cp>\u003cstrong>It said seven of seven while the last step was still running.\u003c/strong> Now the last step says \"going live\" until the new version really is.\u003c/p>\n\u003cp>\u003cstrong>The golden card cut off its own text.\u003c/strong> The measuring test said it fitted. A picture showed it didn't. Now both are checked.\u003c/p>\n\u003cp>And it says what it doesn't know. The time left is an estimate and is called one. If a task runs over, the bar says so instead of waiting at 99%. A chat that has given no sign for a while isn't shown as working.\u003c/p>\n\u003ch2>By the numbers\u003c/h2>\n\u003cdiv class=\"table-wrap\">\u003ctable>\n\u003cthead>\u003ctr>\u003cth>Arcade dashboard\u003c/th>\u003cth>\u003c/th>\u003c/tr>\u003c/thead>\n\u003ctbody>\n\u003ctr>\u003ctd>Asked for\u003c/td>\u003ctd>Wed 30 Dec, 14:05\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>First version\u003c/td>\u003ctd>14:13 the same day\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Saved changes on the first day\u003c/td>\u003ctd class=\"nw\">{{DAY1}}\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Code\u003c/td>\u003ctd>about {{LINES}} lines, no packages\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Its own tests\u003c/td>\u003ctd>12, on a small made-up game\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Runs on\u003c/td>\u003ctd>my laptop, and nowhere else\u003c/td>\u003c/tr>\n\u003c/tbody>\n\u003c/table>\u003c/div>\n\u003cp>Counted from its git history on {{DATE}}. The code is in a private repository, because it reads my own folders and chats.\u003c/p>\n\u003ch2>The first night\u003c/h2>\n\u003cp>That evening I went to bed and left the main chat in charge, with all seven games to finish. It used the dashboard's data to see which chat was working, which was waiting, and whose turn it was. That mattered more than I'd thought: speed can only be measured on a quiet laptop, and twice a measurement had to be thrown away because another game was still testing beside it.\u003c/p>\n\u003cp>{{MORNING}}\u003c/p>\n\u003ch2>What I'd take from it\u003c/h2>\n\u003cp>Build the thing that lets you see the work, even if nobody else ever opens it. And check what it tells you, because a screen that looks sure of itself is easy to believe.\u003c/p>\n\u003cp>\u003cem>The finished games are in \u003ca href=\"https://arcade.edgarasneverdauskas.com/\">the arcade\u003c/a>. How they were made is in \u003ca href=\"../arcade-week/\">seven games in a week\u003c/a>.\u003c/em>\u003c/p>","versions":{}}</script>
+</body>
+</html>
