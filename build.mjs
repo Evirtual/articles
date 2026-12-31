@@ -1473,7 +1473,10 @@ function finderHtml(what) {
 
 function indexPage(list) {
   const added = addedDates();
-  list = list.map((a, i) => ({ ...a, added: added[a.slug] || today(), i })).sort((x, y) => (y.added > x.added) - (y.added < x.added) || x.i - y.i);
+  // a story with dated versions is listed by its newest one, with that version's word beside the date, as on Posts;
+  // the first version's date stays inside the article
+  const newestOf = (a) => a.editions?.find((e) => e.current);
+  list = list.map((a, i) => ({ ...a, added: newestOf(a) && a.updated ? isoDay(a.updated) : added[a.slug] || today(), word: newestOf(a)?.sub, i })).sort((x, y) => (y.added > x.added) - (y.added < x.added) || x.i - y.i);
   /* Eleven covers at about 420 KB each is four and a half megabytes, and every one of them was
      asked for at once: the page showed eleven black rectangles for several seconds and looked
      broken. Only the first is wanted before you scroll, so the rest wait until they are near. */
@@ -1483,7 +1486,7 @@ function indexPage(list) {
         <p class="kicker">${esc(a.kicker)}</p>
         <h2><a class="card-link" href="${a.slug}/">${esc(a.title)}</a></h2>
         <p class="sub">${esc(a.subtitle)}</p>
-        <p class="meta">${a.minutes} min read · <time datetime="${a.added}" title="When it was added to this site">${dayLabel(a.added)}</time></p>
+        <p class="meta">${a.minutes} min read · <time datetime="${a.added}" title="${a.word ? `When it was ${esc(a.word)}` : 'When it was added to this site'}">${dayLabel(a.added)}</time>${a.word ? ` <small class="word" data-word="${attr(a.word)}">${esc(a.word)}</small>` : ''}</p>
         <p class="links"><a href="${a.slug}/">Read the article<span aria-hidden="true"> →</span></a></p>
         <p class="elsewhere">${a.medium || a.linkedin ? `<span class="grp"><span class="also-label">Also on</span>${a.medium ? ext(a.medium, 'Medium') : ''}${a.linkedin ? ext(a.linkedin, 'LinkedIn') : ''}</span>` : ''}${a.project ? `<span class="grp"><span class="also-label">Project</span>${ext(a.project, esc(hostOf(a.project)))}</span>` : ''}</p>
       </div>
