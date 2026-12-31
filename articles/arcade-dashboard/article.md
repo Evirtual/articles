@@ -48,7 +48,9 @@ shot | chime-rush-40 | 2 | The dashboard on a laptop with Chime Rush 40 up to da
 
 ## What it does
 
-The pictures above follow one game from waiting to live. Besides that:
+The pictures above follow one game from waiting to live. They are the dashboard of 31 December playing back a recording of the first afternoon and night, 30 to 31 December, before phone tests were part of it. Now each game has a list there of what was tested on which phone, and with which version.
+
+Besides that:
 
 - **The real games, playable.** Not pictures of them. A second or so after Claude saves a file, the game on my screen changes.
 - **Any screen.** Big phone, small phone, tablet, laptop, and sideways.

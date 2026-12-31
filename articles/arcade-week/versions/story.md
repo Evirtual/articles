@@ -23,7 +23,7 @@ Each commit gets one kind, read from its title, so this is an estimate. Of 356 c
 name | Chime Rush 40
 kind | Slot · 40 lines
 about | 1.0.11 when counted, 31 December. A new round of reels, Bell Rush, wins and the card guess; win lines are drawn from left to right, the Rules give the longer simulation's return, about 96%, and the Menu's amounts fit at large phone text.
-pictures | Pictures of 1.0.12, taken 31 December.
+pictures | Pictures of 1.0.14, taken 31 December.
 story | ../arcade-chime-rush-40/
 code | https://github.com/Evirtual/chime-rush-40
 url | https://chimerush40.edgarasneverdauskas.com/

@@ -6,13 +6,13 @@
 name | Chime Rush 40
 kind | Slot · 40 lines
 about | 1.0.11 when counted, 31 December. A bell slot with 40 lines and a hold-and-respin bonus with four jackpots.
-pictures | Pictures of 1.0.12, taken 31 December.
+pictures | Pictures of 1.0.14, taken 31 December.
 code | https://github.com/Evirtual/chime-rush-40
 url | https://chimerush40.edgarasneverdauskas.com/
 color | #e0a526
 screen | chime-t1.jpg | Five reels, 40 lines and four jackpots on top.
 screen | chime-t2.jpg | Raise the bet and spin.
-screen | chime-t3.jpg | A win draws its line along the symbols.
+screen | chime-t3.jpg | Six bells start Bell Rush: they stay, and the rest spin again.
 screen | chime-t4.jpg | Pick a cabinet. The Android test app is here too.
 screen | chime-t6.jpg | The rules show what every symbol pays at your bet.
 
@@ -30,6 +30,9 @@ screen | chime-t6.jpg | The rules show what every symbol pays at your bet.
 - **Monday** Labels stay centred at any phone text size. The Rules give the return to player from a longer simulation: about 96%, not 97%.
 - **Wednesday night** 1.0.10: a win counts up from 0.00 where you can see it, winning lines draw themselves along the symbols one by one, and win details stack in rows on phones.
 - **Thursday morning** 1.0.11: the Menu's amounts keep room in their tiles with large phone text. A second look fixed small things: Auto works during a card guess, and sound off is quiet at once.
+- **Later that morning** 1.0.12: while it loads, only the background shows, then the finished machine at once.
+- **Thursday afternoon** 1.0.13: less empty space above the reels on upright phones, the reels a little taller, and the bells sit level with the words.
+- **Thursday night** 1.0.14: on upright phones the fruit rows stand closer together, with more room around the title and above START. The bar for credit, bet and win is taller, and the jackpot boxes are roomier, their labels on one line.
 
 ## By the numbers
 
