@@ -54,6 +54,9 @@ The pictures above follow one game from waiting to live. Besides that:
 - **Any screen.** Big phone, small phone, tablet, laptop, and sideways.
 - **Activity and changes.** What just happened, which files changed, and what is saved but not live yet.
 - **Memory.** How much Claude's work is using, because at one point my laptop stopped answering.
+- **Move together.** The new version and the live one start from the same saved game, and what I do in one happens in the other.
+- **Phone tests.** What the automatic tests found, per phone and per version.
+- **Every link in one place.** Each game, its app, article and code, then the arcade, the articles and the posts.
 
 It only reads. It can't change a game, and it only answers on my own laptop.
 
@@ -98,12 +101,12 @@ And it says what it doesn't know. The time left is an estimate and is called one
 | --- | --- |
 | Asked for | Wed 30 Dec, 14:05 |
 | First version | 14:13 the same day |
-| Saved changes on the first day | 50 |
-| Code | about 800 lines, no packages |
-| Its own tests | 12, on a small made-up game |
+| Saved changes | 50 on the first day, 95 by the evening after |
+| Code | about 1,100 lines, no packages |
+| Its own tests | 21, on a small made-up game |
 | Runs on | my laptop, and nowhere else |
 
-Counted from its git history on 31 December 2026. The code is in a private repository, because it reads my own folders and chats.
+Counted from its git history on 31 December 2026, at 20:00. The code is in a private repository, because it reads my own folders and chats.
 
 ## The first night
 
