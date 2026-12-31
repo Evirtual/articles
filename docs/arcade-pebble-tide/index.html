@@ -4,28 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pebble Tide: a tide pool, a crab and a lag I could feel</title>
-<meta name="description" content="The last of the seven games, and the one I spent the most time with. It started as a match-three like the one everyone knows, and its lag ended up in the arcade's performance guide.">
+<meta name="description" content="Pebble Tide is a free match-three game you play in the browser. How it was built with Claude Code, and what changed in the five days after.">
 <meta name="author" content="Edgaras Neverdauskas">
 <meta name="color-scheme" content="light dark">
 <script>try{var t=localStorage.getItem('articles-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="canonical" href="https://articles.edgarasneverdauskas.com/arcade-pebble-tide/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":"https://articles.edgarasneverdauskas.com/arcade-pebble-tide/","headline":"Pebble Tide: a tide pool, a crab and a lag I could feel","description":"The last of the seven games, and the one I spent the most time with. It started as a match-three like the one everyone knows, and its lag ended up in the arcade's performance guide.","image":["https://articles.edgarasneverdauskas.com/arcade-pebble-tide/cover-medium-1500x750.png"],"author":{"@type":"Person","name":"Edgaras Neverdauskas"},"datePublished":"2026-12-26"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":"https://articles.edgarasneverdauskas.com/arcade-pebble-tide/","headline":"Pebble Tide: a tide pool, a crab and a lag I could feel","description":"Pebble Tide is a free match-three game you play in the browser. How it was built with Claude Code, and what changed in the five days after.","image":["https://articles.edgarasneverdauskas.com/arcade-pebble-tide/cover-medium-1500x750.png"],"author":{"@type":"Person","name":"Edgaras Neverdauskas"},"datePublished":"2026-12-26","dateModified":"2026-12-31"}</script>
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://articles.edgarasneverdauskas.com/arcade-pebble-tide/">
 <meta property="og:site_name" content="Articles — Edgaras Neverdauskas">
 <meta property="og:title" content="Pebble Tide: a tide pool, a crab and a lag I could feel">
-<meta property="og:description" content="The last of the seven games, and the one I spent the most time with. It started as a match-three like the one everyone knows, and its lag ended up in the arcade's performance guide.">
+<meta property="og:description" content="Pebble Tide is a free match-three game you play in the browser. How it was built with Claude Code, and what changed in the five days after.">
 <meta property="og:image" content="https://articles.edgarasneverdauskas.com/arcade-pebble-tide/cover-medium-1500x750.png">
 <meta property="og:image:alt" content="Cover in Pebble Tide's colours. On the left, the label Match-three, the title Pebble Tide and the line: A match-three from a tide pool to space: 56 stops, and a guardian at the end of every place. On the right, three phone screens from the game.">
 <meta property="og:image:width" content="1500">
 <meta property="og:image:height" content="750">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Pebble Tide: a tide pool, a crab and a lag I could feel">
-<meta name="twitter:description" content="The last of the seven games, and the one I spent the most time with. It started as a match-three like the one everyone knows, and its lag ended up in the arcade's performance guide.">
+<meta name="twitter:description" content="Pebble Tide is a free match-three game you play in the browser. How it was built with Claude Code, and what changed in the five days after.">
 <meta name="twitter:image" content="https://articles.edgarasneverdauskas.com/arcade-pebble-tide/cover-medium-1500x750.png">
 <meta name="twitter:image:alt" content="Cover in Pebble Tide's colours. On the left, the label Match-three, the title Pebble Tide and the line: A match-three from a tide pool to space: 56 stops, and a guardian at the end of every place. On the right, three phone screens from the game.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?v=8d55adaff5">
+<link rel="stylesheet" href="../assets/site.css?v=4f88f40fce">
 <script src="../assets/site.js?v=e31cc56e61" defer></script>
 <script data-goatcounter="https://articles.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -56,12 +56,12 @@
           <p class="kit-note">Rich text keeps the headings, bold, lists and links when pasted into an editor such as Medium or LinkedIn. Images aren’t included: the copy has a bold line where each one goes, with its address, caption and alt text.</p>
           <details class="alt"><summary>Show the Markdown</summary><textarea id="md-source" rows="8" readonly aria-label="The article as Markdown"># Pebble Tide: a tide pool, a crab and a lag I could feel
 
-*The last of the seven games, and the one I spent the most time with. It started as a match-three like the one everyone knows, and its lag ended up in the arcade's performance guide.*
+*The last of the seven games, and the one I spent the most time with. It started as a match-three like the one everyone knows, and its lag ended up in the arcade's performance guide. In the five days after, it grew to 56 stops in eight places.*
 
 [game pebble-tour]
 name | Pebble Tide
 kind | Match-three
-about | A match-three puzzle from a tide pool to space: 56 stops in eight places, a guardian at the end of each, and 16 special levels played out beside the board.
+about | 1.0.21 when counted, 31 December. A match-three puzzle from a tide pool to space: 56 stops in eight places, a guardian at the end of each, and 16 special levels played out beside the board.
 code | https://github.com/Evirtual/pebble-tide
 url | https://pebbletide.edgarasneverdauskas.com/
 color | #f0875a
@@ -79,31 +79,38 @@ screen | pebble-t7.jpg | Your progress, place by place.
 - **Thursday 10:02** "ok make it live, I want my girlfriend to test it." Within the hour it had guardians to beat and, my idea, a gate to space behind the last one.
 - **Thursday evening** It lagged on my Pixel 6 when animations played. That started the speed work on every game.
 - **Friday** Space creatures tried and taken back within half an hour. And one speed fix made things worse on slow graphics, so it was undone 33 minutes later.
-- **Since then** Every one of the eight places has seven stops now, 56 in all. Sixteen of them are played out beside the board, like a castle the waves keep washing at. They and the guardians are played on seven columns, so the pieces are larger.
+
+## Since 26 December
+
+- **Saturday** Three more places in space in one evening, each with five levels and a guardian.
+- **Sunday** The scenery calmed down and started to make sense. Slow things in space step together thirty times a second, so the phone draws half the frames. The rocket flies nose first, gulls beat their wings and glide, and everything stands on something. A script compares all guardian battles, and three guardians changed strength by twenty.
+- **Monday** Space ends at a black hole, a guardian who opens a tunnel of light when beaten. Every crossing between two places has its own drawing. Every place has seven stops, 56 in all, and sixteen of them are played out beside the board, like a castle the waves keep washing at. They and the guardians are played on seven columns, so the pieces are larger.
+- **Tuesday** The goal of a special level is a picture of how it ends. Sizes go by the height you really see, also between a browser's bars, and a phone on its side gets larger pieces.
+- **Wednesday** Stars on the score line grow and fill when you reach them. Everything rests on something, and the map is no slower than in 1.0.19.
+- **Thursday morning** 1.0.21 after a second look: no star shines through words, and the gulls start apart.
 
 ## By the numbers
 
-| | Pebble Tide |
-| --- | --- |
-| First commit | Thu 24 Dec, 09:12 |
-| Commits | 55 (7 not pushed at the cut-off) |
-| Code (lines) | 2,169 |
-| Tests (lines) | 627 |
-| Engine tests | 22 |
-| Browser tests | 80 |
-| CI runs | 26: 23 passed, 3 failed (the Menu not fitting, twice; one GitHub deploy error) |
-| Claude, hours (estimate) | 18.5 |
-| Me, hours (estimate) | 7.5 |
-| My messages | 73 |
-| Tool calls | 1,294 |
-| Tokens | 201 M |
-| At API prices (estimate) | $87 |
+| Pebble Tide | First week | 26 to 31 Dec | Together |
+| --- | ---: | ---: | ---: |
+| Commits | 55 | 114 | 169 |
+| Code (lines) | 2,169 | +2,627 | 4,796 |
+| Tests (lines) | 627 | +1,382 | 2,009 |
+| Engine tests | 22 | +27 | 49 |
+| Browser tests | 80 | +215 | 295 |
+| Test runs (failed) | 26 (3) | 24 (4) | 50 (7) |
+| Claude, hours (estimate) | 18.5 | 55.8 | 74.3 |
+| Me, hours (estimate) | 7.5 | 10.0 | 17.5 |
+| My messages | 73 | 107 | 180 |
+| Tool calls | 1,294 | 4,321 | 5,615 |
+| Tokens | 201 M | 636 M | 837 M |
+| At API prices (estimate) | $87 | $322 | $409 |
 
-Counted up to Saturday 26 December, 10:00 (UTC+7), the same way as in the main story.
+The first commit was on Thursday 24 December, 09:12. The first week is counted up to Saturday 26 December, 10:00 (UTC+7), and the days after up to Thursday 31 December, 09:22, as in the main story. Hours are added session by session.
 
 ## What I'd take from it
 
-Almost everything I found here I felt rather than saw. Say where it hurts, and let the measuring say why.
+Almost everything I found here I felt rather than saw. Say where it hurts, and let the measuring say why. In the five days after, it grew more than any other game: 114 commits, twice its first week.
 
 *Back to [the seven games](../arcade-week/#game-pebble).*</textarea></details>
         </section>
@@ -179,20 +186,103 @@ The story, with a tour of the screens: https://articles.edgarasneverdauskas.com/
     </details>
   </aside>
   <article class="story" id="story" aria-labelledby="story-title" tabindex="-1">
+    <nav class="dates" aria-labelledby="dates-tag"><p class="sr" id="dates-tag">Version</p><ol><li><a href="#edition-31-december" data-edition-link="31-december" aria-current="true"><b>31 December</b><small data-word="refined">refined</small></a></li><li><a href="#edition-26-december" data-edition-link="26-december"><b>26 December</b><small data-word="built">built</small></a></li></ol></nav><script>(()=>{const h=decodeURIComponent(location.hash.slice(1));const m=["26-december"].find((id)=>h===id||h==='edition-'+id||h.startsWith(id+'/')||h.startsWith(id+'--'));if(m)document.documentElement.dataset.earlyEdition=m})()</script>
+  <section class="edition" id="edition-31-december" data-edition="31-december" data-newest aria-label="The 31 December version">
     
+    <script>
+    (() => {
+      const ids = [];
+      const parent = {};
+      // Dated versions (editions): each has its own tabs. The address names both, as #<date>/<tab>;
+      // the newest needs no date, so #story and every link written before still work.
+      const editions = () => [...document.querySelectorAll('.edition[data-edition]')];
+      const where = () => {
+        const h = decodeURIComponent(location.hash.slice(1));
+        const all = editions();
+        let ed = all[0]?.dataset.edition ?? null, tab = null, target = null;
+        const m = /^([a-z0-9-]+)[/]([a-z0-9-]+)$/.exec(h);
+        if (m && all.some((x) => x.dataset.edition === m[1])) { ed = m[1]; tab = m[2]; }
+        else if (ids.includes(h)) tab = h;
+        else if (h) {
+          const el = document.getElementById(h);
+          if (el) {
+            ed = el.closest('.edition[data-edition]')?.dataset.edition ?? ed;
+            const v = el.closest('.version[data-version]');
+            if (v) tab = v.dataset.version;
+            if (el !== v && !el.matches('.edition')) target = el;
+          }
+        }
+        return { ed, tab, target };
+      };
+      let lastTab = null;
+      const show = (scroll) => {
+        const { ed, tab: asked, target } = where();
+        const all = editions();
+        delete document.documentElement.dataset.earlyEdition;
+        if (all.length) document.documentElement.dataset.editions = '';
+        const scope = ed ? all.find((x) => x.dataset.edition === ed) : document;
+        const newest = !ed || ed === all[0].dataset.edition;
+        all.forEach((x) => { x.hidden = x !== scope; });
+        document.querySelectorAll('[data-edition-link]').forEach((l) => (l.dataset.editionLink === ed ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current')));
+        const here = [...scope.querySelectorAll('.version[data-version]')].map((p) => p.dataset.version);
+        const id = here.includes(asked) ? asked : here.includes(lastTab) && !asked ? lastTab : (ids.find((x) => here.includes(x)) ?? here[0]);
+        lastTab = id;
+        scope.querySelectorAll('.version[data-version]').forEach((p) => { p.hidden = p.dataset.version !== id; });
+        scope.querySelectorAll('[data-version-tab]').forEach((t) => (t.dataset.versionTab === (parent[id] ?? id) ? t.setAttribute('aria-current', 'page') : t.removeAttribute('aria-current')));
+        // the share kit follows the open tab of the newest version; an older version is for reading
+        const main = !newest || !document.getElementById(id + '-title');
+        document.documentElement.dataset.openVersion = main ? '' : id;
+        const kd = JSON.parse(document.getElementById('kit-data')?.textContent || '{}');
+        const md = document.getElementById('md-source');
+        if (md) { md.dataset.main ??= md.value; md.value = main ? md.dataset.main : kd.versions[id].md; }
+        const t = document.querySelector('[data-kit="title"]'); if (t) t.dataset.copy = main ? 'story-title' : id + '-title';
+        const d = document.querySelector('[data-kit="dek"]'); if (d) d.dataset.copy = main ? 'story-dek' : id + '-dek';
+        const tabName = scope.querySelector('[data-version-tab="' + (parent[id] ?? id) + '"] span')?.firstChild.textContent ?? '';
+        const label = document.querySelector('[data-kit-version]'); if (label) label.textContent = newest ? 'This tab: ' + tabName : 'The kit copies the newest version';
+        const h1 = scope.querySelector('.version:not([hidden]) :is(h1, h2.h1)'); if (h1) document.title = h1.textContent;
+        // back to the top of the story: a stuck bar is always "in view", so scrollIntoView would not move
+        const bar = (scope.querySelector('.vtabs')?.offsetHeight ?? 0) + (document.querySelector('.site-head')?.offsetHeight ?? 0);
+        if (target) requestAnimationFrame(() => scrollTo({ top: target.getBoundingClientRect().top + scrollY - bar - 16, behavior: scroll ? 'smooth' : 'auto' }));
+        else if (scroll) scrollTo(0, Math.max(0, document.getElementById('story').getBoundingClientRect().top + scrollY - (document.querySelector('.site-head')?.offsetHeight ?? 0) - 8));
+      };
+      // a date keeps the tab you are on
+      document.addEventListener('click', (e) => {
+        const l = e.target.closest('[data-edition-link]');
+        if (!l) return;
+        e.preventDefault();
+        const to = l.dataset.editionLink, first = editions()[0]?.dataset.edition;
+        const sec = editions().find((x) => x.dataset.edition === to);
+        const tab = sec?.querySelector('.version[data-version="' + lastTab + '"]') ? lastTab : ids.find((x) => sec?.querySelector('.version[data-version="' + x + '"]'));
+        location.hash = tab ? (to === first ? tab : to + '/' + tab) : (to === first ? '' : 'edition-' + to);
+      });
+      // the bar: the chosen date brought into view inside it (never the page), faded only where more follows
+      const bar = () => {
+        const ol = document.querySelector('.dates ol'); if (!ol) return;
+        const cur = ol.querySelector('[aria-current]');
+        if (cur) { const a = cur.offsetLeft - ol.offsetLeft, b = a + cur.offsetWidth; if (a < ol.scrollLeft) ol.scrollLeft = a - 4; else if (b > ol.scrollLeft + ol.clientWidth) ol.scrollLeft = b - ol.clientWidth + 4; }
+        const l = ol.scrollLeft > 2, r = ol.scrollLeft + ol.clientWidth < ol.scrollWidth - 2;
+        if (l || r) ol.dataset.more = l && r ? 'both' : l ? 'left' : 'right'; else delete ol.dataset.more;
+      };
+      document.querySelector('.dates ol')?.addEventListener('scroll', () => { const ol = document.querySelector('.dates ol'); const l = ol.scrollLeft > 2, r = ol.scrollLeft + ol.clientWidth < ol.scrollWidth - 2; if (l || r) ol.dataset.more = l && r ? 'both' : l ? 'left' : 'right'; else delete ol.dataset.more; }, { passive: true });
+      addEventListener('resize', bar);
+      addEventListener('hashchange', () => { show(true); bar(); });
+      document.addEventListener('DOMContentLoaded', bar);
+      document.addEventListener('DOMContentLoaded', () => show(false));
+    })();
+    </script>
     <div>
     <header class="story-head">
       <p class="kicker">One of seven games · Match-three</p>
       <h1 id="story-title">Pebble Tide: a tide pool, a crab and a lag I could feel</h1>
-      <p class="dek" id="story-dek">The last of the seven games, and the one I spent the most time with. It started as a match-three like the one everyone knows, and its lag ended up in the arcade's performance guide.</p>
-      <p class="byline"><span>Edgaras Neverdauskas</span><span>2 min read</span><span>449 words</span><span>26 December 2026</span></p>
+      <p class="dek" id="story-dek">The last of the seven games, and the one I spent the most time with. It started as a match-three like the one everyone knows, and its lag ended up in the arcade's performance guide. In the five days after, it grew to 56 stops in eight places.</p>
+      <p class="byline"><span>Edgaras Neverdauskas</span><span>3 min read</span><span>704 words</span><span>26 December 2026</span><span>Updated 31 December 2026</span></p>
       <nav class="also" aria-label="This story elsewhere">
         
         <p><span class="also-label">Project</span><a href="https://pebbletide.edgarasneverdauskas.com" rel="noopener">pebbletide.edgarasneverdauskas.com<span aria-hidden="true"> ↗</span></a></p>
       </nav>
     </header>
     <figure class="fig fig-cover" id="fig-cover-medium">
-  <div class="frame"><img src="cover-medium-1500x750.png" alt="Cover in Pebble Tide's colours. On the left, the label Match-three, the title Pebble Tide and the line: A match-three from a tide pool to space: 56 stops, and a guardian at the end of every place. On the right, three phone screens from the game." width="1500" height="750" decoding="async" tabindex="0" role="button" aria-label="Open this picture" fetchpriority="high"></div>
+  <div class="frame"><img loading="lazy" src="cover-medium-1500x750.png" alt="Cover in Pebble Tide's colours. On the left, the label Match-three, the title Pebble Tide and the line: A match-three from a tide pool to space: 56 stops, and a guardian at the end of every place. On the right, three phone screens from the game." width="1500" height="750" decoding="async" tabindex="0" role="button" aria-label="Open this picture" fetchpriority="high"></div>
   <figcaption>
     <p class="cap" id="cap-cover-medium">Pebble Tide, one of seven games built in a week. Image and game: Edgaras Neverdauskas.</p>
     <div class="fig-tools">
@@ -212,7 +302,7 @@ The story, with a tour of the screens: https://articles.edgarasneverdauskas.com/
   <div class="game-side">
     <p class="game-kind">Match-three</p>
     <h3 class="game-name">Pebble Tide</h3>
-    <p class="game-about">A match-three puzzle from a tide pool to space: 56 stops in eight places, a guardian at the end of each, and 16 special levels played out beside the board.</p>
+    <p class="game-about">1.0.21 when counted, 31 December. A match-three puzzle from a tide pool to space: 56 stops in eight places, a guardian at the end of each, and 16 special levels played out beside the board.</p>
     <ol class="game-steps"><li><button type="button" data-step="0" aria-current="step"><span class="n">1</span>Every place has seven stops. Only the four plain levels show a number.</button></li><li><button type="button" data-step="1"><span class="n">2</span>Each level has a goal and a number of moves.</button></li><li><button type="button" data-step="2"><span class="n">3</span>Slide a piece to line up three.</button></li><li><button type="button" data-step="3"><span class="n">4</span>Castle Walls: build three towers. Every third move a wave takes a floor.</button></li><li><button type="button" data-step="4"><span class="n">5</span>Turtle Trail: your lines pull the turtle to the flag, snails pull it back.</button></li><li><button type="button" data-step="5"><span class="n">6</span>The specials and what they do.</button></li><li><button type="button" data-step="6"><span class="n">7</span>Your progress, place by place.</button></li></ol>
     <a class="game-play" href="https://pebbletide.edgarasneverdauskas.com/" rel="noopener">Play Pebble Tide<span aria-hidden="true"> ↗</span></a>
     <p class="game-links"><a href="https://github.com/Evirtual/pebble-tide">Code on GitHub ↗</a></p>
@@ -224,7 +314,94 @@ The story, with a tour of the screens: https://articles.edgarasneverdauskas.com/
 <li><strong>Thursday 10:02</strong> "ok make it live, I want my girlfriend to test it." Within the hour it had guardians to beat and, my idea, a gate to space behind the last one.</li>
 <li><strong>Thursday evening</strong> It lagged on my Pixel 6 when animations played. That started the speed work on every game.</li>
 <li><strong>Friday</strong> Space creatures tried and taken back within half an hour. And one speed fix made things worse on slow graphics, so it was undone 33 minutes later.</li>
-<li><strong>Since then</strong> Every one of the eight places has seven stops now, 56 in all. Sixteen of them are played out beside the board, like a castle the waves keep washing at. They and the guardians are played on seven columns, so the pieces are larger.</li>
+</ul>
+<h2>Since 26 December</h2>
+<ul>
+<li><strong>Saturday</strong> Three more places in space in one evening, each with five levels and a guardian.</li>
+<li><strong>Sunday</strong> The scenery calmed down and started to make sense. Slow things in space step together thirty times a second, so the phone draws half the frames. The rocket flies nose first, gulls beat their wings and glide, and everything stands on something. A script compares all guardian battles, and three guardians changed strength by twenty.</li>
+<li><strong>Monday</strong> Space ends at a black hole, a guardian who opens a tunnel of light when beaten. Every crossing between two places has its own drawing. Every place has seven stops, 56 in all, and sixteen of them are played out beside the board, like a castle the waves keep washing at. They and the guardians are played on seven columns, so the pieces are larger.</li>
+<li><strong>Tuesday</strong> The goal of a special level is a picture of how it ends. Sizes go by the height you really see, also between a browser's bars, and a phone on its side gets larger pieces.</li>
+<li><strong>Wednesday</strong> Stars on the score line grow and fill when you reach them. Everything rests on something, and the map is no slower than in 1.0.19.</li>
+<li><strong>Thursday morning</strong> 1.0.21 after a second look: no star shines through words, and the gulls start apart.</li>
+</ul>
+<h2>By the numbers</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Pebble Tide</th><th class="num">First week</th><th class="num">26 to 31 Dec</th><th class="num">Together</th></tr></thead>
+<tbody>
+<tr><td data-label="Pebble Tide">Commits</td><td class="num" data-label="First week">55</td><td class="num" data-label="26 to 31 Dec">114</td><td class="num" data-label="Together">169</td></tr>
+<tr><td data-label="Pebble Tide">Code (lines)</td><td class="num" data-label="First week">2,169</td><td class="num" data-label="26 to 31 Dec">+2,627</td><td class="num" data-label="Together">4,796</td></tr>
+<tr><td data-label="Pebble Tide">Tests (lines)</td><td class="num" data-label="First week">627</td><td class="num" data-label="26 to 31 Dec">+1,382</td><td class="num" data-label="Together">2,009</td></tr>
+<tr><td data-label="Pebble Tide">Engine tests</td><td class="num" data-label="First week">22</td><td class="num" data-label="26 to 31 Dec">+27</td><td class="num" data-label="Together">49</td></tr>
+<tr><td data-label="Pebble Tide">Browser tests</td><td class="num" data-label="First week">80</td><td class="num" data-label="26 to 31 Dec">+215</td><td class="num" data-label="Together">295</td></tr>
+<tr><td data-label="Pebble Tide">Test runs (failed)</td><td class="num" data-label="First week">26 (3)</td><td class="num" data-label="26 to 31 Dec">24 (4)</td><td class="num" data-label="Together">50 (7)</td></tr>
+<tr><td data-label="Pebble Tide">Claude, hours (estimate)</td><td class="num" data-label="First week">18.5</td><td class="num" data-label="26 to 31 Dec">55.8</td><td class="num" data-label="Together">74.3</td></tr>
+<tr><td data-label="Pebble Tide">Me, hours (estimate)</td><td class="num" data-label="First week">7.5</td><td class="num" data-label="26 to 31 Dec">10.0</td><td class="num" data-label="Together">17.5</td></tr>
+<tr><td data-label="Pebble Tide">My messages</td><td class="num" data-label="First week">73</td><td class="num" data-label="26 to 31 Dec">107</td><td class="num" data-label="Together">180</td></tr>
+<tr><td data-label="Pebble Tide">Tool calls</td><td class="num" data-label="First week">1,294</td><td class="num" data-label="26 to 31 Dec">4,321</td><td class="num" data-label="Together">5,615</td></tr>
+<tr><td data-label="Pebble Tide">Tokens</td><td class="num" data-label="First week">201 M</td><td class="num" data-label="26 to 31 Dec">636 M</td><td class="num" data-label="Together">837 M</td></tr>
+<tr><td data-label="Pebble Tide">At API prices (estimate)</td><td class="num" data-label="First week">$87</td><td class="num" data-label="26 to 31 Dec">$322</td><td class="num" data-label="Together">$409</td></tr>
+</tbody>
+</table></div>
+<p>The first commit was on Thursday 24 December, 09:12. The first week is counted up to Saturday 26 December, 10:00 (UTC+7), and the days after up to Thursday 31 December, 09:22, as in the main story. Hours are added session by session.</p>
+<h2>What I'd take from it</h2>
+<p>Almost everything I found here I felt rather than saw. Say where it hurts, and let the measuring say why. In the five days after, it grew more than any other game: 114 commits, twice its first week.</p>
+<p><em>Back to <a href="../arcade-week/#game-pebble">the seven games</a>.</em></p>
+    </div>
+    </div>
+
+    <footer class="story-foot">
+      <p class="also-end"><span><a href="https://pebbletide.edgarasneverdauskas.com" rel="noopener">Visit the project<span aria-hidden="true"> ↗</span></a></span></p>
+      <nav class="more" aria-labelledby="more-arcade-pebble-tide">
+        <div class="more-head"><h2 id="more-arcade-pebble-tide">More build stories</h2><span class="more-btns" hidden><button type="button" class="chip" data-more="-1" aria-label="Previous stories">←</button><button type="button" class="chip" data-more="1" aria-label="Next stories">→</button></span></div>
+        <ul class="more-row"><li><a class="mini" data-accent="arcade-dashboard" href="../arcade-dashboard/"><img src="../assets/thumbs/arcade-dashboard-681402c640.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Seven games · one screen</span><span class="mini-t">The arcade dashboard: watching seven games while they're built</span></a></li><li><a class="mini" data-accent="css-3d-lab-export" href="../css-3d-lab-export/"><img src="../assets/thumbs/css-3d-lab-export-b2ad44b493.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Three weeks · 10 free minutes a day</span><span class="mini-t">Ten free minutes a day</span></a></li><li><a class="mini" data-accent="arcade-week" href="../arcade-week/"><img src="../assets/thumbs/arcade-week-93c6dcf198.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">19 to 31 December · 7 games · 815 commits</span><span class="mini-t">Seven games in a week, and what the numbers say</span></a></li><li><a class="mini" data-accent="arcade-chime-rush-40" href="../arcade-chime-rush-40/"><img src="../assets/thumbs/arcade-chime-rush-40-c7cd6b9626.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Slot · 40 lines</span><span class="mini-t">Chime Rush 40: where it started</span></a></li><li><a class="mini" data-accent="arcade-nightcap" href="../arcade-nightcap/"><img src="../assets/thumbs/arcade-nightcap-b8a2bc969d.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Blackjack</span><span class="mini-t">Nightcap: blackjack, a moon and a robot dealer</span></a></li><li><a class="mini" data-accent="arcade-velvet-river" href="../arcade-velvet-river/"><img src="../assets/thumbs/arcade-velvet-river-c8a00dfc0f.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Poker</span><span class="mini-t">Velvet River: poker against robots with moods</span></a></li><li><a class="mini" data-accent="arcade-lucky-foil" href="../arcade-lucky-foil/"><img src="../assets/thumbs/arcade-lucky-foil-37d01d46a2.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Scratch tickets</span><span class="mini-t">Lucky Foil: scratch tickets with the odds printed</span></a></li><li><a class="mini" data-accent="arcade-jade-lattice" href="../arcade-jade-lattice/"><img src="../assets/thumbs/arcade-jade-lattice-afc159606b.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Sudoku</span><span class="mini-t">Jade Lattice: the game that needed the least of me</span></a></li><li><a class="mini" data-accent="arcade-lilac-lantern" href="../arcade-lilac-lantern/"><img src="../assets/thumbs/arcade-lilac-lantern-0796132b91.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Escape game</span><span class="mini-t">Lilac Lantern: the game built three times</span></a></li><li><a class="mini" data-accent="css-3d-lab-shapes" href="../css-3d-lab-shapes/"><img src="../assets/thumbs/css-3d-lab-shapes-79437ccd28.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Shapes &amp; solids · 30 models</span><span class="mini-t">Every solid in CSS is made of paper</span></a></li><li><a class="mini" data-accent="css-3d-lab-reddit" href="../css-3d-lab-reddit/"><img src="../assets/thumbs/css-3d-lab-reddit-f7c955504a.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One Reddit post · ~20,000 views</span><span class="mini-t">When my CSS experiment became an AI experiment</span></a></li><li><a class="mini" data-accent="css-3d-lab-ledger" href="../css-3d-lab-ledger/"><img src="../assets/thumbs/css-3d-lab-ledger-58c167bff1.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Twelve days · 949 commits</span><span class="mini-t">A green tick is a date, not a fact</span></a></li><li><a class="mini" data-accent="css-3d-lab" href="../css-3d-lab/"><img src="../assets/thumbs/css-3d-lab-d1cec23dfe.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">About a day · 135 models</span><span class="mini-t">CSS 3D Lab: learning 3D on the web by playing with it</span></a></li><li><a class="mini" data-accent="self-aware-writing" href="../self-aware-writing/"><img src="../assets/thumbs/self-aware-writing-79e9208fe8.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Four weeks · 4 chapters</span><span class="mini-t">A book that knows you're reading it</span></a></li><li><a class="mini" data-accent="jarvis" href="../jarvis/"><img src="../assets/thumbs/jarvis-3f3daff72a.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Five days · 39 hours</span><span class="mini-t">Five days building J.A.R.V.I.S. with Claude</span></a></li><li><a class="mini" data-accent="portfolio" href="../portfolio/"><img src="../assets/thumbs/portfolio-66ab77f235.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">11 days · 55 commits</span><span class="mini-t">My portfolio, rebuilt to tell the truth</span></a></li><li><a class="mini" data-accent="timeline" href="../timeline/"><img src="../assets/thumbs/timeline-5832620310.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">30 commits · 8 organisations</span><span class="mini-t">The AI race: who shipped what, and when</span></a></li><li><a class="mini" data-accent="agi-watch" href="../agi-watch/"><img src="../assets/thumbs/agi-watch-ff23fd8b28.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One afternoon · 92 minutes</span><span class="mini-t">AGI Watch: are we getting there?</span></a></li><li><a class="mini" data-accent="ampuno" href="../ampuno/"><img src="../assets/thumbs/ampuno-213eaf071c.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">56 days · 86 commits</span><span class="mini-t">Ampuno: 28 minutes to build, eight weeks to draw the cars</span></a></li><li><a class="mini" data-accent="bitcoin-analytics" href="../bitcoin-analytics/"><img src="../assets/thumbs/bitcoin-analytics-213386f21f.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">12 days · 116 commits</span><span class="mini-t">Bitcoin Analytics: an hour to start, months to trust</span></a></li><li><a class="mini" data-accent="social-blockchain-network" href="../social-blockchain-network/"><img src="../assets/thumbs/social-blockchain-network-7c54b46add.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">42 days · 352 commits</span><span class="mini-t">Social Blockchain Network: refactor, don't rebuild</span></a></li><li><a class="mini" data-accent="atunicorn" href="../atunicorn/"><img src="../assets/thumbs/atunicorn-eb60e854b5.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Since 2021 · 369 commits</span><span class="mini-t">@unicorn: an old app, a new stack, and two AI tools</span></a></li></ul>
+      </nav>
+    </footer>
+  </section>
+  <section class="edition" id="edition-26-december" data-edition="26-december" aria-label="The 26 December version">
+
+    
+    <div>
+    <header class="story-head">
+      <p class="kicker">One of seven games · Match-three</p>
+      <h2 class="h1" id="26-december--story-title">Pebble Tide: a tide pool, a crab and a lag I could feel</h2>
+      <p class="dek" id="26-december--story-dek">The last of the seven games, and the one I spent the most time with. It started as a match-three like the one everyone knows, and its lag ended up in the arcade's performance guide.</p>
+      <p class="byline"><span>Edgaras Neverdauskas</span><span>2 min read</span><span>376 words</span><span>26 December 2026</span></p>
+      
+    </header>
+    <figure class="fig fig-cover" id="26-december--fig-cover-medium">
+  <div class="frame"><img src="26-december/cover-medium-1500x750.png" alt="Cover in Pebble Tide's colours. On the left, the label Match-three, the title Pebble Tide and the line: A match-three in a tide pool, with bosses and a gate to space. On the right, three phone screens from the game." width="1500" height="750" decoding="async" tabindex="0" role="button" aria-label="Open this picture" loading="lazy"></div>
+  <figcaption>
+    <p class="cap" id="26-december--cap-cover-medium">Pebble Tide, one of seven games built in a week. Image and game: Edgaras Neverdauskas.</p>
+    <div class="fig-tools">
+      <button type="button" class="chip" data-copy="26-december--cap-cover-medium" aria-label="Copy caption, medium cover">Copy caption</button>
+      <button type="button" class="chip" data-copy="26-december--alt-cover-medium" aria-label="Copy alt text, medium cover">Copy alt</button>
+      <a class="chip" href="26-december/cover-medium-1500x750.png" download aria-label="Download image, medium cover (cover-medium-1500x750.png)">Download</a>
+    </div>
+    <details class="alt"><summary>Alt text <span>· 215 characters</span></summary><p id="26-december--alt-cover-medium">Cover in Pebble Tide's colours. On the left, the label Match-three, the title Pebble Tide and the line: A match-three in a tide pool, with bosses and a gate to space. On the right, three phone screens from the game.</p></details>
+  </figcaption>
+</figure>
+    <div class="prose" id="26-december--article-body">
+<section class="game" id="26-december--game-pebble-tour" style="--c:#f0875a" aria-label="Pebble Tide">
+  <div class="game-phone">
+    <ul class="game-shots" tabindex="0" aria-label="Pebble Tide screens, swipe or use the steps"><li><img src="26-december/screens/pebble-t1.jpg" alt="Pebble Tide, screen 1 of 5: The map runs along the shore, level by level." width="750" height="1624" loading="lazy" decoding="async"></li><li><img src="26-december/screens/pebble-t2.jpg" alt="Pebble Tide, screen 2 of 5: Each level has a goal and a number of moves." width="750" height="1624" loading="lazy" decoding="async"></li><li><img src="26-december/screens/pebble-t3.jpg" alt="Pebble Tide, screen 3 of 5: Slide a piece to line up three." width="750" height="1624" loading="lazy" decoding="async"></li><li><img src="26-december/screens/pebble-t5.jpg" alt="Pebble Tide, screen 4 of 5: The specials and what they do." width="750" height="1624" loading="lazy" decoding="async"></li><li><img src="26-december/screens/pebble-t6.jpg" alt="Pebble Tide, screen 5 of 5: Your progress so far." width="750" height="1624" loading="lazy" decoding="async"></li></ul>
+    <button type="button" class="game-nav prev" data-dir="-1" aria-label="Previous screen">‹</button><button type="button" class="game-nav next" data-dir="1" aria-label="Next screen">›</button>
+  </div>
+  <div class="game-side">
+    <p class="game-kind">Match-three</p>
+    <h3 class="game-name">Pebble Tide</h3>
+    <p class="game-about">A match-three puzzle in a tide pool, with bosses and a gate to space.</p>
+    <ol class="game-steps"><li><button type="button" data-step="0" aria-current="step"><span class="n">1</span>The map runs along the shore, level by level.</button></li><li><button type="button" data-step="1"><span class="n">2</span>Each level has a goal and a number of moves.</button></li><li><button type="button" data-step="2"><span class="n">3</span>Slide a piece to line up three.</button></li><li><button type="button" data-step="3"><span class="n">4</span>The specials and what they do.</button></li><li><button type="button" data-step="4"><span class="n">5</span>Your progress so far.</button></li></ol>
+    <a class="game-play" href="https://pebbletide.edgarasneverdauskas.com/" rel="noopener">Play Pebble Tide<span aria-hidden="true"> ↗</span></a>
+    <p class="game-links"><a href="https://github.com/Evirtual/pebble-tide">Code on GitHub ↗</a></p>
+  </div>
+</section>
+<p><em>The game pictures in this version are the first ones put on the site, on 28 December. On 26 December the page named them before they were there.</em></p>
+<h2>How it came together</h2>
+<ul>
+<li><strong>Thursday 08:18</strong> A match-three with familiar rules in our own style. Fifty-four minutes later there were twenty levels in a tide pool.</li>
+<li><strong>Thursday 10:02</strong> "ok make it live, I want my girlfriend to test it." Within the hour it had bosses and, my idea, a gate to space behind the last one.</li>
+<li><strong>Thursday evening</strong> It lagged on my Pixel 6 when animations played. That started the speed work on every game.</li>
+<li><strong>Friday</strong> Space creatures tried and taken back within half an hour. And one speed fix made things worse on slow graphics, so it was undone 33 minutes later.</li>
 </ul>
 <h2>By the numbers</h2>
 <div class="table-wrap"><table>
@@ -254,18 +431,20 @@ The story, with a tour of the screens: https://articles.edgarasneverdauskas.com/
 
     <footer class="story-foot">
       <p class="also-end"><span><a href="https://pebbletide.edgarasneverdauskas.com" rel="noopener">Visit the project<span aria-hidden="true"> ↗</span></a></span></p>
-      <nav class="more" aria-labelledby="more-arcade-pebble-tide">
-        <div class="more-head"><h2 id="more-arcade-pebble-tide">More build stories</h2><span class="more-btns" hidden><button type="button" class="chip" data-more="-1" aria-label="Previous stories">←</button><button type="button" class="chip" data-more="1" aria-label="Next stories">→</button></span></div>
-        <ul class="more-row"><li><a class="mini" data-accent="arcade-dashboard" href="../arcade-dashboard/"><img src="../assets/thumbs/arcade-dashboard-681402c640.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Seven games · one screen</span><span class="mini-t">The arcade dashboard: watching seven games while they're built</span></a></li><li><a class="mini" data-accent="css-3d-lab-export" href="../css-3d-lab-export/"><img src="../assets/thumbs/css-3d-lab-export-7ea7e8d19d.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Three weeks · 10 free minutes a day</span><span class="mini-t">Ten free minutes a day</span></a></li><li><a class="mini" data-accent="arcade-week" href="../arcade-week/"><img src="../assets/thumbs/arcade-week-7ee675684f.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">19 to 31 December · 7 games · 815 commits</span><span class="mini-t">Seven games in a week, and what the numbers say</span></a></li><li><a class="mini" data-accent="arcade-chime-rush-40" href="../arcade-chime-rush-40/"><img src="../assets/thumbs/arcade-chime-rush-40-2658359e93.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Slot · 40 lines</span><span class="mini-t">Chime Rush 40: where it started</span></a></li><li><a class="mini" data-accent="arcade-nightcap" href="../arcade-nightcap/"><img src="../assets/thumbs/arcade-nightcap-a0b2825666.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Blackjack</span><span class="mini-t">Nightcap: blackjack, a moon and a robot dealer</span></a></li><li><a class="mini" data-accent="arcade-velvet-river" href="../arcade-velvet-river/"><img src="../assets/thumbs/arcade-velvet-river-716140403d.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Poker</span><span class="mini-t">Velvet River: poker against robots with moods</span></a></li><li><a class="mini" data-accent="arcade-lucky-foil" href="../arcade-lucky-foil/"><img src="../assets/thumbs/arcade-lucky-foil-718557a7aa.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Scratch tickets</span><span class="mini-t">Lucky Foil: scratch tickets with the odds printed</span></a></li><li><a class="mini" data-accent="arcade-jade-lattice" href="../arcade-jade-lattice/"><img src="../assets/thumbs/arcade-jade-lattice-fe7abaf5db.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Sudoku</span><span class="mini-t">Jade Lattice: the game that needed the least of me</span></a></li><li><a class="mini" data-accent="arcade-lilac-lantern" href="../arcade-lilac-lantern/"><img src="../assets/thumbs/arcade-lilac-lantern-d4bd6a3196.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Escape game</span><span class="mini-t">Lilac Lantern: the game built three times</span></a></li><li><a class="mini" data-accent="css-3d-lab-shapes" href="../css-3d-lab-shapes/"><img src="../assets/thumbs/css-3d-lab-shapes-4ec3ed13be.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Shapes &amp; solids · 30 models</span><span class="mini-t">Every solid in CSS is made of paper</span></a></li><li><a class="mini" data-accent="css-3d-lab-reddit" href="../css-3d-lab-reddit/"><img src="../assets/thumbs/css-3d-lab-reddit-92479285ed.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One Reddit post · ~20,000 views</span><span class="mini-t">When my CSS experiment became an AI experiment</span></a></li><li><a class="mini" data-accent="css-3d-lab-ledger" href="../css-3d-lab-ledger/"><img src="../assets/thumbs/css-3d-lab-ledger-1608cdf9c2.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Twelve days · 949 commits</span><span class="mini-t">A green tick is a date, not a fact</span></a></li><li><a class="mini" data-accent="css-3d-lab" href="../css-3d-lab/"><img src="../assets/thumbs/css-3d-lab-f9ddb37f6f.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">About a day · 135 models</span><span class="mini-t">CSS 3D Lab: learning 3D on the web by playing with it</span></a></li><li><a class="mini" data-accent="self-aware-writing" href="../self-aware-writing/"><img src="../assets/thumbs/self-aware-writing-fc301ba610.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Four weeks · 4 chapters</span><span class="mini-t">A book that knows you're reading it</span></a></li><li><a class="mini" data-accent="jarvis" href="../jarvis/"><img src="../assets/thumbs/jarvis-8b307f5e99.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Five days · 39 hours</span><span class="mini-t">Five days building J.A.R.V.I.S. with Claude</span></a></li><li><a class="mini" data-accent="portfolio" href="../portfolio/"><img src="../assets/thumbs/portfolio-652afe783f.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">11 days · 55 commits</span><span class="mini-t">My portfolio, rebuilt to tell the truth</span></a></li><li><a class="mini" data-accent="timeline" href="../timeline/"><img src="../assets/thumbs/timeline-85fb052ca9.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">30 commits · 8 organisations</span><span class="mini-t">The AI race: who shipped what, and when</span></a></li><li><a class="mini" data-accent="agi-watch" href="../agi-watch/"><img src="../assets/thumbs/agi-watch-5eb5951c06.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One afternoon · 92 minutes</span><span class="mini-t">AGI Watch: are we getting there?</span></a></li><li><a class="mini" data-accent="ampuno" href="../ampuno/"><img src="../assets/thumbs/ampuno-d4d0f0bf53.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">56 days · 86 commits</span><span class="mini-t">Ampuno: 28 minutes to build, eight weeks to draw the cars</span></a></li><li><a class="mini" data-accent="bitcoin-analytics" href="../bitcoin-analytics/"><img src="../assets/thumbs/bitcoin-analytics-a3b6192320.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">12 days · 116 commits</span><span class="mini-t">Bitcoin Analytics: an hour to start, months to trust</span></a></li><li><a class="mini" data-accent="social-blockchain-network" href="../social-blockchain-network/"><img src="../assets/thumbs/social-blockchain-network-72cb2ddc26.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">42 days · 352 commits</span><span class="mini-t">Social Blockchain Network: refactor, don't rebuild</span></a></li><li><a class="mini" data-accent="atunicorn" href="../atunicorn/"><img src="../assets/thumbs/atunicorn-b1b925d7d4.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Since 2021 · 369 commits</span><span class="mini-t">@unicorn: an old app, a new stack, and two AI tools</span></a></li></ul>
+      <nav class="more" aria-labelledby="26-december--more-arcade-pebble-tide">
+        <div class="more-head"><h2 id="26-december--more-arcade-pebble-tide">More build stories</h2><span class="more-btns" hidden><button type="button" class="chip" data-more="-1" aria-label="Previous stories">←</button><button type="button" class="chip" data-more="1" aria-label="Next stories">→</button></span></div>
+        <ul class="more-row"><li><a class="mini" data-accent="arcade-dashboard" href="../arcade-dashboard/"><img src="../assets/thumbs/arcade-dashboard-681402c640.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Seven games · one screen</span><span class="mini-t">The arcade dashboard: watching seven games while they're built</span></a></li><li><a class="mini" data-accent="css-3d-lab-export" href="../css-3d-lab-export/"><img src="../assets/thumbs/css-3d-lab-export-b2ad44b493.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Three weeks · 10 free minutes a day</span><span class="mini-t">Ten free minutes a day</span></a></li><li><a class="mini" data-accent="arcade-week" href="../arcade-week/"><img src="../assets/thumbs/arcade-week-93c6dcf198.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">19 to 31 December · 7 games · 815 commits</span><span class="mini-t">Seven games in a week, and what the numbers say</span></a></li><li><a class="mini" data-accent="arcade-chime-rush-40" href="../arcade-chime-rush-40/"><img src="../assets/thumbs/arcade-chime-rush-40-c7cd6b9626.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Slot · 40 lines</span><span class="mini-t">Chime Rush 40: where it started</span></a></li><li><a class="mini" data-accent="arcade-nightcap" href="../arcade-nightcap/"><img src="../assets/thumbs/arcade-nightcap-b8a2bc969d.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Blackjack</span><span class="mini-t">Nightcap: blackjack, a moon and a robot dealer</span></a></li><li><a class="mini" data-accent="arcade-velvet-river" href="../arcade-velvet-river/"><img src="../assets/thumbs/arcade-velvet-river-c8a00dfc0f.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Poker</span><span class="mini-t">Velvet River: poker against robots with moods</span></a></li><li><a class="mini" data-accent="arcade-lucky-foil" href="../arcade-lucky-foil/"><img src="../assets/thumbs/arcade-lucky-foil-37d01d46a2.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Scratch tickets</span><span class="mini-t">Lucky Foil: scratch tickets with the odds printed</span></a></li><li><a class="mini" data-accent="arcade-jade-lattice" href="../arcade-jade-lattice/"><img src="../assets/thumbs/arcade-jade-lattice-afc159606b.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Sudoku</span><span class="mini-t">Jade Lattice: the game that needed the least of me</span></a></li><li><a class="mini" data-accent="arcade-lilac-lantern" href="../arcade-lilac-lantern/"><img src="../assets/thumbs/arcade-lilac-lantern-0796132b91.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Escape game</span><span class="mini-t">Lilac Lantern: the game built three times</span></a></li><li><a class="mini" data-accent="css-3d-lab-shapes" href="../css-3d-lab-shapes/"><img src="../assets/thumbs/css-3d-lab-shapes-79437ccd28.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Shapes &amp; solids · 30 models</span><span class="mini-t">Every solid in CSS is made of paper</span></a></li><li><a class="mini" data-accent="css-3d-lab-reddit" href="../css-3d-lab-reddit/"><img src="../assets/thumbs/css-3d-lab-reddit-f7c955504a.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One Reddit post · ~20,000 views</span><span class="mini-t">When my CSS experiment became an AI experiment</span></a></li><li><a class="mini" data-accent="css-3d-lab-ledger" href="../css-3d-lab-ledger/"><img src="../assets/thumbs/css-3d-lab-ledger-58c167bff1.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Twelve days · 949 commits</span><span class="mini-t">A green tick is a date, not a fact</span></a></li><li><a class="mini" data-accent="css-3d-lab" href="../css-3d-lab/"><img src="../assets/thumbs/css-3d-lab-d1cec23dfe.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">About a day · 135 models</span><span class="mini-t">CSS 3D Lab: learning 3D on the web by playing with it</span></a></li><li><a class="mini" data-accent="self-aware-writing" href="../self-aware-writing/"><img src="../assets/thumbs/self-aware-writing-79e9208fe8.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Four weeks · 4 chapters</span><span class="mini-t">A book that knows you're reading it</span></a></li><li><a class="mini" data-accent="jarvis" href="../jarvis/"><img src="../assets/thumbs/jarvis-3f3daff72a.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Five days · 39 hours</span><span class="mini-t">Five days building J.A.R.V.I.S. with Claude</span></a></li><li><a class="mini" data-accent="portfolio" href="../portfolio/"><img src="../assets/thumbs/portfolio-66ab77f235.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">11 days · 55 commits</span><span class="mini-t">My portfolio, rebuilt to tell the truth</span></a></li><li><a class="mini" data-accent="timeline" href="../timeline/"><img src="../assets/thumbs/timeline-5832620310.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">30 commits · 8 organisations</span><span class="mini-t">The AI race: who shipped what, and when</span></a></li><li><a class="mini" data-accent="agi-watch" href="../agi-watch/"><img src="../assets/thumbs/agi-watch-ff23fd8b28.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One afternoon · 92 minutes</span><span class="mini-t">AGI Watch: are we getting there?</span></a></li><li><a class="mini" data-accent="ampuno" href="../ampuno/"><img src="../assets/thumbs/ampuno-213eaf071c.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">56 days · 86 commits</span><span class="mini-t">Ampuno: 28 minutes to build, eight weeks to draw the cars</span></a></li><li><a class="mini" data-accent="bitcoin-analytics" href="../bitcoin-analytics/"><img src="../assets/thumbs/bitcoin-analytics-213386f21f.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">12 days · 116 commits</span><span class="mini-t">Bitcoin Analytics: an hour to start, months to trust</span></a></li><li><a class="mini" data-accent="social-blockchain-network" href="../social-blockchain-network/"><img src="../assets/thumbs/social-blockchain-network-7c54b46add.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">42 days · 352 commits</span><span class="mini-t">Social Blockchain Network: refactor, don't rebuild</span></a></li><li><a class="mini" data-accent="atunicorn" href="../atunicorn/"><img src="../assets/thumbs/atunicorn-eb60e854b5.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Since 2021 · 369 commits</span><span class="mini-t">@unicorn: an old app, a new stack, and two AI tools</span></a></li></ul>
       </nav>
     </footer>
-  </article>
+  
+  </section>
+    </article>
 </main>
 <footer class="site-foot">
   <a href="../"><span aria-hidden="true">←</span> All articles</a>
   <a href="https://edgarasneverdauskas.com">edgarasneverdauskas.com</a>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script type="application/json" id="kit-data">{"richHtml":"\u003ch1>Pebble Tide: a tide pool, a crab and a lag I could feel\u003c/h1>\n\u003cp>\u003cem>The last of the seven games, and the one I spent the most time with. It started as a match-three like the one everyone knows, and its lag ended up in the arcade's performance guide.\u003c/em>\u003c/p>\n\u003cp>\u003cstrong>[Image: https://articles.edgarasneverdauskas.com/arcade-pebble-tide/cover-medium-1500x750.png Caption: Pebble Tide, one of seven games built in a week. Image and game: Edgaras Neverdauskas. Alt text: Cover in Pebble Tide's colours. On the left, the label Match-three, the title Pebble Tide and the line: A match-three from a tide pool to space: 56 stops, and a guardian at the end of every place. On the right, three phone screens from the game.]\u003c/strong>\u003c/p>\n\u003cp>\u003cstrong>Pebble Tide\u003c/strong>, Match-three: \u003ca href=\"https://pebbletide.edgarasneverdauskas.com/\">pebbletide.edgarasneverdauskas.com\u003c/a>\u003c/p>\n\u003ch2>How it came together\u003c/h2>\n\u003cul>\n\u003cli>\u003cstrong>Thursday 08:18\u003c/strong> A match-three with familiar rules in our own style. Fifty-four minutes later there were twenty levels in a tide pool.\u003c/li>\n\u003cli>\u003cstrong>Thursday 10:02\u003c/strong> \"ok make it live, I want my girlfriend to test it.\" Within the hour it had guardians to beat and, my idea, a gate to space behind the last one.\u003c/li>\n\u003cli>\u003cstrong>Thursday evening\u003c/strong> It lagged on my Pixel 6 when animations played. That started the speed work on every game.\u003c/li>\n\u003cli>\u003cstrong>Friday\u003c/strong> Space creatures tried and taken back within half an hour. And one speed fix made things worse on slow graphics, so it was undone 33 minutes later.\u003c/li>\n\u003cli>\u003cstrong>Since then\u003c/strong> Every one of the eight places has seven stops now, 56 in all. Sixteen of them are played out beside the board, like a castle the waves keep washing at. They and the guardians are played on seven columns, so the pieces are larger.\u003c/li>\n\u003c/ul>\n\u003ch2>By the numbers\u003c/h2>\n\u003cdiv class=\"table-wrap\">\u003ctable>\n\u003cthead>\u003ctr>\u003cth>\u003c/th>\u003cth>Pebble Tide\u003c/th>\u003c/tr>\u003c/thead>\n\u003ctbody>\n\u003ctr>\u003ctd>First commit\u003c/td>\u003ctd>Thu 24 Dec, 09:12\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Commits\u003c/td>\u003ctd>55 (7 not pushed at the cut-off)\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Code (lines)\u003c/td>\u003ctd class=\"nw\">2,169\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Tests (lines)\u003c/td>\u003ctd class=\"nw\">627\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Engine tests\u003c/td>\u003ctd class=\"nw\">22\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Browser tests\u003c/td>\u003ctd class=\"nw\">80\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>CI runs\u003c/td>\u003ctd>26: 23 passed, 3 failed (the Menu not fitting, twice; one GitHub deploy error)\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Claude, hours (estimate)\u003c/td>\u003ctd class=\"nw\">18.5\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Me, hours (estimate)\u003c/td>\u003ctd class=\"nw\">7.5\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>My messages\u003c/td>\u003ctd class=\"nw\">73\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Tool calls\u003c/td>\u003ctd class=\"nw\">1,294\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Tokens\u003c/td>\u003ctd class=\"nw\">201 M\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>At API prices (estimate)\u003c/td>\u003ctd class=\"nw\">$87\u003c/td>\u003c/tr>\n\u003c/tbody>\n\u003c/table>\u003c/div>\n\u003cp>Counted up to Saturday 26 December, 10:00 (UTC+7), the same way as in the main story.\u003c/p>\n\u003ch2>What I'd take from it\u003c/h2>\n\u003cp>Almost everything I found here I felt rather than saw. Say where it hurts, and let the measuring say why.\u003c/p>\n\u003cp>\u003cem>Back to \u003ca href=\"../arcade-week/#game-pebble\">the seven games\u003c/a>.\u003c/em>\u003c/p>","versions":{}}</script>
+<script type="application/json" id="kit-data">{"richHtml":"\u003ch1>Pebble Tide: a tide pool, a crab and a lag I could feel\u003c/h1>\n\u003cp>\u003cem>The last of the seven games, and the one I spent the most time with. It started as a match-three like the one everyone knows, and its lag ended up in the arcade's performance guide. In the five days after, it grew to 56 stops in eight places.\u003c/em>\u003c/p>\n\u003cp>\u003cstrong>[Image: https://articles.edgarasneverdauskas.com/arcade-pebble-tide/cover-medium-1500x750.png Caption: Pebble Tide, one of seven games built in a week. Image and game: Edgaras Neverdauskas. Alt text: Cover in Pebble Tide's colours. On the left, the label Match-three, the title Pebble Tide and the line: A match-three from a tide pool to space: 56 stops, and a guardian at the end of every place. On the right, three phone screens from the game.]\u003c/strong>\u003c/p>\n\u003cp>\u003cstrong>Pebble Tide\u003c/strong>, Match-three: \u003ca href=\"https://pebbletide.edgarasneverdauskas.com/\">pebbletide.edgarasneverdauskas.com\u003c/a>\u003c/p>\n\u003ch2>How it came together\u003c/h2>\n\u003cul>\n\u003cli>\u003cstrong>Thursday 08:18\u003c/strong> A match-three with familiar rules in our own style. Fifty-four minutes later there were twenty levels in a tide pool.\u003c/li>\n\u003cli>\u003cstrong>Thursday 10:02\u003c/strong> \"ok make it live, I want my girlfriend to test it.\" Within the hour it had guardians to beat and, my idea, a gate to space behind the last one.\u003c/li>\n\u003cli>\u003cstrong>Thursday evening\u003c/strong> It lagged on my Pixel 6 when animations played. That started the speed work on every game.\u003c/li>\n\u003cli>\u003cstrong>Friday\u003c/strong> Space creatures tried and taken back within half an hour. And one speed fix made things worse on slow graphics, so it was undone 33 minutes later.\u003c/li>\n\u003c/ul>\n\u003ch2>Since 26 December\u003c/h2>\n\u003cul>\n\u003cli>\u003cstrong>Saturday\u003c/strong> Three more places in space in one evening, each with five levels and a guardian.\u003c/li>\n\u003cli>\u003cstrong>Sunday\u003c/strong> The scenery calmed down and started to make sense. Slow things in space step together thirty times a second, so the phone draws half the frames. The rocket flies nose first, gulls beat their wings and glide, and everything stands on something. A script compares all guardian battles, and three guardians changed strength by twenty.\u003c/li>\n\u003cli>\u003cstrong>Monday\u003c/strong> Space ends at a black hole, a guardian who opens a tunnel of light when beaten. Every crossing between two places has its own drawing. Every place has seven stops, 56 in all, and sixteen of them are played out beside the board, like a castle the waves keep washing at. They and the guardians are played on seven columns, so the pieces are larger.\u003c/li>\n\u003cli>\u003cstrong>Tuesday\u003c/strong> The goal of a special level is a picture of how it ends. Sizes go by the height you really see, also between a browser's bars, and a phone on its side gets larger pieces.\u003c/li>\n\u003cli>\u003cstrong>Wednesday\u003c/strong> Stars on the score line grow and fill when you reach them. Everything rests on something, and the map is no slower than in 1.0.19.\u003c/li>\n\u003cli>\u003cstrong>Thursday morning\u003c/strong> 1.0.21 after a second look: no star shines through words, and the gulls start apart.\u003c/li>\n\u003c/ul>\n\u003ch2>By the numbers\u003c/h2>\n\u003cdiv class=\"table-wrap\">\u003ctable>\n\u003cthead>\u003ctr>\u003cth>Pebble Tide\u003c/th>\u003cth class=\"num\">First week\u003c/th>\u003cth class=\"num\">26 to 31 Dec\u003c/th>\u003cth class=\"num\">Together\u003c/th>\u003c/tr>\u003c/thead>\n\u003ctbody>\n\u003ctr>\u003ctd>Commits\u003c/td>\u003ctd class=\"num\">55\u003c/td>\u003ctd class=\"num\">114\u003c/td>\u003ctd class=\"num\">169\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Code (lines)\u003c/td>\u003ctd class=\"num\">2,169\u003c/td>\u003ctd class=\"num\">+2,627\u003c/td>\u003ctd class=\"num\">4,796\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Tests (lines)\u003c/td>\u003ctd class=\"num\">627\u003c/td>\u003ctd class=\"num\">+1,382\u003c/td>\u003ctd class=\"num\">2,009\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Engine tests\u003c/td>\u003ctd class=\"num\">22\u003c/td>\u003ctd class=\"num\">+27\u003c/td>\u003ctd class=\"num\">49\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Browser tests\u003c/td>\u003ctd class=\"num\">80\u003c/td>\u003ctd class=\"num\">+215\u003c/td>\u003ctd class=\"num\">295\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Test runs (failed)\u003c/td>\u003ctd class=\"num\">26 (3)\u003c/td>\u003ctd class=\"num\">24 (4)\u003c/td>\u003ctd class=\"num\">50 (7)\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Claude, hours (estimate)\u003c/td>\u003ctd class=\"num\">18.5\u003c/td>\u003ctd class=\"num\">55.8\u003c/td>\u003ctd class=\"num\">74.3\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Me, hours (estimate)\u003c/td>\u003ctd class=\"num\">7.5\u003c/td>\u003ctd class=\"num\">10.0\u003c/td>\u003ctd class=\"num\">17.5\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>My messages\u003c/td>\u003ctd class=\"num\">73\u003c/td>\u003ctd class=\"num\">107\u003c/td>\u003ctd class=\"num\">180\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Tool calls\u003c/td>\u003ctd class=\"num\">1,294\u003c/td>\u003ctd class=\"num\">4,321\u003c/td>\u003ctd class=\"num\">5,615\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Tokens\u003c/td>\u003ctd class=\"num\">201 M\u003c/td>\u003ctd class=\"num\">636 M\u003c/td>\u003ctd class=\"num\">837 M\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>At API prices (estimate)\u003c/td>\u003ctd class=\"num\">$87\u003c/td>\u003ctd class=\"num\">$322\u003c/td>\u003ctd class=\"num\">$409\u003c/td>\u003c/tr>\n\u003c/tbody>\n\u003c/table>\u003c/div>\n\u003cp>The first commit was on Thursday 24 December, 09:12. The first week is counted up to Saturday 26 December, 10:00 (UTC+7), and the days after up to Thursday 31 December, 09:22, as in the main story. Hours are added session by session.\u003c/p>\n\u003ch2>What I'd take from it\u003c/h2>\n\u003cp>Almost everything I found here I felt rather than saw. Say where it hurts, and let the measuring say why. In the five days after, it grew more than any other game: 114 commits, twice its first week.\u003c/p>\n\u003cp>\u003cem>Back to \u003ca href=\"../arcade-week/#game-pebble\">the seven games\u003c/a>.\u003c/em>\u003c/p>","versions":{}}</script>
 </body>
 </html>

@@ -4,28 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lucky Foil: scratch tickets with the odds printed</title>
-<meta name="description" content="Six scratch tickets, each with its exact prize table in the Menu. It started as a side request in the poker session, was live fifteen minutes later, and spent the rest of the week learning to fit its own numbers.">
+<meta name="description" content="Lucky Foil is a free scratch-ticket game you play in the browser. How it was built with Claude Code, and what changed in the five days after.">
 <meta name="author" content="Edgaras Neverdauskas">
 <meta name="color-scheme" content="light dark">
 <script>try{var t=localStorage.getItem('articles-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="canonical" href="https://articles.edgarasneverdauskas.com/arcade-lucky-foil/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":"https://articles.edgarasneverdauskas.com/arcade-lucky-foil/","headline":"Lucky Foil: scratch tickets with the odds printed","description":"Six scratch tickets, each with its exact prize table in the Menu. It started as a side request in the poker session, was live fifteen minutes later, and spent the rest of the week learning to fit its own numbers.","image":["https://articles.edgarasneverdauskas.com/arcade-lucky-foil/cover-medium-1500x750.png"],"author":{"@type":"Person","name":"Edgaras Neverdauskas"},"datePublished":"2026-12-26"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":"https://articles.edgarasneverdauskas.com/arcade-lucky-foil/","headline":"Lucky Foil: scratch tickets with the odds printed","description":"Lucky Foil is a free scratch-ticket game you play in the browser. How it was built with Claude Code, and what changed in the five days after.","image":["https://articles.edgarasneverdauskas.com/arcade-lucky-foil/cover-medium-1500x750.png"],"author":{"@type":"Person","name":"Edgaras Neverdauskas"},"datePublished":"2026-12-26","dateModified":"2026-12-31"}</script>
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://articles.edgarasneverdauskas.com/arcade-lucky-foil/">
 <meta property="og:site_name" content="Articles — Edgaras Neverdauskas">
 <meta property="og:title" content="Lucky Foil: scratch tickets with the odds printed">
-<meta property="og:description" content="Six scratch tickets, each with its exact prize table in the Menu. It started as a side request in the poker session, was live fifteen minutes later, and spent the rest of the week learning to fit its own numbers.">
+<meta property="og:description" content="Lucky Foil is a free scratch-ticket game you play in the browser. How it was built with Claude Code, and what changed in the five days after.">
 <meta property="og:image" content="https://articles.edgarasneverdauskas.com/arcade-lucky-foil/cover-medium-1500x750.png">
 <meta property="og:image:alt" content="Cover in Lucky Foil's colours. On the left, the label Scratch tickets, the title Lucky Foil and the line: Six scratch tickets, each with its exact prizes and odds printed. On the right, three phone screens from the game.">
 <meta property="og:image:width" content="1500">
 <meta property="og:image:height" content="750">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Lucky Foil: scratch tickets with the odds printed">
-<meta name="twitter:description" content="Six scratch tickets, each with its exact prize table in the Menu. It started as a side request in the poker session, was live fifteen minutes later, and spent the rest of the week learning to fit its own numbers.">
+<meta name="twitter:description" content="Lucky Foil is a free scratch-ticket game you play in the browser. How it was built with Claude Code, and what changed in the five days after.">
 <meta name="twitter:image" content="https://articles.edgarasneverdauskas.com/arcade-lucky-foil/cover-medium-1500x750.png">
 <meta name="twitter:image:alt" content="Cover in Lucky Foil's colours. On the left, the label Scratch tickets, the title Lucky Foil and the line: Six scratch tickets, each with its exact prizes and odds printed. On the right, three phone screens from the game.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?v=8d55adaff5">
+<link rel="stylesheet" href="../assets/site.css?v=4f88f40fce">
 <script src="../assets/site.js?v=e31cc56e61" defer></script>
 <script data-goatcounter="https://articles.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -56,12 +56,12 @@
           <p class="kit-note">Rich text keeps the headings, bold, lists and links when pasted into an editor such as Medium or LinkedIn. Images aren’t included: the copy has a bold line where each one goes, with its address, caption and alt text.</p>
           <details class="alt"><summary>Show the Markdown</summary><textarea id="md-source" rows="8" readonly aria-label="The article as Markdown"># Lucky Foil: scratch tickets with the odds printed
 
-*Six scratch tickets, each with its exact prize table in the Menu. It started as a side request in the poker session, was live fifteen minutes later, and spent the rest of the week learning to fit its own numbers.*
+*Six scratch tickets, each with its exact prize table in the Menu. It started as a side request in the poker session, was live fifteen minutes later, and spent the rest of the week learning to fit its own numbers. In the five days after, its tickets went onto a rack and learned to be scratched.*
 
 [game lucky-tour]
 name | Lucky Foil
 kind | Scratch tickets
-about | Six scratch tickets, each with an exact prize table you can read.
+about | 1.0.11 when counted, 31 December. Six scratch tickets, each with an exact prize table you can read.
 code | https://github.com/Evirtual/lucky-foil
 url | https://luckyfoil.edgarasneverdauskas.com/
 color | #25b3a2
@@ -78,31 +78,37 @@ screen | lucky-t6.jpg | The rules: the result is set when you buy.
 - **Sunday 19:42** The whole play area became one sheet of foil. CI blocked it: in GitHub's test browser "10,000.00" spilled out of its spot. Two minutes later prize amounts shrank to fit.
 - **Monday afternoon** The ticket picker changed three times in half an hour and ended as a grid of six tickets. The two in between were never live.
 - **Saturday 03:35** Faster scratching: only the spots under your finger are checked. When one frame got slower, Claude reported it and looked for the cause instead of shipping.
-- **Since then** The six tickets stand on a rack now, as in a shop.
+
+## Since 26 December
+
+- **Saturday** The Menu in sections: the ticket in play, results as tiles, quick settings. A test makes sure the Menu never shows a win before the whole ticket is uncovered.
+- **Sunday** The ticket shop at rest draws once instead of seven times. Back goes one step back inside the game.
+- **Monday** Big phone text no longer runs off a ticket.
+- **Wednesday night** 1.0.10: real scratching, the six tickets on a rack as in a shop, and wins told in order.
+- **Thursday morning** 1.0.11 after a second look: small faults in words, messages, keys and sound.
 
 ## By the numbers
 
-| Lucky Foil | |
-| --- | ---: |
-| First commit | Sun 20 Dec, 19:21 |
-| Commits | 61 (2 not pushed) |
-| Code (lines) | 1,872 |
-| Tests (lines) | 1,113 |
-| Engine tests | 9 |
-| Browser tests | 69 |
-| CI runs | 48: 42 passed, 6 failed |
-| Claude, hours (estimate) | 15.1 |
-| Me, hours (estimate) | 1.9 |
-| My messages | 25 |
-| Tool calls | 1,290 |
-| Tokens | 241 M |
-| At API prices (estimate) | $92 |
+| Lucky Foil | First week | 26 to 31 Dec | Together |
+| --- | ---: | ---: | ---: |
+| Commits | 61 | 24 | 85 |
+| Code (lines) | 1,872 | +544 | 2,416 |
+| Tests (lines) | 1,113 | +355 | 1,468 |
+| Engine tests | 9 | 0 | 9 |
+| Browser tests | 69 | +36 | 105 |
+| Test runs (failed) | 48 (6) | 8 (0) | 56 (6) |
+| Claude, hours (estimate) | 15.1 | 9.1 | 24.2 |
+| Me, hours (estimate) | 1.9 | 1.2 | 3.1 |
+| My messages | 25 | 6 | 31 |
+| Tool calls | 1,290 | 618 | 1,908 |
+| Tokens | 241 M | 103 M | 344 M |
+| At API prices (estimate) | $92 | $55 | $147 |
 
-Counted up to Saturday 26 December, 10:00 (UTC+7), as in the main story. Hours and cost are estimates from the session logs.
+The first commit was on Sunday 20 December, 19:21. The first week is counted up to Saturday 26 December, 10:00 (UTC+7), and the days after up to Thursday 31 December, 09:22, as in the main story. Hours are added session by session. After 26 December most of my wishes for it went through the main chat, which passed them on; the main story counts those messages, this table doesn't.
 
 ## What I'd take from it
 
-A game that prints its numbers has to fit its biggest one in the smallest spot on the narrowest phone, and the tests found that twice before I could.
+A game that prints its numbers has to fit its biggest one in the smallest spot on the narrowest phone, and the tests found that twice before I could. In the five days after, it got real scratching and a rack.
 
 *Back to [the seven games](../arcade-week/#game-lucky).*</textarea></details>
         </section>
@@ -178,20 +184,103 @@ The story, with a tour of the screens: https://articles.edgarasneverdauskas.com/
     </details>
   </aside>
   <article class="story" id="story" aria-labelledby="story-title" tabindex="-1">
+    <nav class="dates" aria-labelledby="dates-tag"><p class="sr" id="dates-tag">Version</p><ol><li><a href="#edition-31-december" data-edition-link="31-december" aria-current="true"><b>31 December</b><small data-word="refined">refined</small></a></li><li><a href="#edition-26-december" data-edition-link="26-december"><b>26 December</b><small data-word="built">built</small></a></li></ol></nav><script>(()=>{const h=decodeURIComponent(location.hash.slice(1));const m=["26-december"].find((id)=>h===id||h==='edition-'+id||h.startsWith(id+'/')||h.startsWith(id+'--'));if(m)document.documentElement.dataset.earlyEdition=m})()</script>
+  <section class="edition" id="edition-31-december" data-edition="31-december" data-newest aria-label="The 31 December version">
     
+    <script>
+    (() => {
+      const ids = [];
+      const parent = {};
+      // Dated versions (editions): each has its own tabs. The address names both, as #<date>/<tab>;
+      // the newest needs no date, so #story and every link written before still work.
+      const editions = () => [...document.querySelectorAll('.edition[data-edition]')];
+      const where = () => {
+        const h = decodeURIComponent(location.hash.slice(1));
+        const all = editions();
+        let ed = all[0]?.dataset.edition ?? null, tab = null, target = null;
+        const m = /^([a-z0-9-]+)[/]([a-z0-9-]+)$/.exec(h);
+        if (m && all.some((x) => x.dataset.edition === m[1])) { ed = m[1]; tab = m[2]; }
+        else if (ids.includes(h)) tab = h;
+        else if (h) {
+          const el = document.getElementById(h);
+          if (el) {
+            ed = el.closest('.edition[data-edition]')?.dataset.edition ?? ed;
+            const v = el.closest('.version[data-version]');
+            if (v) tab = v.dataset.version;
+            if (el !== v && !el.matches('.edition')) target = el;
+          }
+        }
+        return { ed, tab, target };
+      };
+      let lastTab = null;
+      const show = (scroll) => {
+        const { ed, tab: asked, target } = where();
+        const all = editions();
+        delete document.documentElement.dataset.earlyEdition;
+        if (all.length) document.documentElement.dataset.editions = '';
+        const scope = ed ? all.find((x) => x.dataset.edition === ed) : document;
+        const newest = !ed || ed === all[0].dataset.edition;
+        all.forEach((x) => { x.hidden = x !== scope; });
+        document.querySelectorAll('[data-edition-link]').forEach((l) => (l.dataset.editionLink === ed ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current')));
+        const here = [...scope.querySelectorAll('.version[data-version]')].map((p) => p.dataset.version);
+        const id = here.includes(asked) ? asked : here.includes(lastTab) && !asked ? lastTab : (ids.find((x) => here.includes(x)) ?? here[0]);
+        lastTab = id;
+        scope.querySelectorAll('.version[data-version]').forEach((p) => { p.hidden = p.dataset.version !== id; });
+        scope.querySelectorAll('[data-version-tab]').forEach((t) => (t.dataset.versionTab === (parent[id] ?? id) ? t.setAttribute('aria-current', 'page') : t.removeAttribute('aria-current')));
+        // the share kit follows the open tab of the newest version; an older version is for reading
+        const main = !newest || !document.getElementById(id + '-title');
+        document.documentElement.dataset.openVersion = main ? '' : id;
+        const kd = JSON.parse(document.getElementById('kit-data')?.textContent || '{}');
+        const md = document.getElementById('md-source');
+        if (md) { md.dataset.main ??= md.value; md.value = main ? md.dataset.main : kd.versions[id].md; }
+        const t = document.querySelector('[data-kit="title"]'); if (t) t.dataset.copy = main ? 'story-title' : id + '-title';
+        const d = document.querySelector('[data-kit="dek"]'); if (d) d.dataset.copy = main ? 'story-dek' : id + '-dek';
+        const tabName = scope.querySelector('[data-version-tab="' + (parent[id] ?? id) + '"] span')?.firstChild.textContent ?? '';
+        const label = document.querySelector('[data-kit-version]'); if (label) label.textContent = newest ? 'This tab: ' + tabName : 'The kit copies the newest version';
+        const h1 = scope.querySelector('.version:not([hidden]) :is(h1, h2.h1)'); if (h1) document.title = h1.textContent;
+        // back to the top of the story: a stuck bar is always "in view", so scrollIntoView would not move
+        const bar = (scope.querySelector('.vtabs')?.offsetHeight ?? 0) + (document.querySelector('.site-head')?.offsetHeight ?? 0);
+        if (target) requestAnimationFrame(() => scrollTo({ top: target.getBoundingClientRect().top + scrollY - bar - 16, behavior: scroll ? 'smooth' : 'auto' }));
+        else if (scroll) scrollTo(0, Math.max(0, document.getElementById('story').getBoundingClientRect().top + scrollY - (document.querySelector('.site-head')?.offsetHeight ?? 0) - 8));
+      };
+      // a date keeps the tab you are on
+      document.addEventListener('click', (e) => {
+        const l = e.target.closest('[data-edition-link]');
+        if (!l) return;
+        e.preventDefault();
+        const to = l.dataset.editionLink, first = editions()[0]?.dataset.edition;
+        const sec = editions().find((x) => x.dataset.edition === to);
+        const tab = sec?.querySelector('.version[data-version="' + lastTab + '"]') ? lastTab : ids.find((x) => sec?.querySelector('.version[data-version="' + x + '"]'));
+        location.hash = tab ? (to === first ? tab : to + '/' + tab) : (to === first ? '' : 'edition-' + to);
+      });
+      // the bar: the chosen date brought into view inside it (never the page), faded only where more follows
+      const bar = () => {
+        const ol = document.querySelector('.dates ol'); if (!ol) return;
+        const cur = ol.querySelector('[aria-current]');
+        if (cur) { const a = cur.offsetLeft - ol.offsetLeft, b = a + cur.offsetWidth; if (a < ol.scrollLeft) ol.scrollLeft = a - 4; else if (b > ol.scrollLeft + ol.clientWidth) ol.scrollLeft = b - ol.clientWidth + 4; }
+        const l = ol.scrollLeft > 2, r = ol.scrollLeft + ol.clientWidth < ol.scrollWidth - 2;
+        if (l || r) ol.dataset.more = l && r ? 'both' : l ? 'left' : 'right'; else delete ol.dataset.more;
+      };
+      document.querySelector('.dates ol')?.addEventListener('scroll', () => { const ol = document.querySelector('.dates ol'); const l = ol.scrollLeft > 2, r = ol.scrollLeft + ol.clientWidth < ol.scrollWidth - 2; if (l || r) ol.dataset.more = l && r ? 'both' : l ? 'left' : 'right'; else delete ol.dataset.more; }, { passive: true });
+      addEventListener('resize', bar);
+      addEventListener('hashchange', () => { show(true); bar(); });
+      document.addEventListener('DOMContentLoaded', bar);
+      document.addEventListener('DOMContentLoaded', () => show(false));
+    })();
+    </script>
     <div>
     <header class="story-head">
       <p class="kicker">One of seven games · Scratch tickets</p>
       <h1 id="story-title">Lucky Foil: scratch tickets with the odds printed</h1>
-      <p class="dek" id="story-dek">Six scratch tickets, each with its exact prize table in the Menu. It started as a side request in the poker session, was live fifteen minutes later, and spent the rest of the week learning to fit its own numbers.</p>
-      <p class="byline"><span>Edgaras Neverdauskas</span><span>2 min read</span><span>395 words</span><span>26 December 2026</span></p>
+      <p class="dek" id="story-dek">Six scratch tickets, each with its exact prize table in the Menu. It started as a side request in the poker session, was live fifteen minutes later, and spent the rest of the week learning to fit its own numbers. In the five days after, its tickets went onto a rack and learned to be scratched.</p>
+      <p class="byline"><span>Edgaras Neverdauskas</span><span>3 min read</span><span>589 words</span><span>26 December 2026</span><span>Updated 31 December 2026</span></p>
       <nav class="also" aria-label="This story elsewhere">
         
         <p><span class="also-label">Project</span><a href="https://luckyfoil.edgarasneverdauskas.com" rel="noopener">luckyfoil.edgarasneverdauskas.com<span aria-hidden="true"> ↗</span></a></p>
       </nav>
     </header>
     <figure class="fig fig-cover" id="fig-cover-medium">
-  <div class="frame"><img src="cover-medium-1500x750.png" alt="Cover in Lucky Foil's colours. On the left, the label Scratch tickets, the title Lucky Foil and the line: Six scratch tickets, each with its exact prizes and odds printed. On the right, three phone screens from the game." width="1500" height="750" decoding="async" tabindex="0" role="button" aria-label="Open this picture" fetchpriority="high"></div>
+  <div class="frame"><img loading="lazy" src="cover-medium-1500x750.png" alt="Cover in Lucky Foil's colours. On the left, the label Scratch tickets, the title Lucky Foil and the line: Six scratch tickets, each with its exact prizes and odds printed. On the right, three phone screens from the game." width="1500" height="750" decoding="async" tabindex="0" role="button" aria-label="Open this picture" fetchpriority="high"></div>
   <figcaption>
     <p class="cap" id="cap-cover-medium">Lucky Foil, one of seven games built in a week. Image and game: Edgaras Neverdauskas.</p>
     <div class="fig-tools">
@@ -211,7 +300,7 @@ The story, with a tour of the screens: https://articles.edgarasneverdauskas.com/
   <div class="game-side">
     <p class="game-kind">Scratch tickets</p>
     <h3 class="game-name">Lucky Foil</h3>
-    <p class="game-about">Six scratch tickets, each with an exact prize table you can read.</p>
+    <p class="game-about">1.0.11 when counted, 31 December. Six scratch tickets, each with an exact prize table you can read.</p>
     <ol class="game-steps"><li><button type="button" data-step="0" aria-current="step"><span class="n">1</span>Six tickets on a rack, from 1.00 to 20.00.</button></li><li><button type="button" data-step="1"><span class="n">2</span>Tap one to buy it and open it full size.</button></li><li><button type="button" data-step="2"><span class="n">3</span>Scratch with a finger, or reveal it all.</button></li><li><button type="button" data-step="3"><span class="n">4</span>Every ticket lists its exact prizes and odds.</button></li><li><button type="button" data-step="4"><span class="n">5</span>Choose the foil and how wide you scratch.</button></li><li><button type="button" data-step="5"><span class="n">6</span>The rules: the result is set when you buy.</button></li></ol>
     <a class="game-play" href="https://luckyfoil.edgarasneverdauskas.com/" rel="noopener">Play Lucky Foil<span aria-hidden="true"> ↗</span></a>
     <p class="game-links"><a href="https://github.com/Evirtual/lucky-foil">Code on GitHub ↗</a></p>
@@ -223,7 +312,93 @@ The story, with a tour of the screens: https://articles.edgarasneverdauskas.com/
 <li><strong>Sunday 19:42</strong> The whole play area became one sheet of foil. CI blocked it: in GitHub's test browser "10,000.00" spilled out of its spot. Two minutes later prize amounts shrank to fit.</li>
 <li><strong>Monday afternoon</strong> The ticket picker changed three times in half an hour and ended as a grid of six tickets. The two in between were never live.</li>
 <li><strong>Saturday 03:35</strong> Faster scratching: only the spots under your finger are checked. When one frame got slower, Claude reported it and looked for the cause instead of shipping.</li>
-<li><strong>Since then</strong> The six tickets stand on a rack now, as in a shop.</li>
+</ul>
+<h2>Since 26 December</h2>
+<ul>
+<li><strong>Saturday</strong> The Menu in sections: the ticket in play, results as tiles, quick settings. A test makes sure the Menu never shows a win before the whole ticket is uncovered.</li>
+<li><strong>Sunday</strong> The ticket shop at rest draws once instead of seven times. Back goes one step back inside the game.</li>
+<li><strong>Monday</strong> Big phone text no longer runs off a ticket.</li>
+<li><strong>Wednesday night</strong> 1.0.10: real scratching, the six tickets on a rack as in a shop, and wins told in order.</li>
+<li><strong>Thursday morning</strong> 1.0.11 after a second look: small faults in words, messages, keys and sound.</li>
+</ul>
+<h2>By the numbers</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Lucky Foil</th><th class="num">First week</th><th class="num">26 to 31 Dec</th><th class="num">Together</th></tr></thead>
+<tbody>
+<tr><td data-label="Lucky Foil">Commits</td><td class="num" data-label="First week">61</td><td class="num" data-label="26 to 31 Dec">24</td><td class="num" data-label="Together">85</td></tr>
+<tr><td data-label="Lucky Foil">Code (lines)</td><td class="num" data-label="First week">1,872</td><td class="num" data-label="26 to 31 Dec">+544</td><td class="num" data-label="Together">2,416</td></tr>
+<tr><td data-label="Lucky Foil">Tests (lines)</td><td class="num" data-label="First week">1,113</td><td class="num" data-label="26 to 31 Dec">+355</td><td class="num" data-label="Together">1,468</td></tr>
+<tr><td data-label="Lucky Foil">Engine tests</td><td class="num" data-label="First week">9</td><td class="num" data-label="26 to 31 Dec">0</td><td class="num" data-label="Together">9</td></tr>
+<tr><td data-label="Lucky Foil">Browser tests</td><td class="num" data-label="First week">69</td><td class="num" data-label="26 to 31 Dec">+36</td><td class="num" data-label="Together">105</td></tr>
+<tr><td data-label="Lucky Foil">Test runs (failed)</td><td class="num" data-label="First week">48 (6)</td><td class="num" data-label="26 to 31 Dec">8 (0)</td><td class="num" data-label="Together">56 (6)</td></tr>
+<tr><td data-label="Lucky Foil">Claude, hours (estimate)</td><td class="num" data-label="First week">15.1</td><td class="num" data-label="26 to 31 Dec">9.1</td><td class="num" data-label="Together">24.2</td></tr>
+<tr><td data-label="Lucky Foil">Me, hours (estimate)</td><td class="num" data-label="First week">1.9</td><td class="num" data-label="26 to 31 Dec">1.2</td><td class="num" data-label="Together">3.1</td></tr>
+<tr><td data-label="Lucky Foil">My messages</td><td class="num" data-label="First week">25</td><td class="num" data-label="26 to 31 Dec">6</td><td class="num" data-label="Together">31</td></tr>
+<tr><td data-label="Lucky Foil">Tool calls</td><td class="num" data-label="First week">1,290</td><td class="num" data-label="26 to 31 Dec">618</td><td class="num" data-label="Together">1,908</td></tr>
+<tr><td data-label="Lucky Foil">Tokens</td><td class="num" data-label="First week">241 M</td><td class="num" data-label="26 to 31 Dec">103 M</td><td class="num" data-label="Together">344 M</td></tr>
+<tr><td data-label="Lucky Foil">At API prices (estimate)</td><td class="num" data-label="First week">$92</td><td class="num" data-label="26 to 31 Dec">$55</td><td class="num" data-label="Together">$147</td></tr>
+</tbody>
+</table></div>
+<p>The first commit was on Sunday 20 December, 19:21. The first week is counted up to Saturday 26 December, 10:00 (UTC+7), and the days after up to Thursday 31 December, 09:22, as in the main story. Hours are added session by session. After 26 December most of my wishes for it went through the main chat, which passed them on; the main story counts those messages, this table doesn't.</p>
+<h2>What I'd take from it</h2>
+<p>A game that prints its numbers has to fit its biggest one in the smallest spot on the narrowest phone, and the tests found that twice before I could. In the five days after, it got real scratching and a rack.</p>
+<p><em>Back to <a href="../arcade-week/#game-lucky">the seven games</a>.</em></p>
+    </div>
+    </div>
+
+    <footer class="story-foot">
+      <p class="also-end"><span><a href="https://luckyfoil.edgarasneverdauskas.com" rel="noopener">Visit the project<span aria-hidden="true"> ↗</span></a></span></p>
+      <nav class="more" aria-labelledby="more-arcade-lucky-foil">
+        <div class="more-head"><h2 id="more-arcade-lucky-foil">More build stories</h2><span class="more-btns" hidden><button type="button" class="chip" data-more="-1" aria-label="Previous stories">←</button><button type="button" class="chip" data-more="1" aria-label="Next stories">→</button></span></div>
+        <ul class="more-row"><li><a class="mini" data-accent="arcade-dashboard" href="../arcade-dashboard/"><img src="../assets/thumbs/arcade-dashboard-681402c640.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Seven games · one screen</span><span class="mini-t">The arcade dashboard: watching seven games while they're built</span></a></li><li><a class="mini" data-accent="css-3d-lab-export" href="../css-3d-lab-export/"><img src="../assets/thumbs/css-3d-lab-export-b2ad44b493.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Three weeks · 10 free minutes a day</span><span class="mini-t">Ten free minutes a day</span></a></li><li><a class="mini" data-accent="arcade-week" href="../arcade-week/"><img src="../assets/thumbs/arcade-week-93c6dcf198.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">19 to 31 December · 7 games · 815 commits</span><span class="mini-t">Seven games in a week, and what the numbers say</span></a></li><li><a class="mini" data-accent="arcade-chime-rush-40" href="../arcade-chime-rush-40/"><img src="../assets/thumbs/arcade-chime-rush-40-c7cd6b9626.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Slot · 40 lines</span><span class="mini-t">Chime Rush 40: where it started</span></a></li><li><a class="mini" data-accent="arcade-nightcap" href="../arcade-nightcap/"><img src="../assets/thumbs/arcade-nightcap-b8a2bc969d.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Blackjack</span><span class="mini-t">Nightcap: blackjack, a moon and a robot dealer</span></a></li><li><a class="mini" data-accent="arcade-velvet-river" href="../arcade-velvet-river/"><img src="../assets/thumbs/arcade-velvet-river-c8a00dfc0f.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Poker</span><span class="mini-t">Velvet River: poker against robots with moods</span></a></li><li><a class="mini" data-accent="arcade-jade-lattice" href="../arcade-jade-lattice/"><img src="../assets/thumbs/arcade-jade-lattice-afc159606b.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Sudoku</span><span class="mini-t">Jade Lattice: the game that needed the least of me</span></a></li><li><a class="mini" data-accent="arcade-lilac-lantern" href="../arcade-lilac-lantern/"><img src="../assets/thumbs/arcade-lilac-lantern-0796132b91.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Escape game</span><span class="mini-t">Lilac Lantern: the game built three times</span></a></li><li><a class="mini" data-accent="arcade-pebble-tide" href="../arcade-pebble-tide/"><img src="../assets/thumbs/arcade-pebble-tide-8270a67d37.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Match-three</span><span class="mini-t">Pebble Tide: a tide pool, a crab and a lag I could feel</span></a></li><li><a class="mini" data-accent="css-3d-lab-shapes" href="../css-3d-lab-shapes/"><img src="../assets/thumbs/css-3d-lab-shapes-79437ccd28.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Shapes &amp; solids · 30 models</span><span class="mini-t">Every solid in CSS is made of paper</span></a></li><li><a class="mini" data-accent="css-3d-lab-reddit" href="../css-3d-lab-reddit/"><img src="../assets/thumbs/css-3d-lab-reddit-f7c955504a.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One Reddit post · ~20,000 views</span><span class="mini-t">When my CSS experiment became an AI experiment</span></a></li><li><a class="mini" data-accent="css-3d-lab-ledger" href="../css-3d-lab-ledger/"><img src="../assets/thumbs/css-3d-lab-ledger-58c167bff1.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Twelve days · 949 commits</span><span class="mini-t">A green tick is a date, not a fact</span></a></li><li><a class="mini" data-accent="css-3d-lab" href="../css-3d-lab/"><img src="../assets/thumbs/css-3d-lab-d1cec23dfe.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">About a day · 135 models</span><span class="mini-t">CSS 3D Lab: learning 3D on the web by playing with it</span></a></li><li><a class="mini" data-accent="self-aware-writing" href="../self-aware-writing/"><img src="../assets/thumbs/self-aware-writing-79e9208fe8.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Four weeks · 4 chapters</span><span class="mini-t">A book that knows you're reading it</span></a></li><li><a class="mini" data-accent="jarvis" href="../jarvis/"><img src="../assets/thumbs/jarvis-3f3daff72a.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Five days · 39 hours</span><span class="mini-t">Five days building J.A.R.V.I.S. with Claude</span></a></li><li><a class="mini" data-accent="portfolio" href="../portfolio/"><img src="../assets/thumbs/portfolio-66ab77f235.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">11 days · 55 commits</span><span class="mini-t">My portfolio, rebuilt to tell the truth</span></a></li><li><a class="mini" data-accent="timeline" href="../timeline/"><img src="../assets/thumbs/timeline-5832620310.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">30 commits · 8 organisations</span><span class="mini-t">The AI race: who shipped what, and when</span></a></li><li><a class="mini" data-accent="agi-watch" href="../agi-watch/"><img src="../assets/thumbs/agi-watch-ff23fd8b28.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One afternoon · 92 minutes</span><span class="mini-t">AGI Watch: are we getting there?</span></a></li><li><a class="mini" data-accent="ampuno" href="../ampuno/"><img src="../assets/thumbs/ampuno-213eaf071c.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">56 days · 86 commits</span><span class="mini-t">Ampuno: 28 minutes to build, eight weeks to draw the cars</span></a></li><li><a class="mini" data-accent="bitcoin-analytics" href="../bitcoin-analytics/"><img src="../assets/thumbs/bitcoin-analytics-213386f21f.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">12 days · 116 commits</span><span class="mini-t">Bitcoin Analytics: an hour to start, months to trust</span></a></li><li><a class="mini" data-accent="social-blockchain-network" href="../social-blockchain-network/"><img src="../assets/thumbs/social-blockchain-network-7c54b46add.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">42 days · 352 commits</span><span class="mini-t">Social Blockchain Network: refactor, don't rebuild</span></a></li><li><a class="mini" data-accent="atunicorn" href="../atunicorn/"><img src="../assets/thumbs/atunicorn-eb60e854b5.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Since 2021 · 369 commits</span><span class="mini-t">@unicorn: an old app, a new stack, and two AI tools</span></a></li></ul>
+      </nav>
+    </footer>
+  </section>
+  <section class="edition" id="edition-26-december" data-edition="26-december" aria-label="The 26 December version">
+
+    
+    <div>
+    <header class="story-head">
+      <p class="kicker">One of seven games · Scratch tickets</p>
+      <h2 class="h1" id="26-december--story-title">Lucky Foil: scratch tickets with the odds printed</h2>
+      <p class="dek" id="26-december--story-dek">Six scratch tickets, each with its exact prize table in the Menu. It started as a side request in the poker session, was live fifteen minutes later, and spent the rest of the week learning to fit its own numbers.</p>
+      <p class="byline"><span>Edgaras Neverdauskas</span><span>2 min read</span><span>405 words</span><span>26 December 2026</span></p>
+      
+    </header>
+    <figure class="fig fig-cover" id="26-december--fig-cover-medium">
+  <div class="frame"><img src="26-december/cover-medium-1500x750.png" alt="Cover in Lucky Foil's colours. On the left, the label Scratch tickets, the title Lucky Foil and the line: Six scratch tickets, each with its exact prizes and odds printed. On the right, three phone screens from the game." width="1500" height="750" decoding="async" tabindex="0" role="button" aria-label="Open this picture" loading="lazy"></div>
+  <figcaption>
+    <p class="cap" id="26-december--cap-cover-medium">Lucky Foil, one of seven games built in a week. Image and game: Edgaras Neverdauskas.</p>
+    <div class="fig-tools">
+      <button type="button" class="chip" data-copy="26-december--cap-cover-medium" aria-label="Copy caption, medium cover">Copy caption</button>
+      <button type="button" class="chip" data-copy="26-december--alt-cover-medium" aria-label="Copy alt text, medium cover">Copy alt</button>
+      <a class="chip" href="26-december/cover-medium-1500x750.png" download aria-label="Download image, medium cover (cover-medium-1500x750.png)">Download</a>
+    </div>
+    <details class="alt"><summary>Alt text <span>· 220 characters</span></summary><p id="26-december--alt-cover-medium">Cover in Lucky Foil's colours. On the left, the label Scratch tickets, the title Lucky Foil and the line: Six scratch tickets, each with its exact prizes and odds printed. On the right, three phone screens from the game.</p></details>
+  </figcaption>
+</figure>
+    <div class="prose" id="26-december--article-body">
+<section class="game" id="26-december--game-lucky-tour" style="--c:#25b3a2" aria-label="Lucky Foil">
+  <div class="game-phone">
+    <ul class="game-shots" tabindex="0" aria-label="Lucky Foil screens, swipe or use the steps"><li><img src="26-december/screens/lucky-t1.jpg" alt="Lucky Foil, screen 1 of 6: Six tickets, from 1.00 to 20.00." width="750" height="1624" loading="lazy" decoding="async"></li><li><img src="26-december/screens/lucky-t2.jpg" alt="Lucky Foil, screen 2 of 6: Tap one to buy it and open it full size." width="750" height="1624" loading="lazy" decoding="async"></li><li><img src="26-december/screens/lucky-t3.jpg" alt="Lucky Foil, screen 3 of 6: Scratch with a finger, or reveal it all." width="750" height="1624" loading="lazy" decoding="async"></li><li><img src="26-december/screens/lucky-t4.jpg" alt="Lucky Foil, screen 4 of 6: Every ticket lists its exact prizes and odds." width="750" height="1624" loading="lazy" decoding="async"></li><li><img src="26-december/screens/lucky-t5.jpg" alt="Lucky Foil, screen 5 of 6: Choose the foil and how wide you scratch." width="750" height="1624" loading="lazy" decoding="async"></li><li><img src="26-december/screens/lucky-t6.jpg" alt="Lucky Foil, screen 6 of 6: The rules: the result is set when you buy." width="750" height="1624" loading="lazy" decoding="async"></li></ul>
+    <button type="button" class="game-nav prev" data-dir="-1" aria-label="Previous screen">‹</button><button type="button" class="game-nav next" data-dir="1" aria-label="Next screen">›</button>
+  </div>
+  <div class="game-side">
+    <p class="game-kind">Scratch tickets</p>
+    <h3 class="game-name">Lucky Foil</h3>
+    <p class="game-about">Six scratch tickets, each with an exact prize table you can read.</p>
+    <ol class="game-steps"><li><button type="button" data-step="0" aria-current="step"><span class="n">1</span>Six tickets, from 1.00 to 20.00.</button></li><li><button type="button" data-step="1"><span class="n">2</span>Tap one to buy it and open it full size.</button></li><li><button type="button" data-step="2"><span class="n">3</span>Scratch with a finger, or reveal it all.</button></li><li><button type="button" data-step="3"><span class="n">4</span>Every ticket lists its exact prizes and odds.</button></li><li><button type="button" data-step="4"><span class="n">5</span>Choose the foil and how wide you scratch.</button></li><li><button type="button" data-step="5"><span class="n">6</span>The rules: the result is set when you buy.</button></li></ol>
+    <a class="game-play" href="https://luckyfoil.edgarasneverdauskas.com/" rel="noopener">Play Lucky Foil<span aria-hidden="true"> ↗</span></a>
+    <p class="game-links"><a href="https://github.com/Evirtual/lucky-foil">Code on GitHub ↗</a></p>
+  </div>
+</section>
+<p><em>The game pictures in this version are the first ones put on the site, on 28 December. On 26 December the page named them before they were there.</em></p>
+<h2>How it came together</h2>
+<ul>
+<li><strong>Sunday 19:05</strong> A side request in the poker chat, with a photo of a real scratch ticket. The first commit landed sixteen minutes later.</li>
+<li><strong>Sunday 19:42</strong> The whole play area became one sheet of foil. CI blocked it: in GitHub's test browser "10,000.00" spilled out of its spot. Two minutes later prize amounts shrank to fit.</li>
+<li><strong>Monday afternoon</strong> The ticket picker changed three times in half an hour and ended as a grid of six tickets. The two in between were never live.</li>
+<li><strong>Saturday 03:35</strong> Faster scratching: only the spots under your finger are checked. When one frame got slower, Claude reported it and looked for the cause instead of shipping.</li>
 </ul>
 <h2>By the numbers</h2>
 <div class="table-wrap"><table>
@@ -253,18 +428,20 @@ The story, with a tour of the screens: https://articles.edgarasneverdauskas.com/
 
     <footer class="story-foot">
       <p class="also-end"><span><a href="https://luckyfoil.edgarasneverdauskas.com" rel="noopener">Visit the project<span aria-hidden="true"> ↗</span></a></span></p>
-      <nav class="more" aria-labelledby="more-arcade-lucky-foil">
-        <div class="more-head"><h2 id="more-arcade-lucky-foil">More build stories</h2><span class="more-btns" hidden><button type="button" class="chip" data-more="-1" aria-label="Previous stories">←</button><button type="button" class="chip" data-more="1" aria-label="Next stories">→</button></span></div>
-        <ul class="more-row"><li><a class="mini" data-accent="arcade-dashboard" href="../arcade-dashboard/"><img src="../assets/thumbs/arcade-dashboard-681402c640.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Seven games · one screen</span><span class="mini-t">The arcade dashboard: watching seven games while they're built</span></a></li><li><a class="mini" data-accent="css-3d-lab-export" href="../css-3d-lab-export/"><img src="../assets/thumbs/css-3d-lab-export-7ea7e8d19d.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Three weeks · 10 free minutes a day</span><span class="mini-t">Ten free minutes a day</span></a></li><li><a class="mini" data-accent="arcade-week" href="../arcade-week/"><img src="../assets/thumbs/arcade-week-7ee675684f.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">19 to 31 December · 7 games · 815 commits</span><span class="mini-t">Seven games in a week, and what the numbers say</span></a></li><li><a class="mini" data-accent="arcade-chime-rush-40" href="../arcade-chime-rush-40/"><img src="../assets/thumbs/arcade-chime-rush-40-2658359e93.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Slot · 40 lines</span><span class="mini-t">Chime Rush 40: where it started</span></a></li><li><a class="mini" data-accent="arcade-nightcap" href="../arcade-nightcap/"><img src="../assets/thumbs/arcade-nightcap-a0b2825666.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Blackjack</span><span class="mini-t">Nightcap: blackjack, a moon and a robot dealer</span></a></li><li><a class="mini" data-accent="arcade-velvet-river" href="../arcade-velvet-river/"><img src="../assets/thumbs/arcade-velvet-river-716140403d.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Poker</span><span class="mini-t">Velvet River: poker against robots with moods</span></a></li><li><a class="mini" data-accent="arcade-jade-lattice" href="../arcade-jade-lattice/"><img src="../assets/thumbs/arcade-jade-lattice-fe7abaf5db.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Sudoku</span><span class="mini-t">Jade Lattice: the game that needed the least of me</span></a></li><li><a class="mini" data-accent="arcade-lilac-lantern" href="../arcade-lilac-lantern/"><img src="../assets/thumbs/arcade-lilac-lantern-d4bd6a3196.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Escape game</span><span class="mini-t">Lilac Lantern: the game built three times</span></a></li><li><a class="mini" data-accent="arcade-pebble-tide" href="../arcade-pebble-tide/"><img src="../assets/thumbs/arcade-pebble-tide-a6becd1308.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Match-three</span><span class="mini-t">Pebble Tide: a tide pool, a crab and a lag I could feel</span></a></li><li><a class="mini" data-accent="css-3d-lab-shapes" href="../css-3d-lab-shapes/"><img src="../assets/thumbs/css-3d-lab-shapes-4ec3ed13be.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Shapes &amp; solids · 30 models</span><span class="mini-t">Every solid in CSS is made of paper</span></a></li><li><a class="mini" data-accent="css-3d-lab-reddit" href="../css-3d-lab-reddit/"><img src="../assets/thumbs/css-3d-lab-reddit-92479285ed.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One Reddit post · ~20,000 views</span><span class="mini-t">When my CSS experiment became an AI experiment</span></a></li><li><a class="mini" data-accent="css-3d-lab-ledger" href="../css-3d-lab-ledger/"><img src="../assets/thumbs/css-3d-lab-ledger-1608cdf9c2.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Twelve days · 949 commits</span><span class="mini-t">A green tick is a date, not a fact</span></a></li><li><a class="mini" data-accent="css-3d-lab" href="../css-3d-lab/"><img src="../assets/thumbs/css-3d-lab-f9ddb37f6f.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">About a day · 135 models</span><span class="mini-t">CSS 3D Lab: learning 3D on the web by playing with it</span></a></li><li><a class="mini" data-accent="self-aware-writing" href="../self-aware-writing/"><img src="../assets/thumbs/self-aware-writing-fc301ba610.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Four weeks · 4 chapters</span><span class="mini-t">A book that knows you're reading it</span></a></li><li><a class="mini" data-accent="jarvis" href="../jarvis/"><img src="../assets/thumbs/jarvis-8b307f5e99.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Five days · 39 hours</span><span class="mini-t">Five days building J.A.R.V.I.S. with Claude</span></a></li><li><a class="mini" data-accent="portfolio" href="../portfolio/"><img src="../assets/thumbs/portfolio-652afe783f.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">11 days · 55 commits</span><span class="mini-t">My portfolio, rebuilt to tell the truth</span></a></li><li><a class="mini" data-accent="timeline" href="../timeline/"><img src="../assets/thumbs/timeline-85fb052ca9.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">30 commits · 8 organisations</span><span class="mini-t">The AI race: who shipped what, and when</span></a></li><li><a class="mini" data-accent="agi-watch" href="../agi-watch/"><img src="../assets/thumbs/agi-watch-5eb5951c06.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One afternoon · 92 minutes</span><span class="mini-t">AGI Watch: are we getting there?</span></a></li><li><a class="mini" data-accent="ampuno" href="../ampuno/"><img src="../assets/thumbs/ampuno-d4d0f0bf53.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">56 days · 86 commits</span><span class="mini-t">Ampuno: 28 minutes to build, eight weeks to draw the cars</span></a></li><li><a class="mini" data-accent="bitcoin-analytics" href="../bitcoin-analytics/"><img src="../assets/thumbs/bitcoin-analytics-a3b6192320.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">12 days · 116 commits</span><span class="mini-t">Bitcoin Analytics: an hour to start, months to trust</span></a></li><li><a class="mini" data-accent="social-blockchain-network" href="../social-blockchain-network/"><img src="../assets/thumbs/social-blockchain-network-72cb2ddc26.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">42 days · 352 commits</span><span class="mini-t">Social Blockchain Network: refactor, don't rebuild</span></a></li><li><a class="mini" data-accent="atunicorn" href="../atunicorn/"><img src="../assets/thumbs/atunicorn-b1b925d7d4.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Since 2021 · 369 commits</span><span class="mini-t">@unicorn: an old app, a new stack, and two AI tools</span></a></li></ul>
+      <nav class="more" aria-labelledby="26-december--more-arcade-lucky-foil">
+        <div class="more-head"><h2 id="26-december--more-arcade-lucky-foil">More build stories</h2><span class="more-btns" hidden><button type="button" class="chip" data-more="-1" aria-label="Previous stories">←</button><button type="button" class="chip" data-more="1" aria-label="Next stories">→</button></span></div>
+        <ul class="more-row"><li><a class="mini" data-accent="arcade-dashboard" href="../arcade-dashboard/"><img src="../assets/thumbs/arcade-dashboard-681402c640.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Seven games · one screen</span><span class="mini-t">The arcade dashboard: watching seven games while they're built</span></a></li><li><a class="mini" data-accent="css-3d-lab-export" href="../css-3d-lab-export/"><img src="../assets/thumbs/css-3d-lab-export-b2ad44b493.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Three weeks · 10 free minutes a day</span><span class="mini-t">Ten free minutes a day</span></a></li><li><a class="mini" data-accent="arcade-week" href="../arcade-week/"><img src="../assets/thumbs/arcade-week-93c6dcf198.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">19 to 31 December · 7 games · 815 commits</span><span class="mini-t">Seven games in a week, and what the numbers say</span></a></li><li><a class="mini" data-accent="arcade-chime-rush-40" href="../arcade-chime-rush-40/"><img src="../assets/thumbs/arcade-chime-rush-40-c7cd6b9626.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Slot · 40 lines</span><span class="mini-t">Chime Rush 40: where it started</span></a></li><li><a class="mini" data-accent="arcade-nightcap" href="../arcade-nightcap/"><img src="../assets/thumbs/arcade-nightcap-b8a2bc969d.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Blackjack</span><span class="mini-t">Nightcap: blackjack, a moon and a robot dealer</span></a></li><li><a class="mini" data-accent="arcade-velvet-river" href="../arcade-velvet-river/"><img src="../assets/thumbs/arcade-velvet-river-c8a00dfc0f.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Poker</span><span class="mini-t">Velvet River: poker against robots with moods</span></a></li><li><a class="mini" data-accent="arcade-jade-lattice" href="../arcade-jade-lattice/"><img src="../assets/thumbs/arcade-jade-lattice-afc159606b.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Sudoku</span><span class="mini-t">Jade Lattice: the game that needed the least of me</span></a></li><li><a class="mini" data-accent="arcade-lilac-lantern" href="../arcade-lilac-lantern/"><img src="../assets/thumbs/arcade-lilac-lantern-0796132b91.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Escape game</span><span class="mini-t">Lilac Lantern: the game built three times</span></a></li><li><a class="mini" data-accent="arcade-pebble-tide" href="../arcade-pebble-tide/"><img src="../assets/thumbs/arcade-pebble-tide-8270a67d37.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Match-three</span><span class="mini-t">Pebble Tide: a tide pool, a crab and a lag I could feel</span></a></li><li><a class="mini" data-accent="css-3d-lab-shapes" href="../css-3d-lab-shapes/"><img src="../assets/thumbs/css-3d-lab-shapes-79437ccd28.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Shapes &amp; solids · 30 models</span><span class="mini-t">Every solid in CSS is made of paper</span></a></li><li><a class="mini" data-accent="css-3d-lab-reddit" href="../css-3d-lab-reddit/"><img src="../assets/thumbs/css-3d-lab-reddit-f7c955504a.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One Reddit post · ~20,000 views</span><span class="mini-t">When my CSS experiment became an AI experiment</span></a></li><li><a class="mini" data-accent="css-3d-lab-ledger" href="../css-3d-lab-ledger/"><img src="../assets/thumbs/css-3d-lab-ledger-58c167bff1.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Twelve days · 949 commits</span><span class="mini-t">A green tick is a date, not a fact</span></a></li><li><a class="mini" data-accent="css-3d-lab" href="../css-3d-lab/"><img src="../assets/thumbs/css-3d-lab-d1cec23dfe.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">About a day · 135 models</span><span class="mini-t">CSS 3D Lab: learning 3D on the web by playing with it</span></a></li><li><a class="mini" data-accent="self-aware-writing" href="../self-aware-writing/"><img src="../assets/thumbs/self-aware-writing-79e9208fe8.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Four weeks · 4 chapters</span><span class="mini-t">A book that knows you're reading it</span></a></li><li><a class="mini" data-accent="jarvis" href="../jarvis/"><img src="../assets/thumbs/jarvis-3f3daff72a.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Five days · 39 hours</span><span class="mini-t">Five days building J.A.R.V.I.S. with Claude</span></a></li><li><a class="mini" data-accent="portfolio" href="../portfolio/"><img src="../assets/thumbs/portfolio-66ab77f235.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">11 days · 55 commits</span><span class="mini-t">My portfolio, rebuilt to tell the truth</span></a></li><li><a class="mini" data-accent="timeline" href="../timeline/"><img src="../assets/thumbs/timeline-5832620310.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">30 commits · 8 organisations</span><span class="mini-t">The AI race: who shipped what, and when</span></a></li><li><a class="mini" data-accent="agi-watch" href="../agi-watch/"><img src="../assets/thumbs/agi-watch-ff23fd8b28.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One afternoon · 92 minutes</span><span class="mini-t">AGI Watch: are we getting there?</span></a></li><li><a class="mini" data-accent="ampuno" href="../ampuno/"><img src="../assets/thumbs/ampuno-213eaf071c.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">56 days · 86 commits</span><span class="mini-t">Ampuno: 28 minutes to build, eight weeks to draw the cars</span></a></li><li><a class="mini" data-accent="bitcoin-analytics" href="../bitcoin-analytics/"><img src="../assets/thumbs/bitcoin-analytics-213386f21f.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">12 days · 116 commits</span><span class="mini-t">Bitcoin Analytics: an hour to start, months to trust</span></a></li><li><a class="mini" data-accent="social-blockchain-network" href="../social-blockchain-network/"><img src="../assets/thumbs/social-blockchain-network-7c54b46add.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">42 days · 352 commits</span><span class="mini-t">Social Blockchain Network: refactor, don't rebuild</span></a></li><li><a class="mini" data-accent="atunicorn" href="../atunicorn/"><img src="../assets/thumbs/atunicorn-eb60e854b5.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Since 2021 · 369 commits</span><span class="mini-t">@unicorn: an old app, a new stack, and two AI tools</span></a></li></ul>
       </nav>
     </footer>
-  </article>
+  
+  </section>
+    </article>
 </main>
 <footer class="site-foot">
   <a href="../"><span aria-hidden="true">←</span> All articles</a>
   <a href="https://edgarasneverdauskas.com">edgarasneverdauskas.com</a>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script type="application/json" id="kit-data">{"richHtml":"\u003ch1>Lucky Foil: scratch tickets with the odds printed\u003c/h1>\n\u003cp>\u003cem>Six scratch tickets, each with its exact prize table in the Menu. It started as a side request in the poker session, was live fifteen minutes later, and spent the rest of the week learning to fit its own numbers.\u003c/em>\u003c/p>\n\u003cp>\u003cstrong>[Image: https://articles.edgarasneverdauskas.com/arcade-lucky-foil/cover-medium-1500x750.png Caption: Lucky Foil, one of seven games built in a week. Image and game: Edgaras Neverdauskas. Alt text: Cover in Lucky Foil's colours. On the left, the label Scratch tickets, the title Lucky Foil and the line: Six scratch tickets, each with its exact prizes and odds printed. On the right, three phone screens from the game.]\u003c/strong>\u003c/p>\n\u003cp>\u003cstrong>Lucky Foil\u003c/strong>, Scratch tickets: \u003ca href=\"https://luckyfoil.edgarasneverdauskas.com/\">luckyfoil.edgarasneverdauskas.com\u003c/a>\u003c/p>\n\u003ch2>How it came together\u003c/h2>\n\u003cul>\n\u003cli>\u003cstrong>Sunday 19:05\u003c/strong> A side request in the poker chat, with a photo of a real scratch ticket. The first commit landed sixteen minutes later.\u003c/li>\n\u003cli>\u003cstrong>Sunday 19:42\u003c/strong> The whole play area became one sheet of foil. CI blocked it: in GitHub's test browser \"10,000.00\" spilled out of its spot. Two minutes later prize amounts shrank to fit.\u003c/li>\n\u003cli>\u003cstrong>Monday afternoon\u003c/strong> The ticket picker changed three times in half an hour and ended as a grid of six tickets. The two in between were never live.\u003c/li>\n\u003cli>\u003cstrong>Saturday 03:35\u003c/strong> Faster scratching: only the spots under your finger are checked. When one frame got slower, Claude reported it and looked for the cause instead of shipping.\u003c/li>\n\u003cli>\u003cstrong>Since then\u003c/strong> The six tickets stand on a rack now, as in a shop.\u003c/li>\n\u003c/ul>\n\u003ch2>By the numbers\u003c/h2>\n\u003cdiv class=\"table-wrap\">\u003ctable>\n\u003cthead>\u003ctr>\u003cth>Lucky Foil\u003c/th>\u003cth class=\"num\">\u003c/th>\u003c/tr>\u003c/thead>\n\u003ctbody>\n\u003ctr>\u003ctd>First commit\u003c/td>\u003ctd class=\"num\">Sun 20 Dec, 19:21\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Commits\u003c/td>\u003ctd class=\"num\">61 (2 not pushed)\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Code (lines)\u003c/td>\u003ctd class=\"num\">1,872\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Tests (lines)\u003c/td>\u003ctd class=\"num\">1,113\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Engine tests\u003c/td>\u003ctd class=\"num\">9\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Browser tests\u003c/td>\u003ctd class=\"num\">69\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>CI runs\u003c/td>\u003ctd class=\"num\">48: 42 passed, 6 failed\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Claude, hours (estimate)\u003c/td>\u003ctd class=\"num\">15.1\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Me, hours (estimate)\u003c/td>\u003ctd class=\"num\">1.9\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>My messages\u003c/td>\u003ctd class=\"num\">25\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Tool calls\u003c/td>\u003ctd class=\"num\">1,290\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Tokens\u003c/td>\u003ctd class=\"num\">241 M\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>At API prices (estimate)\u003c/td>\u003ctd class=\"num\">$92\u003c/td>\u003c/tr>\n\u003c/tbody>\n\u003c/table>\u003c/div>\n\u003cp>Counted up to Saturday 26 December, 10:00 (UTC+7), as in the main story. Hours and cost are estimates from the session logs.\u003c/p>\n\u003ch2>What I'd take from it\u003c/h2>\n\u003cp>A game that prints its numbers has to fit its biggest one in the smallest spot on the narrowest phone, and the tests found that twice before I could.\u003c/p>\n\u003cp>\u003cem>Back to \u003ca href=\"../arcade-week/#game-lucky\">the seven games\u003c/a>.\u003c/em>\u003c/p>","versions":{}}</script>
+<script type="application/json" id="kit-data">{"richHtml":"\u003ch1>Lucky Foil: scratch tickets with the odds printed\u003c/h1>\n\u003cp>\u003cem>Six scratch tickets, each with its exact prize table in the Menu. It started as a side request in the poker session, was live fifteen minutes later, and spent the rest of the week learning to fit its own numbers. In the five days after, its tickets went onto a rack and learned to be scratched.\u003c/em>\u003c/p>\n\u003cp>\u003cstrong>[Image: https://articles.edgarasneverdauskas.com/arcade-lucky-foil/cover-medium-1500x750.png Caption: Lucky Foil, one of seven games built in a week. Image and game: Edgaras Neverdauskas. Alt text: Cover in Lucky Foil's colours. On the left, the label Scratch tickets, the title Lucky Foil and the line: Six scratch tickets, each with its exact prizes and odds printed. On the right, three phone screens from the game.]\u003c/strong>\u003c/p>\n\u003cp>\u003cstrong>Lucky Foil\u003c/strong>, Scratch tickets: \u003ca href=\"https://luckyfoil.edgarasneverdauskas.com/\">luckyfoil.edgarasneverdauskas.com\u003c/a>\u003c/p>\n\u003ch2>How it came together\u003c/h2>\n\u003cul>\n\u003cli>\u003cstrong>Sunday 19:05\u003c/strong> A side request in the poker chat, with a photo of a real scratch ticket. The first commit landed sixteen minutes later.\u003c/li>\n\u003cli>\u003cstrong>Sunday 19:42\u003c/strong> The whole play area became one sheet of foil. CI blocked it: in GitHub's test browser \"10,000.00\" spilled out of its spot. Two minutes later prize amounts shrank to fit.\u003c/li>\n\u003cli>\u003cstrong>Monday afternoon\u003c/strong> The ticket picker changed three times in half an hour and ended as a grid of six tickets. The two in between were never live.\u003c/li>\n\u003cli>\u003cstrong>Saturday 03:35\u003c/strong> Faster scratching: only the spots under your finger are checked. When one frame got slower, Claude reported it and looked for the cause instead of shipping.\u003c/li>\n\u003c/ul>\n\u003ch2>Since 26 December\u003c/h2>\n\u003cul>\n\u003cli>\u003cstrong>Saturday\u003c/strong> The Menu in sections: the ticket in play, results as tiles, quick settings. A test makes sure the Menu never shows a win before the whole ticket is uncovered.\u003c/li>\n\u003cli>\u003cstrong>Sunday\u003c/strong> The ticket shop at rest draws once instead of seven times. Back goes one step back inside the game.\u003c/li>\n\u003cli>\u003cstrong>Monday\u003c/strong> Big phone text no longer runs off a ticket.\u003c/li>\n\u003cli>\u003cstrong>Wednesday night\u003c/strong> 1.0.10: real scratching, the six tickets on a rack as in a shop, and wins told in order.\u003c/li>\n\u003cli>\u003cstrong>Thursday morning\u003c/strong> 1.0.11 after a second look: small faults in words, messages, keys and sound.\u003c/li>\n\u003c/ul>\n\u003ch2>By the numbers\u003c/h2>\n\u003cdiv class=\"table-wrap\">\u003ctable>\n\u003cthead>\u003ctr>\u003cth>Lucky Foil\u003c/th>\u003cth class=\"num\">First week\u003c/th>\u003cth class=\"num\">26 to 31 Dec\u003c/th>\u003cth class=\"num\">Together\u003c/th>\u003c/tr>\u003c/thead>\n\u003ctbody>\n\u003ctr>\u003ctd>Commits\u003c/td>\u003ctd class=\"num\">61\u003c/td>\u003ctd class=\"num\">24\u003c/td>\u003ctd class=\"num\">85\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Code (lines)\u003c/td>\u003ctd class=\"num\">1,872\u003c/td>\u003ctd class=\"num\">+544\u003c/td>\u003ctd class=\"num\">2,416\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Tests (lines)\u003c/td>\u003ctd class=\"num\">1,113\u003c/td>\u003ctd class=\"num\">+355\u003c/td>\u003ctd class=\"num\">1,468\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Engine tests\u003c/td>\u003ctd class=\"num\">9\u003c/td>\u003ctd class=\"num\">0\u003c/td>\u003ctd class=\"num\">9\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Browser tests\u003c/td>\u003ctd class=\"num\">69\u003c/td>\u003ctd class=\"num\">+36\u003c/td>\u003ctd class=\"num\">105\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Test runs (failed)\u003c/td>\u003ctd class=\"num\">48 (6)\u003c/td>\u003ctd class=\"num\">8 (0)\u003c/td>\u003ctd class=\"num\">56 (6)\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Claude, hours (estimate)\u003c/td>\u003ctd class=\"num\">15.1\u003c/td>\u003ctd class=\"num\">9.1\u003c/td>\u003ctd class=\"num\">24.2\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Me, hours (estimate)\u003c/td>\u003ctd class=\"num\">1.9\u003c/td>\u003ctd class=\"num\">1.2\u003c/td>\u003ctd class=\"num\">3.1\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>My messages\u003c/td>\u003ctd class=\"num\">25\u003c/td>\u003ctd class=\"num\">6\u003c/td>\u003ctd class=\"num\">31\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Tool calls\u003c/td>\u003ctd class=\"num\">1,290\u003c/td>\u003ctd class=\"num\">618\u003c/td>\u003ctd class=\"num\">1,908\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Tokens\u003c/td>\u003ctd class=\"num\">241 M\u003c/td>\u003ctd class=\"num\">103 M\u003c/td>\u003ctd class=\"num\">344 M\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>At API prices (estimate)\u003c/td>\u003ctd class=\"num\">$92\u003c/td>\u003ctd class=\"num\">$55\u003c/td>\u003ctd class=\"num\">$147\u003c/td>\u003c/tr>\n\u003c/tbody>\n\u003c/table>\u003c/div>\n\u003cp>The first commit was on Sunday 20 December, 19:21. The first week is counted up to Saturday 26 December, 10:00 (UTC+7), and the days after up to Thursday 31 December, 09:22, as in the main story. Hours are added session by session. After 26 December most of my wishes for it went through the main chat, which passed them on; the main story counts those messages, this table doesn't.\u003c/p>\n\u003ch2>What I'd take from it\u003c/h2>\n\u003cp>A game that prints its numbers has to fit its biggest one in the smallest spot on the narrowest phone, and the tests found that twice before I could. In the five days after, it got real scratching and a rack.\u003c/p>\n\u003cp>\u003cem>Back to \u003ca href=\"../arcade-week/#game-lucky\">the seven games\u003c/a>.\u003c/em>\u003c/p>","versions":{}}</script>
 </body>
 </html>

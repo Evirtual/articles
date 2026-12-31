@@ -22,7 +22,7 @@ Each commit gets one kind, read from its title, so this is an estimate. Of 356 c
 [game chime]
 name | Chime Rush 40
 kind | Slot · 40 lines
-about | Now 1.0.11. A new round of reels, Bell Rush, wins and the card guess; win lines are drawn from left to right, the Rules give the longer simulation's return, about 96%, and the Menu's amounts fit at large phone text.
+about | 1.0.11 when counted, 31 December. A new round of reels, Bell Rush, wins and the card guess; win lines are drawn from left to right, the Rules give the longer simulation's return, about 96%, and the Menu's amounts fit at large phone text.
 story | ../arcade-chime-rush-40/
 code | https://github.com/Evirtual/chime-rush-40
 url | https://chimerush40.edgarasneverdauskas.com/
@@ -34,7 +34,7 @@ screen | chime-3.jpg | The rules show what every symbol pays.
 [game nightcap]
 name | Nightcap
 kind | Blackjack
-about | Now 1.0.9. The table has depth, cards and chips travel, amounts show when their chips land, and four hands fit in older browsers too.
+about | 1.0.9 when counted, 31 December. The table has depth, cards and chips travel, amounts show when their chips land, and four hands fit in older browsers too.
 story | ../arcade-nightcap/
 code | https://github.com/Evirtual/nightcap
 url | https://nightcap.edgarasneverdauskas.com/
@@ -46,7 +46,7 @@ screen | nightcap-3.jpg | The Menu shows your hand and this visit's results.
 [game velvet]
 name | Velvet River
 kind | Poker
-about | Now 1.0.12. Real chips, cards from the dealer, players who come and go, every bet beside its own player, and the pots never run over a seat.
+about | 1.0.12 when counted, 31 December. Real chips, cards from the dealer, players who come and go, every bet beside its own player, and the pots never run over a seat.
 story | ../arcade-velvet-river/
 code | https://github.com/Evirtual/velvet-river
 url | https://velvetriver.edgarasneverdauskas.com/
@@ -58,7 +58,7 @@ screen | velvet-3.jpg | Play robots, each with its own face.
 [game lucky]
 name | Lucky Foil
 kind | Scratch tickets
-about | Now 1.0.11. Tickets stand on a rack, the shop rests between glints, and big phone text no longer runs off a ticket.
+about | 1.0.11 when counted, 31 December. Tickets stand on a rack, the shop rests between glints, and big phone text no longer runs off a ticket.
 story | ../arcade-lucky-foil/
 code | https://github.com/Evirtual/lucky-foil
 url | https://luckyfoil.edgarasneverdauskas.com/
@@ -70,7 +70,7 @@ screen | lucky-3.jpg | Every ticket lists its exact prizes and odds.
 [game jade]
 name | Jade Lattice
 kind | Sudoku
-about | Now 1.0.11. Opening a puzzle no longer stops for a moment: the board and the garden are drawn ahead, unseen.
+about | 1.0.11 when counted, 31 December. Opening a puzzle no longer stops for a moment: the board and the garden are drawn ahead, unseen.
 story | ../arcade-jade-lattice/
 code | https://github.com/Evirtual/jade-lattice
 url | https://jadelattice.edgarasneverdauskas.com/
@@ -82,7 +82,7 @@ screen | jade-3.jpg | The Menu shows your puzzle and the way back to the levels.
 [game lilac]
 name | Lilac Lantern
 kind | Escape game
-about | Now 1.0.18. Level 5 of each kind, puzzle boxes that turn in 3D, tools that do their real work, and everything rests, hangs or stands on something.
+about | 1.0.18 when counted, 31 December. Level 5 of each kind, puzzle boxes that turn in 3D, tools that do their real work, and everything rests, hangs or stands on something.
 story | ../arcade-lilac-lantern/
 code | https://github.com/Evirtual/lilac-lantern
 url | https://lilaclantern.edgarasneverdauskas.com/
@@ -94,7 +94,7 @@ screen | lilac-3.jpg | The Menu shows what you have escaped and what's next.
 [game pebble]
 name | Pebble Tide
 kind | Match-three
-about | Now 1.0.21. It grew from the sea into space: 56 stops in eight places, a guardian at the end of each, and 16 special levels played out beside the board.
+about | 1.0.21 when counted, 31 December. It grew from the sea into space: 56 stops in eight places, a guardian at the end of each, and 16 special levels played out beside the board.
 story | ../arcade-pebble-tide/
 code | https://github.com/Evirtual/pebble-tide
 url | https://pebbletide.edgarasneverdauskas.com/

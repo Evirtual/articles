@@ -38,6 +38,12 @@ const ANALYTICS = 'https://articles.goatcounter.com/count';
 // what each game is, in one plain line for search engines (the page's own subtitle stays as written)
 const GAME_LINES = {
   'lilac-lantern': 'Lilac Lantern is a free escape game you play in the browser. How it was built with Claude Code in a week, three times over, and what changed in the five days after.',
+  'chime-rush-40': 'Chime Rush 40 is a free slot game you play in the browser. How it was built with Claude Code, and what changed in the five days after.',
+  'jade-lattice': 'Jade Lattice is a free Sudoku game you play in the browser. How it was built with Claude Code, and what changed in the five days after.',
+  'lucky-foil': 'Lucky Foil is a free scratch-ticket game you play in the browser. How it was built with Claude Code, and what changed in the five days after.',
+  'nightcap': 'Nightcap is a free blackjack game you play in the browser. How it was built with Claude Code, and what changed in the five days after.',
+  'pebble-tide': 'Pebble Tide is a free match-three game you play in the browser. How it was built with Claude Code, and what changed in the five days after.',
+  'velvet-river': 'Velvet River is a free poker game you play in the browser. How it was built with Claude Code, and what changed in the five days after.',
 };
 const ALL_ARTICLES = [
   {

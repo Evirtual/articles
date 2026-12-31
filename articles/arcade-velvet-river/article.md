@@ -1,11 +1,11 @@
 # Velvet River: poker against robots with moods
 
-*No-Limit Hold'em against computer players with styles, skill levels and faces, up to a 10,000-player tournament. The third game, where the hardest part was making the opponents worth playing.*
+*No-Limit Hold'em against computer players with styles, skill levels and faces, up to a 10,000-player tournament. The third game, where the hardest part was making the opponents worth playing. In the five days after, its table came alive.*
 
 [game velvet-tour]
 name | Velvet River
 kind | Poker
-about | No-Limit Hold'em against computer players with styles, skill levels and moods, up to a 10,000-player tournament.
+about | 1.0.12 when counted, 31 December. No-Limit Hold'em against computer players with styles, skill levels and moods, up to a 10,000-player tournament.
 code | https://github.com/Evirtual/velvet-river
 url | https://velvetriver.edgarasneverdauskas.com/
 color | #c0396b
@@ -22,27 +22,35 @@ screen | velvet-t6.jpg | Table themes, card backs and colours.
 - **Tuesday** The big tournament came: up to 10,000 players. The same day CI stopped two layout problems before they went live.
 - **Saturday morning** A question about the shuffle, "so it was not random before?" It was random, from a pool small for a deck of 52 cards. Now every step of the shuffle draws its own secure number.
 
+## Since 26 December
+
+- **Saturday** The Menu gets headings, labelled numbers and rows. Large amounts fit their box at the seats, up to every chip of the largest tournament.
+- **Sunday** The start screen rests between movements and has new pictures: aces and chips, the robots' table, the cup among many tables. Its robots have the table robots' heads. Back goes one step back.
+- **Monday** Label text sits in the middle at any phone text size.
+- **Wednesday** Higher blinds are announced with the next deal, never over open cards. In the evening the table came alive: real chips, cards from the dealer, players who come and go, and every bet beside its own player.
+- **Thursday morning** 1.0.12: nothing gives the last hand away before the cards, and the game never starts on an empty table.
+
 ## By the numbers
 
-| | Velvet River |
-| --- | ---: |
-| First commit | Sun 20 Dec, 15:37 |
-| Commits | 78 |
-| Code (lines) | 3,306 |
-| Tests (lines) | 1,997 |
-| Engine tests | 47 |
-| Browser tests | 94 |
-| Claude, hours (estimate) | 14.8 |
-| Me, hours (estimate) | 4.5 |
-| My messages | 69 |
-| Tool calls | 1,671 |
-| Tokens | 292 M |
-| At API prices (estimate) | $112 |
+| Velvet River | First week | 26 to 31 Dec | Together |
+| --- | ---: | ---: | ---: |
+| Commits | 78 | 30 | 108 |
+| Code (lines) | 3,306 | +890 | 4,196 |
+| Tests (lines) | 1,997 | +527 | 2,524 |
+| Engine tests | 47 | 0 | 47 |
+| Browser tests | 94 | +59 | 153 |
+| Test runs (failed) | 58 (4) | 11 (1) | 69 (5) |
+| Claude, hours (estimate) | 14.8 | 13.3 | 28.1 |
+| Me, hours (estimate) | 4.5 | 1.6 | 6.1 |
+| My messages | 69 | 18 | 87 |
+| Tool calls | 1,671 | 917 | 2,588 |
+| Tokens | 292 M | 131 M | 423 M |
+| At API prices (estimate) | $112 | $74 | $186 |
 
-Counted up to Saturday 26 Dec, 10:00 (UTC+7). Three of the 78 commits weren't pushed yet. CI ran 44 of the 47 engine tests; the other three came with those commits. Hours and cost are estimates from the session logs, as in the main story.
+The first commit was on Sunday 20 December, 15:37. The first week is counted up to Saturday 26 December, 10:00 (UTC+7), and the days after up to Thursday 31 December, 09:22, as in the main story. Hours are added session by session. After 26 December most of my wishes for it went through the main chat, which passed them on; the main story counts those messages, this table doesn't.
 
 ## What I'd take from it
 
-Asking for robots that aren't stupid was easy. What made it real was a test that fails if they are.
+Asking for robots that aren't stupid was easy. What made it real was a test that fails if they are. In the five days after, the table came alive: real chips, dealt cards and players who come and go.
 
 *Back to [the seven games](../arcade-week/#game-velvet).*

@@ -1,11 +1,11 @@
 # Jade Lattice: the game that needed the least of me
 
-*A Sudoku from a three-word message, live 22 minutes later. It got fewer of my messages than any other game, and its one blocked deploy is still my favourite catch of the week.*
+*A Sudoku from a three-word message, live 22 minutes later. It got fewer of my messages than any other game, and its one blocked deploy is still my favourite catch of the week. In the five days after, it got a garden to play in front of.*
 
 [game jade-tour]
 name | Jade Lattice
 kind | Sudoku
-about | Sudoku with one solution per puzzle, graded by the techniques a solver needs.
+about | 1.0.11 when counted, 31 December. Sudoku with one solution per puzzle, graded by the techniques a solver needs.
 code | https://github.com/Evirtual/jade-lattice
 url | https://jadelattice.edgarasneverdauskas.com/
 color | #2fa36e
@@ -22,29 +22,36 @@ screen | jade-t6.jpg | Stats for each level, kept on this device.
 - **Sunday evening** The levels are graded by what a person would need to solve them, not just by how many digits are given. An Expert puzzle needs at least one X-Wing, Swordfish or XY-Wing.
 - **Monday to Thursday** I hardly spoke to this chat. What I asked for in other games was passed on to it and done.
 - **Friday 09:54** Every test passed on the laptop, and GitHub blocked the deploy: in its older browser the board came out a few pixels smaller. The first guess, fonts, was wrong. Fixed and live by 10:04.
-- **Since then** It opens on a level screen now, with a round window onto a garden. The garden stays behind the board while you play, faded so the numbers stay clear.
+
+## Since 26 December
+
+- **Saturday** The Menu is built from cards, tiles and rows. New puzzles no longer stop the page, and taps redraw less.
+- **Sunday** Back and Escape go one step back, and the game's name and version end every Menu tab.
+- **Monday** The Menu's title stays level with its X at every phone text size.
+- **Wednesday night** 1.0.9: it opens on a level screen with a round window onto a garden. The garden stays behind the board while you play, faded so the numbers stay clear.
+- **Thursday morning** Opening a puzzle no longer stops for a moment: the board is made ready in small steps. A hint's message is a small pill again. 1.0.11 came after a second look.
 
 ## By the numbers
 
-| Jade Lattice | |
-| --- | ---: |
-| First commit | Sun 20 Dec, 20:55 |
-| Commits | 42 |
-| Code (lines) | 1,417 |
-| Tests (lines) | 821 |
-| Engine tests | 9 |
-| Browser tests | 82 |
-| Claude, hours (estimate) | 7.3 |
-| Me, hours (estimate) | 1.2 |
-| My messages | 12 |
-| Tool calls | 528 |
-| Tokens | 82 M |
-| At API prices (estimate) | $41 |
+| Jade Lattice | First week | 26 to 31 Dec | Together |
+| --- | ---: | ---: | ---: |
+| Commits | 42 | 19 | 61 |
+| Code (lines) | 1,417 | +612 | 2,029 |
+| Tests (lines) | 821 | +266 | 1,087 |
+| Engine tests | 9 | 0 | 9 |
+| Browser tests | 82 | +46 | 128 |
+| Test runs (failed) | 32 (1) | 9 (0) | 41 (1) |
+| Claude, hours (estimate) | 7.3 | 10.5 | 17.8 |
+| Me, hours (estimate) | 1.2 | 1.7 | 2.9 |
+| My messages | 12 | 13 | 25 |
+| Tool calls | 528 | 634 | 1,162 |
+| Tokens | 82 M | 88 M | 170 M |
+| At API prices (estimate) | $41 | $52 | $93 |
 
-Counted to Saturday 26 December, 10:00 (UTC+7), as in the main article. Hours and cost are estimates from the session logs. Of Jade's 32 test-and-deploy runs, the one on Friday morning was the only failure.
+The first commit was on Sunday 20 December, 20:55. The first week is counted up to Saturday 26 December, 10:00 (UTC+7), and the days after up to Thursday 31 December, 09:22, as in the main story. Hours are added session by session. After 26 December most of my wishes for it went through the main chat, which passed them on; the main story counts those messages, this table doesn't.
 
 ## What I'd take from it
 
-When an idea is well known and its rules are fixed, a few words are enough. It got fewer of my messages than any other game.
+When an idea is well known and its rules are fixed, a few words are enough. It got fewer of my messages than any other game. In the five days after, it got a new look around the same plain rules.
 
 *Back to [the seven games](../arcade-week/#game-jade).*

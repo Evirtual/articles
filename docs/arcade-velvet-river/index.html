@@ -4,28 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Velvet River: poker against robots with moods</title>
-<meta name="description" content="No-Limit Hold'em against computer players with styles, skill levels and faces, up to a 10,000-player tournament. The third game, where the hardest part was making the opponents worth playing.">
+<meta name="description" content="Velvet River is a free poker game you play in the browser. How it was built with Claude Code, and what changed in the five days after.">
 <meta name="author" content="Edgaras Neverdauskas">
 <meta name="color-scheme" content="light dark">
 <script>try{var t=localStorage.getItem('articles-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="canonical" href="https://articles.edgarasneverdauskas.com/arcade-velvet-river/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":"https://articles.edgarasneverdauskas.com/arcade-velvet-river/","headline":"Velvet River: poker against robots with moods","description":"No-Limit Hold'em against computer players with styles, skill levels and faces, up to a 10,000-player tournament. The third game, where the hardest part was making the opponents worth playing.","image":["https://articles.edgarasneverdauskas.com/arcade-velvet-river/cover-medium-1500x750.png"],"author":{"@type":"Person","name":"Edgaras Neverdauskas"},"datePublished":"2026-12-26"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":"https://articles.edgarasneverdauskas.com/arcade-velvet-river/","headline":"Velvet River: poker against robots with moods","description":"Velvet River is a free poker game you play in the browser. How it was built with Claude Code, and what changed in the five days after.","image":["https://articles.edgarasneverdauskas.com/arcade-velvet-river/cover-medium-1500x750.png"],"author":{"@type":"Person","name":"Edgaras Neverdauskas"},"datePublished":"2026-12-26","dateModified":"2026-12-31"}</script>
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://articles.edgarasneverdauskas.com/arcade-velvet-river/">
 <meta property="og:site_name" content="Articles — Edgaras Neverdauskas">
 <meta property="og:title" content="Velvet River: poker against robots with moods">
-<meta property="og:description" content="No-Limit Hold'em against computer players with styles, skill levels and faces, up to a 10,000-player tournament. The third game, where the hardest part was making the opponents worth playing.">
+<meta property="og:description" content="Velvet River is a free poker game you play in the browser. How it was built with Claude Code, and what changed in the five days after.">
 <meta property="og:image" content="https://articles.edgarasneverdauskas.com/arcade-velvet-river/cover-medium-1500x750.png">
 <meta property="og:image:alt" content="Cover in Velvet River's colours. On the left, the label Poker, the title Velvet River and the line: No-Limit Hold'em against robots that aren't stupid, up to a 10,000-player tournament. On the right, three phone screens from the game.">
 <meta property="og:image:width" content="1500">
 <meta property="og:image:height" content="750">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Velvet River: poker against robots with moods">
-<meta name="twitter:description" content="No-Limit Hold'em against computer players with styles, skill levels and faces, up to a 10,000-player tournament. The third game, where the hardest part was making the opponents worth playing.">
+<meta name="twitter:description" content="Velvet River is a free poker game you play in the browser. How it was built with Claude Code, and what changed in the five days after.">
 <meta name="twitter:image" content="https://articles.edgarasneverdauskas.com/arcade-velvet-river/cover-medium-1500x750.png">
 <meta name="twitter:image:alt" content="Cover in Velvet River's colours. On the left, the label Poker, the title Velvet River and the line: No-Limit Hold'em against robots that aren't stupid, up to a 10,000-player tournament. On the right, three phone screens from the game.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?v=8d55adaff5">
+<link rel="stylesheet" href="../assets/site.css?v=4f88f40fce">
 <script src="../assets/site.js?v=e31cc56e61" defer></script>
 <script data-goatcounter="https://articles.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -56,12 +56,12 @@
           <p class="kit-note">Rich text keeps the headings, bold, lists and links when pasted into an editor such as Medium or LinkedIn. Images aren’t included: the copy has a bold line where each one goes, with its address, caption and alt text.</p>
           <details class="alt"><summary>Show the Markdown</summary><textarea id="md-source" rows="8" readonly aria-label="The article as Markdown"># Velvet River: poker against robots with moods
 
-*No-Limit Hold'em against computer players with styles, skill levels and faces, up to a 10,000-player tournament. The third game, where the hardest part was making the opponents worth playing.*
+*No-Limit Hold'em against computer players with styles, skill levels and faces, up to a 10,000-player tournament. The third game, where the hardest part was making the opponents worth playing. In the five days after, its table came alive.*
 
 [game velvet-tour]
 name | Velvet River
 kind | Poker
-about | No-Limit Hold'em against computer players with styles, skill levels and moods, up to a 10,000-player tournament.
+about | 1.0.12 when counted, 31 December. No-Limit Hold'em against computer players with styles, skill levels and moods, up to a 10,000-player tournament.
 code | https://github.com/Evirtual/velvet-river
 url | https://velvetriver.edgarasneverdauskas.com/
 color | #c0396b
@@ -78,28 +78,36 @@ screen | velvet-t6.jpg | Table themes, card backs and colours.
 - **Tuesday** The big tournament came: up to 10,000 players. The same day CI stopped two layout problems before they went live.
 - **Saturday morning** A question about the shuffle, "so it was not random before?" It was random, from a pool small for a deck of 52 cards. Now every step of the shuffle draws its own secure number.
 
+## Since 26 December
+
+- **Saturday** The Menu gets headings, labelled numbers and rows. Large amounts fit their box at the seats, up to every chip of the largest tournament.
+- **Sunday** The start screen rests between movements and has new pictures: aces and chips, the robots' table, the cup among many tables. Its robots have the table robots' heads. Back goes one step back.
+- **Monday** Label text sits in the middle at any phone text size.
+- **Wednesday** Higher blinds are announced with the next deal, never over open cards. In the evening the table came alive: real chips, cards from the dealer, players who come and go, and every bet beside its own player.
+- **Thursday morning** 1.0.12: nothing gives the last hand away before the cards, and the game never starts on an empty table.
+
 ## By the numbers
 
-| | Velvet River |
-| --- | ---: |
-| First commit | Sun 20 Dec, 15:37 |
-| Commits | 78 |
-| Code (lines) | 3,306 |
-| Tests (lines) | 1,997 |
-| Engine tests | 47 |
-| Browser tests | 94 |
-| Claude, hours (estimate) | 14.8 |
-| Me, hours (estimate) | 4.5 |
-| My messages | 69 |
-| Tool calls | 1,671 |
-| Tokens | 292 M |
-| At API prices (estimate) | $112 |
+| Velvet River | First week | 26 to 31 Dec | Together |
+| --- | ---: | ---: | ---: |
+| Commits | 78 | 30 | 108 |
+| Code (lines) | 3,306 | +890 | 4,196 |
+| Tests (lines) | 1,997 | +527 | 2,524 |
+| Engine tests | 47 | 0 | 47 |
+| Browser tests | 94 | +59 | 153 |
+| Test runs (failed) | 58 (4) | 11 (1) | 69 (5) |
+| Claude, hours (estimate) | 14.8 | 13.3 | 28.1 |
+| Me, hours (estimate) | 4.5 | 1.6 | 6.1 |
+| My messages | 69 | 18 | 87 |
+| Tool calls | 1,671 | 917 | 2,588 |
+| Tokens | 292 M | 131 M | 423 M |
+| At API prices (estimate) | $112 | $74 | $186 |
 
-Counted up to Saturday 26 Dec, 10:00 (UTC+7). Three of the 78 commits weren't pushed yet. CI ran 44 of the 47 engine tests; the other three came with those commits. Hours and cost are estimates from the session logs, as in the main story.
+The first commit was on Sunday 20 December, 15:37. The first week is counted up to Saturday 26 December, 10:00 (UTC+7), and the days after up to Thursday 31 December, 09:22, as in the main story. Hours are added session by session. After 26 December most of my wishes for it went through the main chat, which passed them on; the main story counts those messages, this table doesn't.
 
 ## What I'd take from it
 
-Asking for robots that aren't stupid was easy. What made it real was a test that fails if they are.
+Asking for robots that aren't stupid was easy. What made it real was a test that fails if they are. In the five days after, the table came alive: real chips, dealt cards and players who come and go.
 
 *Back to [the seven games](../arcade-week/#game-velvet).*</textarea></details>
         </section>
@@ -175,20 +183,103 @@ The story, with a tour of the screens: https://articles.edgarasneverdauskas.com/
     </details>
   </aside>
   <article class="story" id="story" aria-labelledby="story-title" tabindex="-1">
+    <nav class="dates" aria-labelledby="dates-tag"><p class="sr" id="dates-tag">Version</p><ol><li><a href="#edition-31-december" data-edition-link="31-december" aria-current="true"><b>31 December</b><small data-word="refined">refined</small></a></li><li><a href="#edition-26-december" data-edition-link="26-december"><b>26 December</b><small data-word="built">built</small></a></li></ol></nav><script>(()=>{const h=decodeURIComponent(location.hash.slice(1));const m=["26-december"].find((id)=>h===id||h==='edition-'+id||h.startsWith(id+'/')||h.startsWith(id+'--'));if(m)document.documentElement.dataset.earlyEdition=m})()</script>
+  <section class="edition" id="edition-31-december" data-edition="31-december" data-newest aria-label="The 31 December version">
     
+    <script>
+    (() => {
+      const ids = [];
+      const parent = {};
+      // Dated versions (editions): each has its own tabs. The address names both, as #<date>/<tab>;
+      // the newest needs no date, so #story and every link written before still work.
+      const editions = () => [...document.querySelectorAll('.edition[data-edition]')];
+      const where = () => {
+        const h = decodeURIComponent(location.hash.slice(1));
+        const all = editions();
+        let ed = all[0]?.dataset.edition ?? null, tab = null, target = null;
+        const m = /^([a-z0-9-]+)[/]([a-z0-9-]+)$/.exec(h);
+        if (m && all.some((x) => x.dataset.edition === m[1])) { ed = m[1]; tab = m[2]; }
+        else if (ids.includes(h)) tab = h;
+        else if (h) {
+          const el = document.getElementById(h);
+          if (el) {
+            ed = el.closest('.edition[data-edition]')?.dataset.edition ?? ed;
+            const v = el.closest('.version[data-version]');
+            if (v) tab = v.dataset.version;
+            if (el !== v && !el.matches('.edition')) target = el;
+          }
+        }
+        return { ed, tab, target };
+      };
+      let lastTab = null;
+      const show = (scroll) => {
+        const { ed, tab: asked, target } = where();
+        const all = editions();
+        delete document.documentElement.dataset.earlyEdition;
+        if (all.length) document.documentElement.dataset.editions = '';
+        const scope = ed ? all.find((x) => x.dataset.edition === ed) : document;
+        const newest = !ed || ed === all[0].dataset.edition;
+        all.forEach((x) => { x.hidden = x !== scope; });
+        document.querySelectorAll('[data-edition-link]').forEach((l) => (l.dataset.editionLink === ed ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current')));
+        const here = [...scope.querySelectorAll('.version[data-version]')].map((p) => p.dataset.version);
+        const id = here.includes(asked) ? asked : here.includes(lastTab) && !asked ? lastTab : (ids.find((x) => here.includes(x)) ?? here[0]);
+        lastTab = id;
+        scope.querySelectorAll('.version[data-version]').forEach((p) => { p.hidden = p.dataset.version !== id; });
+        scope.querySelectorAll('[data-version-tab]').forEach((t) => (t.dataset.versionTab === (parent[id] ?? id) ? t.setAttribute('aria-current', 'page') : t.removeAttribute('aria-current')));
+        // the share kit follows the open tab of the newest version; an older version is for reading
+        const main = !newest || !document.getElementById(id + '-title');
+        document.documentElement.dataset.openVersion = main ? '' : id;
+        const kd = JSON.parse(document.getElementById('kit-data')?.textContent || '{}');
+        const md = document.getElementById('md-source');
+        if (md) { md.dataset.main ??= md.value; md.value = main ? md.dataset.main : kd.versions[id].md; }
+        const t = document.querySelector('[data-kit="title"]'); if (t) t.dataset.copy = main ? 'story-title' : id + '-title';
+        const d = document.querySelector('[data-kit="dek"]'); if (d) d.dataset.copy = main ? 'story-dek' : id + '-dek';
+        const tabName = scope.querySelector('[data-version-tab="' + (parent[id] ?? id) + '"] span')?.firstChild.textContent ?? '';
+        const label = document.querySelector('[data-kit-version]'); if (label) label.textContent = newest ? 'This tab: ' + tabName : 'The kit copies the newest version';
+        const h1 = scope.querySelector('.version:not([hidden]) :is(h1, h2.h1)'); if (h1) document.title = h1.textContent;
+        // back to the top of the story: a stuck bar is always "in view", so scrollIntoView would not move
+        const bar = (scope.querySelector('.vtabs')?.offsetHeight ?? 0) + (document.querySelector('.site-head')?.offsetHeight ?? 0);
+        if (target) requestAnimationFrame(() => scrollTo({ top: target.getBoundingClientRect().top + scrollY - bar - 16, behavior: scroll ? 'smooth' : 'auto' }));
+        else if (scroll) scrollTo(0, Math.max(0, document.getElementById('story').getBoundingClientRect().top + scrollY - (document.querySelector('.site-head')?.offsetHeight ?? 0) - 8));
+      };
+      // a date keeps the tab you are on
+      document.addEventListener('click', (e) => {
+        const l = e.target.closest('[data-edition-link]');
+        if (!l) return;
+        e.preventDefault();
+        const to = l.dataset.editionLink, first = editions()[0]?.dataset.edition;
+        const sec = editions().find((x) => x.dataset.edition === to);
+        const tab = sec?.querySelector('.version[data-version="' + lastTab + '"]') ? lastTab : ids.find((x) => sec?.querySelector('.version[data-version="' + x + '"]'));
+        location.hash = tab ? (to === first ? tab : to + '/' + tab) : (to === first ? '' : 'edition-' + to);
+      });
+      // the bar: the chosen date brought into view inside it (never the page), faded only where more follows
+      const bar = () => {
+        const ol = document.querySelector('.dates ol'); if (!ol) return;
+        const cur = ol.querySelector('[aria-current]');
+        if (cur) { const a = cur.offsetLeft - ol.offsetLeft, b = a + cur.offsetWidth; if (a < ol.scrollLeft) ol.scrollLeft = a - 4; else if (b > ol.scrollLeft + ol.clientWidth) ol.scrollLeft = b - ol.clientWidth + 4; }
+        const l = ol.scrollLeft > 2, r = ol.scrollLeft + ol.clientWidth < ol.scrollWidth - 2;
+        if (l || r) ol.dataset.more = l && r ? 'both' : l ? 'left' : 'right'; else delete ol.dataset.more;
+      };
+      document.querySelector('.dates ol')?.addEventListener('scroll', () => { const ol = document.querySelector('.dates ol'); const l = ol.scrollLeft > 2, r = ol.scrollLeft + ol.clientWidth < ol.scrollWidth - 2; if (l || r) ol.dataset.more = l && r ? 'both' : l ? 'left' : 'right'; else delete ol.dataset.more; }, { passive: true });
+      addEventListener('resize', bar);
+      addEventListener('hashchange', () => { show(true); bar(); });
+      document.addEventListener('DOMContentLoaded', bar);
+      document.addEventListener('DOMContentLoaded', () => show(false));
+    })();
+    </script>
     <div>
     <header class="story-head">
       <p class="kicker">One of seven games · Poker</p>
       <h1 id="story-title">Velvet River: poker against robots with moods</h1>
-      <p class="dek" id="story-dek">No-Limit Hold'em against computer players with styles, skill levels and faces, up to a 10,000-player tournament. The third game, where the hardest part was making the opponents worth playing.</p>
-      <p class="byline"><span>Edgaras Neverdauskas</span><span>2 min read</span><span>377 words</span><span>26 December 2026</span></p>
+      <p class="dek" id="story-dek">No-Limit Hold'em against computer players with styles, skill levels and faces, up to a 10,000-player tournament. The third game, where the hardest part was making the opponents worth playing. In the five days after, its table came alive.</p>
+      <p class="byline"><span>Edgaras Neverdauskas</span><span>3 min read</span><span>608 words</span><span>26 December 2026</span><span>Updated 31 December 2026</span></p>
       <nav class="also" aria-label="This story elsewhere">
         
         <p><span class="also-label">Project</span><a href="https://velvetriver.edgarasneverdauskas.com" rel="noopener">velvetriver.edgarasneverdauskas.com<span aria-hidden="true"> ↗</span></a></p>
       </nav>
     </header>
     <figure class="fig fig-cover" id="fig-cover-medium">
-  <div class="frame"><img src="cover-medium-1500x750.png" alt="Cover in Velvet River's colours. On the left, the label Poker, the title Velvet River and the line: No-Limit Hold'em against robots that aren't stupid, up to a 10,000-player tournament. On the right, three phone screens from the game." width="1500" height="750" decoding="async" tabindex="0" role="button" aria-label="Open this picture" fetchpriority="high"></div>
+  <div class="frame"><img loading="lazy" src="cover-medium-1500x750.png" alt="Cover in Velvet River's colours. On the left, the label Poker, the title Velvet River and the line: No-Limit Hold'em against robots that aren't stupid, up to a 10,000-player tournament. On the right, three phone screens from the game." width="1500" height="750" decoding="async" tabindex="0" role="button" aria-label="Open this picture" fetchpriority="high"></div>
   <figcaption>
     <p class="cap" id="cap-cover-medium">Velvet River, one of seven games built in a week. Image and game: Edgaras Neverdauskas.</p>
     <div class="fig-tools">
@@ -208,12 +299,99 @@ The story, with a tour of the screens: https://articles.edgarasneverdauskas.com/
   <div class="game-side">
     <p class="game-kind">Poker</p>
     <h3 class="game-name">Velvet River</h3>
+    <p class="game-about">1.0.12 when counted, 31 December. No-Limit Hold'em against computer players with styles, skill levels and moods, up to a 10,000-player tournament.</p>
+    <ol class="game-steps"><li><button type="button" data-step="0" aria-current="step"><span class="n">1</span>Cash game, Sit &amp; Go or a tournament.</button></li><li><button type="button" data-step="1"><span class="n">2</span>Pick the stakes and how many seats.</button></li><li><button type="button" data-step="2"><span class="n">3</span>Sit down with robots, each with a face and a style.</button></li><li><button type="button" data-step="3"><span class="n">4</span>The Menu shows your table and how each robot plays.</button></li><li><button type="button" data-step="4"><span class="n">5</span>Table themes, card backs and colours.</button></li></ol>
+    <a class="game-play" href="https://velvetriver.edgarasneverdauskas.com/" rel="noopener">Play Velvet River<span aria-hidden="true"> ↗</span></a>
+    <p class="game-links"><a href="https://github.com/Evirtual/velvet-river">Code on GitHub ↗</a></p>
+  </div>
+</section>
+<h2>How it came together</h2>
+<ul>
+<li><strong>Sunday 15:05</strong> "ok next app would be Texas Hold'em." Thirty-two minutes later the first commit already had side pots and 24 engine tests.</li>
+<li><strong>Sunday 16:51</strong> I asked for robots that "should not be stupid", some skilful and some beginners, with a face showing emotions. A test plays 2,400 hands and fails unless experts beat regulars and regulars beat beginners. Another checks that no robot peeks at cards.</li>
+<li><strong>Tuesday</strong> The big tournament came: up to 10,000 players. The same day CI stopped two layout problems before they went live.</li>
+<li><strong>Saturday morning</strong> A question about the shuffle, "so it was not random before?" It was random, from a pool small for a deck of 52 cards. Now every step of the shuffle draws its own secure number.</li>
+</ul>
+<h2>Since 26 December</h2>
+<ul>
+<li><strong>Saturday</strong> The Menu gets headings, labelled numbers and rows. Large amounts fit their box at the seats, up to every chip of the largest tournament.</li>
+<li><strong>Sunday</strong> The start screen rests between movements and has new pictures: aces and chips, the robots' table, the cup among many tables. Its robots have the table robots' heads. Back goes one step back.</li>
+<li><strong>Monday</strong> Label text sits in the middle at any phone text size.</li>
+<li><strong>Wednesday</strong> Higher blinds are announced with the next deal, never over open cards. In the evening the table came alive: real chips, cards from the dealer, players who come and go, and every bet beside its own player.</li>
+<li><strong>Thursday morning</strong> 1.0.12: nothing gives the last hand away before the cards, and the game never starts on an empty table.</li>
+</ul>
+<h2>By the numbers</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Velvet River</th><th class="num">First week</th><th class="num">26 to 31 Dec</th><th class="num">Together</th></tr></thead>
+<tbody>
+<tr><td data-label="Velvet River">Commits</td><td class="num" data-label="First week">78</td><td class="num" data-label="26 to 31 Dec">30</td><td class="num" data-label="Together">108</td></tr>
+<tr><td data-label="Velvet River">Code (lines)</td><td class="num" data-label="First week">3,306</td><td class="num" data-label="26 to 31 Dec">+890</td><td class="num" data-label="Together">4,196</td></tr>
+<tr><td data-label="Velvet River">Tests (lines)</td><td class="num" data-label="First week">1,997</td><td class="num" data-label="26 to 31 Dec">+527</td><td class="num" data-label="Together">2,524</td></tr>
+<tr><td data-label="Velvet River">Engine tests</td><td class="num" data-label="First week">47</td><td class="num" data-label="26 to 31 Dec">0</td><td class="num" data-label="Together">47</td></tr>
+<tr><td data-label="Velvet River">Browser tests</td><td class="num" data-label="First week">94</td><td class="num" data-label="26 to 31 Dec">+59</td><td class="num" data-label="Together">153</td></tr>
+<tr><td data-label="Velvet River">Test runs (failed)</td><td class="num" data-label="First week">58 (4)</td><td class="num" data-label="26 to 31 Dec">11 (1)</td><td class="num" data-label="Together">69 (5)</td></tr>
+<tr><td data-label="Velvet River">Claude, hours (estimate)</td><td class="num" data-label="First week">14.8</td><td class="num" data-label="26 to 31 Dec">13.3</td><td class="num" data-label="Together">28.1</td></tr>
+<tr><td data-label="Velvet River">Me, hours (estimate)</td><td class="num" data-label="First week">4.5</td><td class="num" data-label="26 to 31 Dec">1.6</td><td class="num" data-label="Together">6.1</td></tr>
+<tr><td data-label="Velvet River">My messages</td><td class="num" data-label="First week">69</td><td class="num" data-label="26 to 31 Dec">18</td><td class="num" data-label="Together">87</td></tr>
+<tr><td data-label="Velvet River">Tool calls</td><td class="num" data-label="First week">1,671</td><td class="num" data-label="26 to 31 Dec">917</td><td class="num" data-label="Together">2,588</td></tr>
+<tr><td data-label="Velvet River">Tokens</td><td class="num" data-label="First week">292 M</td><td class="num" data-label="26 to 31 Dec">131 M</td><td class="num" data-label="Together">423 M</td></tr>
+<tr><td data-label="Velvet River">At API prices (estimate)</td><td class="num" data-label="First week">$112</td><td class="num" data-label="26 to 31 Dec">$74</td><td class="num" data-label="Together">$186</td></tr>
+</tbody>
+</table></div>
+<p>The first commit was on Sunday 20 December, 15:37. The first week is counted up to Saturday 26 December, 10:00 (UTC+7), and the days after up to Thursday 31 December, 09:22, as in the main story. Hours are added session by session. After 26 December most of my wishes for it went through the main chat, which passed them on; the main story counts those messages, this table doesn't.</p>
+<h2>What I'd take from it</h2>
+<p>Asking for robots that aren't stupid was easy. What made it real was a test that fails if they are. In the five days after, the table came alive: real chips, dealt cards and players who come and go.</p>
+<p><em>Back to <a href="../arcade-week/#game-velvet">the seven games</a>.</em></p>
+    </div>
+    </div>
+
+    <footer class="story-foot">
+      <p class="also-end"><span><a href="https://velvetriver.edgarasneverdauskas.com" rel="noopener">Visit the project<span aria-hidden="true"> ↗</span></a></span></p>
+      <nav class="more" aria-labelledby="more-arcade-velvet-river">
+        <div class="more-head"><h2 id="more-arcade-velvet-river">More build stories</h2><span class="more-btns" hidden><button type="button" class="chip" data-more="-1" aria-label="Previous stories">←</button><button type="button" class="chip" data-more="1" aria-label="Next stories">→</button></span></div>
+        <ul class="more-row"><li><a class="mini" data-accent="arcade-dashboard" href="../arcade-dashboard/"><img src="../assets/thumbs/arcade-dashboard-681402c640.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Seven games · one screen</span><span class="mini-t">The arcade dashboard: watching seven games while they're built</span></a></li><li><a class="mini" data-accent="css-3d-lab-export" href="../css-3d-lab-export/"><img src="../assets/thumbs/css-3d-lab-export-b2ad44b493.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Three weeks · 10 free minutes a day</span><span class="mini-t">Ten free minutes a day</span></a></li><li><a class="mini" data-accent="arcade-week" href="../arcade-week/"><img src="../assets/thumbs/arcade-week-93c6dcf198.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">19 to 31 December · 7 games · 815 commits</span><span class="mini-t">Seven games in a week, and what the numbers say</span></a></li><li><a class="mini" data-accent="arcade-chime-rush-40" href="../arcade-chime-rush-40/"><img src="../assets/thumbs/arcade-chime-rush-40-c7cd6b9626.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Slot · 40 lines</span><span class="mini-t">Chime Rush 40: where it started</span></a></li><li><a class="mini" data-accent="arcade-nightcap" href="../arcade-nightcap/"><img src="../assets/thumbs/arcade-nightcap-b8a2bc969d.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Blackjack</span><span class="mini-t">Nightcap: blackjack, a moon and a robot dealer</span></a></li><li><a class="mini" data-accent="arcade-lucky-foil" href="../arcade-lucky-foil/"><img src="../assets/thumbs/arcade-lucky-foil-37d01d46a2.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Scratch tickets</span><span class="mini-t">Lucky Foil: scratch tickets with the odds printed</span></a></li><li><a class="mini" data-accent="arcade-jade-lattice" href="../arcade-jade-lattice/"><img src="../assets/thumbs/arcade-jade-lattice-afc159606b.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Sudoku</span><span class="mini-t">Jade Lattice: the game that needed the least of me</span></a></li><li><a class="mini" data-accent="arcade-lilac-lantern" href="../arcade-lilac-lantern/"><img src="../assets/thumbs/arcade-lilac-lantern-0796132b91.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Escape game</span><span class="mini-t">Lilac Lantern: the game built three times</span></a></li><li><a class="mini" data-accent="arcade-pebble-tide" href="../arcade-pebble-tide/"><img src="../assets/thumbs/arcade-pebble-tide-8270a67d37.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Match-three</span><span class="mini-t">Pebble Tide: a tide pool, a crab and a lag I could feel</span></a></li><li><a class="mini" data-accent="css-3d-lab-shapes" href="../css-3d-lab-shapes/"><img src="../assets/thumbs/css-3d-lab-shapes-79437ccd28.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Shapes &amp; solids · 30 models</span><span class="mini-t">Every solid in CSS is made of paper</span></a></li><li><a class="mini" data-accent="css-3d-lab-reddit" href="../css-3d-lab-reddit/"><img src="../assets/thumbs/css-3d-lab-reddit-f7c955504a.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One Reddit post · ~20,000 views</span><span class="mini-t">When my CSS experiment became an AI experiment</span></a></li><li><a class="mini" data-accent="css-3d-lab-ledger" href="../css-3d-lab-ledger/"><img src="../assets/thumbs/css-3d-lab-ledger-58c167bff1.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Twelve days · 949 commits</span><span class="mini-t">A green tick is a date, not a fact</span></a></li><li><a class="mini" data-accent="css-3d-lab" href="../css-3d-lab/"><img src="../assets/thumbs/css-3d-lab-d1cec23dfe.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">About a day · 135 models</span><span class="mini-t">CSS 3D Lab: learning 3D on the web by playing with it</span></a></li><li><a class="mini" data-accent="self-aware-writing" href="../self-aware-writing/"><img src="../assets/thumbs/self-aware-writing-79e9208fe8.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Four weeks · 4 chapters</span><span class="mini-t">A book that knows you're reading it</span></a></li><li><a class="mini" data-accent="jarvis" href="../jarvis/"><img src="../assets/thumbs/jarvis-3f3daff72a.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Five days · 39 hours</span><span class="mini-t">Five days building J.A.R.V.I.S. with Claude</span></a></li><li><a class="mini" data-accent="portfolio" href="../portfolio/"><img src="../assets/thumbs/portfolio-66ab77f235.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">11 days · 55 commits</span><span class="mini-t">My portfolio, rebuilt to tell the truth</span></a></li><li><a class="mini" data-accent="timeline" href="../timeline/"><img src="../assets/thumbs/timeline-5832620310.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">30 commits · 8 organisations</span><span class="mini-t">The AI race: who shipped what, and when</span></a></li><li><a class="mini" data-accent="agi-watch" href="../agi-watch/"><img src="../assets/thumbs/agi-watch-ff23fd8b28.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One afternoon · 92 minutes</span><span class="mini-t">AGI Watch: are we getting there?</span></a></li><li><a class="mini" data-accent="ampuno" href="../ampuno/"><img src="../assets/thumbs/ampuno-213eaf071c.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">56 days · 86 commits</span><span class="mini-t">Ampuno: 28 minutes to build, eight weeks to draw the cars</span></a></li><li><a class="mini" data-accent="bitcoin-analytics" href="../bitcoin-analytics/"><img src="../assets/thumbs/bitcoin-analytics-213386f21f.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">12 days · 116 commits</span><span class="mini-t">Bitcoin Analytics: an hour to start, months to trust</span></a></li><li><a class="mini" data-accent="social-blockchain-network" href="../social-blockchain-network/"><img src="../assets/thumbs/social-blockchain-network-7c54b46add.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">42 days · 352 commits</span><span class="mini-t">Social Blockchain Network: refactor, don't rebuild</span></a></li><li><a class="mini" data-accent="atunicorn" href="../atunicorn/"><img src="../assets/thumbs/atunicorn-eb60e854b5.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Since 2021 · 369 commits</span><span class="mini-t">@unicorn: an old app, a new stack, and two AI tools</span></a></li></ul>
+      </nav>
+    </footer>
+  </section>
+  <section class="edition" id="edition-26-december" data-edition="26-december" aria-label="The 26 December version">
+
+    
+    <div>
+    <header class="story-head">
+      <p class="kicker">One of seven games · Poker</p>
+      <h2 class="h1" id="26-december--story-title">Velvet River: poker against robots with moods</h2>
+      <p class="dek" id="26-december--story-dek">No-Limit Hold'em against computer players with styles, skill levels and faces, up to a 10,000-player tournament. The third game, where the hardest part was making the opponents worth playing.</p>
+      <p class="byline"><span>Edgaras Neverdauskas</span><span>2 min read</span><span>405 words</span><span>26 December 2026</span></p>
+      
+    </header>
+    <figure class="fig fig-cover" id="26-december--fig-cover-medium">
+  <div class="frame"><img src="26-december/cover-medium-1500x750.png" alt="Cover in Velvet River's colours. On the left, the label Poker, the title Velvet River and the line: No-Limit Hold'em against robots that aren't stupid, up to a 10,000-player tournament. On the right, three phone screens from the game." width="1500" height="750" decoding="async" tabindex="0" role="button" aria-label="Open this picture" loading="lazy"></div>
+  <figcaption>
+    <p class="cap" id="26-december--cap-cover-medium">Velvet River, one of seven games built in a week. Image and game: Edgaras Neverdauskas.</p>
+    <div class="fig-tools">
+      <button type="button" class="chip" data-copy="26-december--cap-cover-medium" aria-label="Copy caption, medium cover">Copy caption</button>
+      <button type="button" class="chip" data-copy="26-december--alt-cover-medium" aria-label="Copy alt text, medium cover">Copy alt</button>
+      <a class="chip" href="26-december/cover-medium-1500x750.png" download aria-label="Download image, medium cover (cover-medium-1500x750.png)">Download</a>
+    </div>
+    <details class="alt"><summary>Alt text <span>· 234 characters</span></summary><p id="26-december--alt-cover-medium">Cover in Velvet River's colours. On the left, the label Poker, the title Velvet River and the line: No-Limit Hold'em against robots that aren't stupid, up to a 10,000-player tournament. On the right, three phone screens from the game.</p></details>
+  </figcaption>
+</figure>
+    <div class="prose" id="26-december--article-body">
+<section class="game" id="26-december--game-velvet-tour" style="--c:#c0396b" aria-label="Velvet River">
+  <div class="game-phone">
+    <ul class="game-shots" tabindex="0" aria-label="Velvet River screens, swipe or use the steps"><li><img src="26-december/screens/velvet-t1.jpg" alt="Velvet River, screen 1 of 5: Cash game, Sit &amp; Go or a tournament." width="750" height="1624" loading="lazy" decoding="async"></li><li><img src="26-december/screens/velvet-t2.jpg" alt="Velvet River, screen 2 of 5: Pick the stakes and how many seats." width="750" height="1624" loading="lazy" decoding="async"></li><li><img src="26-december/screens/velvet-t3.jpg" alt="Velvet River, screen 3 of 5: Sit down with robots, each with a face and a style." width="750" height="1624" loading="lazy" decoding="async"></li><li><img src="26-december/screens/velvet-t5.jpg" alt="Velvet River, screen 4 of 5: The Menu shows your table and how each robot plays." width="750" height="1624" loading="lazy" decoding="async"></li><li><img src="26-december/screens/velvet-t6.jpg" alt="Velvet River, screen 5 of 5: Table themes, card backs and colours." width="750" height="1624" loading="lazy" decoding="async"></li></ul>
+    <button type="button" class="game-nav prev" data-dir="-1" aria-label="Previous screen">‹</button><button type="button" class="game-nav next" data-dir="1" aria-label="Next screen">›</button>
+  </div>
+  <div class="game-side">
+    <p class="game-kind">Poker</p>
+    <h3 class="game-name">Velvet River</h3>
     <p class="game-about">No-Limit Hold'em against computer players with styles, skill levels and moods, up to a 10,000-player tournament.</p>
     <ol class="game-steps"><li><button type="button" data-step="0" aria-current="step"><span class="n">1</span>Cash game, Sit &amp; Go or a tournament.</button></li><li><button type="button" data-step="1"><span class="n">2</span>Pick the stakes and how many seats.</button></li><li><button type="button" data-step="2"><span class="n">3</span>Sit down with robots, each with a face and a style.</button></li><li><button type="button" data-step="3"><span class="n">4</span>The Menu shows your table and how each robot plays.</button></li><li><button type="button" data-step="4"><span class="n">5</span>Table themes, card backs and colours.</button></li></ol>
     <a class="game-play" href="https://velvetriver.edgarasneverdauskas.com/" rel="noopener">Play Velvet River<span aria-hidden="true"> ↗</span></a>
     <p class="game-links"><a href="https://github.com/Evirtual/velvet-river">Code on GitHub ↗</a></p>
   </div>
 </section>
+<p><em>The game pictures in this version are the first ones put on the site, on 28 December. On 26 December the page named them before they were there.</em></p>
 <h2>How it came together</h2>
 <ul>
 <li><strong>Sunday 15:05</strong> "ok next app would be Texas Hold'em." Thirty-two minutes later the first commit already had side pots and 24 engine tests.</li>
@@ -248,18 +426,20 @@ The story, with a tour of the screens: https://articles.edgarasneverdauskas.com/
 
     <footer class="story-foot">
       <p class="also-end"><span><a href="https://velvetriver.edgarasneverdauskas.com" rel="noopener">Visit the project<span aria-hidden="true"> ↗</span></a></span></p>
-      <nav class="more" aria-labelledby="more-arcade-velvet-river">
-        <div class="more-head"><h2 id="more-arcade-velvet-river">More build stories</h2><span class="more-btns" hidden><button type="button" class="chip" data-more="-1" aria-label="Previous stories">←</button><button type="button" class="chip" data-more="1" aria-label="Next stories">→</button></span></div>
-        <ul class="more-row"><li><a class="mini" data-accent="arcade-dashboard" href="../arcade-dashboard/"><img src="../assets/thumbs/arcade-dashboard-681402c640.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Seven games · one screen</span><span class="mini-t">The arcade dashboard: watching seven games while they're built</span></a></li><li><a class="mini" data-accent="css-3d-lab-export" href="../css-3d-lab-export/"><img src="../assets/thumbs/css-3d-lab-export-7ea7e8d19d.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Three weeks · 10 free minutes a day</span><span class="mini-t">Ten free minutes a day</span></a></li><li><a class="mini" data-accent="arcade-week" href="../arcade-week/"><img src="../assets/thumbs/arcade-week-7ee675684f.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">19 to 31 December · 7 games · 815 commits</span><span class="mini-t">Seven games in a week, and what the numbers say</span></a></li><li><a class="mini" data-accent="arcade-chime-rush-40" href="../arcade-chime-rush-40/"><img src="../assets/thumbs/arcade-chime-rush-40-2658359e93.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Slot · 40 lines</span><span class="mini-t">Chime Rush 40: where it started</span></a></li><li><a class="mini" data-accent="arcade-nightcap" href="../arcade-nightcap/"><img src="../assets/thumbs/arcade-nightcap-a0b2825666.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Blackjack</span><span class="mini-t">Nightcap: blackjack, a moon and a robot dealer</span></a></li><li><a class="mini" data-accent="arcade-lucky-foil" href="../arcade-lucky-foil/"><img src="../assets/thumbs/arcade-lucky-foil-718557a7aa.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Scratch tickets</span><span class="mini-t">Lucky Foil: scratch tickets with the odds printed</span></a></li><li><a class="mini" data-accent="arcade-jade-lattice" href="../arcade-jade-lattice/"><img src="../assets/thumbs/arcade-jade-lattice-fe7abaf5db.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Sudoku</span><span class="mini-t">Jade Lattice: the game that needed the least of me</span></a></li><li><a class="mini" data-accent="arcade-lilac-lantern" href="../arcade-lilac-lantern/"><img src="../assets/thumbs/arcade-lilac-lantern-d4bd6a3196.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Escape game</span><span class="mini-t">Lilac Lantern: the game built three times</span></a></li><li><a class="mini" data-accent="arcade-pebble-tide" href="../arcade-pebble-tide/"><img src="../assets/thumbs/arcade-pebble-tide-a6becd1308.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Match-three</span><span class="mini-t">Pebble Tide: a tide pool, a crab and a lag I could feel</span></a></li><li><a class="mini" data-accent="css-3d-lab-shapes" href="../css-3d-lab-shapes/"><img src="../assets/thumbs/css-3d-lab-shapes-4ec3ed13be.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Shapes &amp; solids · 30 models</span><span class="mini-t">Every solid in CSS is made of paper</span></a></li><li><a class="mini" data-accent="css-3d-lab-reddit" href="../css-3d-lab-reddit/"><img src="../assets/thumbs/css-3d-lab-reddit-92479285ed.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One Reddit post · ~20,000 views</span><span class="mini-t">When my CSS experiment became an AI experiment</span></a></li><li><a class="mini" data-accent="css-3d-lab-ledger" href="../css-3d-lab-ledger/"><img src="../assets/thumbs/css-3d-lab-ledger-1608cdf9c2.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Twelve days · 949 commits</span><span class="mini-t">A green tick is a date, not a fact</span></a></li><li><a class="mini" data-accent="css-3d-lab" href="../css-3d-lab/"><img src="../assets/thumbs/css-3d-lab-f9ddb37f6f.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">About a day · 135 models</span><span class="mini-t">CSS 3D Lab: learning 3D on the web by playing with it</span></a></li><li><a class="mini" data-accent="self-aware-writing" href="../self-aware-writing/"><img src="../assets/thumbs/self-aware-writing-fc301ba610.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Four weeks · 4 chapters</span><span class="mini-t">A book that knows you're reading it</span></a></li><li><a class="mini" data-accent="jarvis" href="../jarvis/"><img src="../assets/thumbs/jarvis-8b307f5e99.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Five days · 39 hours</span><span class="mini-t">Five days building J.A.R.V.I.S. with Claude</span></a></li><li><a class="mini" data-accent="portfolio" href="../portfolio/"><img src="../assets/thumbs/portfolio-652afe783f.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">11 days · 55 commits</span><span class="mini-t">My portfolio, rebuilt to tell the truth</span></a></li><li><a class="mini" data-accent="timeline" href="../timeline/"><img src="../assets/thumbs/timeline-85fb052ca9.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">30 commits · 8 organisations</span><span class="mini-t">The AI race: who shipped what, and when</span></a></li><li><a class="mini" data-accent="agi-watch" href="../agi-watch/"><img src="../assets/thumbs/agi-watch-5eb5951c06.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One afternoon · 92 minutes</span><span class="mini-t">AGI Watch: are we getting there?</span></a></li><li><a class="mini" data-accent="ampuno" href="../ampuno/"><img src="../assets/thumbs/ampuno-d4d0f0bf53.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">56 days · 86 commits</span><span class="mini-t">Ampuno: 28 minutes to build, eight weeks to draw the cars</span></a></li><li><a class="mini" data-accent="bitcoin-analytics" href="../bitcoin-analytics/"><img src="../assets/thumbs/bitcoin-analytics-a3b6192320.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">12 days · 116 commits</span><span class="mini-t">Bitcoin Analytics: an hour to start, months to trust</span></a></li><li><a class="mini" data-accent="social-blockchain-network" href="../social-blockchain-network/"><img src="../assets/thumbs/social-blockchain-network-72cb2ddc26.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">42 days · 352 commits</span><span class="mini-t">Social Blockchain Network: refactor, don't rebuild</span></a></li><li><a class="mini" data-accent="atunicorn" href="../atunicorn/"><img src="../assets/thumbs/atunicorn-b1b925d7d4.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Since 2021 · 369 commits</span><span class="mini-t">@unicorn: an old app, a new stack, and two AI tools</span></a></li></ul>
+      <nav class="more" aria-labelledby="26-december--more-arcade-velvet-river">
+        <div class="more-head"><h2 id="26-december--more-arcade-velvet-river">More build stories</h2><span class="more-btns" hidden><button type="button" class="chip" data-more="-1" aria-label="Previous stories">←</button><button type="button" class="chip" data-more="1" aria-label="Next stories">→</button></span></div>
+        <ul class="more-row"><li><a class="mini" data-accent="arcade-dashboard" href="../arcade-dashboard/"><img src="../assets/thumbs/arcade-dashboard-681402c640.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Seven games · one screen</span><span class="mini-t">The arcade dashboard: watching seven games while they're built</span></a></li><li><a class="mini" data-accent="css-3d-lab-export" href="../css-3d-lab-export/"><img src="../assets/thumbs/css-3d-lab-export-b2ad44b493.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Three weeks · 10 free minutes a day</span><span class="mini-t">Ten free minutes a day</span></a></li><li><a class="mini" data-accent="arcade-week" href="../arcade-week/"><img src="../assets/thumbs/arcade-week-93c6dcf198.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">19 to 31 December · 7 games · 815 commits</span><span class="mini-t">Seven games in a week, and what the numbers say</span></a></li><li><a class="mini" data-accent="arcade-chime-rush-40" href="../arcade-chime-rush-40/"><img src="../assets/thumbs/arcade-chime-rush-40-c7cd6b9626.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Slot · 40 lines</span><span class="mini-t">Chime Rush 40: where it started</span></a></li><li><a class="mini" data-accent="arcade-nightcap" href="../arcade-nightcap/"><img src="../assets/thumbs/arcade-nightcap-b8a2bc969d.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Blackjack</span><span class="mini-t">Nightcap: blackjack, a moon and a robot dealer</span></a></li><li><a class="mini" data-accent="arcade-lucky-foil" href="../arcade-lucky-foil/"><img src="../assets/thumbs/arcade-lucky-foil-37d01d46a2.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Scratch tickets</span><span class="mini-t">Lucky Foil: scratch tickets with the odds printed</span></a></li><li><a class="mini" data-accent="arcade-jade-lattice" href="../arcade-jade-lattice/"><img src="../assets/thumbs/arcade-jade-lattice-afc159606b.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Sudoku</span><span class="mini-t">Jade Lattice: the game that needed the least of me</span></a></li><li><a class="mini" data-accent="arcade-lilac-lantern" href="../arcade-lilac-lantern/"><img src="../assets/thumbs/arcade-lilac-lantern-0796132b91.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Escape game</span><span class="mini-t">Lilac Lantern: the game built three times</span></a></li><li><a class="mini" data-accent="arcade-pebble-tide" href="../arcade-pebble-tide/"><img src="../assets/thumbs/arcade-pebble-tide-8270a67d37.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One of seven games · Match-three</span><span class="mini-t">Pebble Tide: a tide pool, a crab and a lag I could feel</span></a></li><li><a class="mini" data-accent="css-3d-lab-shapes" href="../css-3d-lab-shapes/"><img src="../assets/thumbs/css-3d-lab-shapes-79437ccd28.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Shapes &amp; solids · 30 models</span><span class="mini-t">Every solid in CSS is made of paper</span></a></li><li><a class="mini" data-accent="css-3d-lab-reddit" href="../css-3d-lab-reddit/"><img src="../assets/thumbs/css-3d-lab-reddit-f7c955504a.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One Reddit post · ~20,000 views</span><span class="mini-t">When my CSS experiment became an AI experiment</span></a></li><li><a class="mini" data-accent="css-3d-lab-ledger" href="../css-3d-lab-ledger/"><img src="../assets/thumbs/css-3d-lab-ledger-58c167bff1.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Twelve days · 949 commits</span><span class="mini-t">A green tick is a date, not a fact</span></a></li><li><a class="mini" data-accent="css-3d-lab" href="../css-3d-lab/"><img src="../assets/thumbs/css-3d-lab-d1cec23dfe.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">About a day · 135 models</span><span class="mini-t">CSS 3D Lab: learning 3D on the web by playing with it</span></a></li><li><a class="mini" data-accent="self-aware-writing" href="../self-aware-writing/"><img src="../assets/thumbs/self-aware-writing-79e9208fe8.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Four weeks · 4 chapters</span><span class="mini-t">A book that knows you're reading it</span></a></li><li><a class="mini" data-accent="jarvis" href="../jarvis/"><img src="../assets/thumbs/jarvis-3f3daff72a.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Five days · 39 hours</span><span class="mini-t">Five days building J.A.R.V.I.S. with Claude</span></a></li><li><a class="mini" data-accent="portfolio" href="../portfolio/"><img src="../assets/thumbs/portfolio-66ab77f235.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">11 days · 55 commits</span><span class="mini-t">My portfolio, rebuilt to tell the truth</span></a></li><li><a class="mini" data-accent="timeline" href="../timeline/"><img src="../assets/thumbs/timeline-5832620310.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">30 commits · 8 organisations</span><span class="mini-t">The AI race: who shipped what, and when</span></a></li><li><a class="mini" data-accent="agi-watch" href="../agi-watch/"><img src="../assets/thumbs/agi-watch-ff23fd8b28.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">One afternoon · 92 minutes</span><span class="mini-t">AGI Watch: are we getting there?</span></a></li><li><a class="mini" data-accent="ampuno" href="../ampuno/"><img src="../assets/thumbs/ampuno-213eaf071c.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">56 days · 86 commits</span><span class="mini-t">Ampuno: 28 minutes to build, eight weeks to draw the cars</span></a></li><li><a class="mini" data-accent="bitcoin-analytics" href="../bitcoin-analytics/"><img src="../assets/thumbs/bitcoin-analytics-213386f21f.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">12 days · 116 commits</span><span class="mini-t">Bitcoin Analytics: an hour to start, months to trust</span></a></li><li><a class="mini" data-accent="social-blockchain-network" href="../social-blockchain-network/"><img src="../assets/thumbs/social-blockchain-network-7c54b46add.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">42 days · 352 commits</span><span class="mini-t">Social Blockchain Network: refactor, don't rebuild</span></a></li><li><a class="mini" data-accent="atunicorn" href="../atunicorn/"><img src="../assets/thumbs/atunicorn-eb60e854b5.webp" alt="" width="600" height="300" loading="lazy" decoding="async"><span class="mini-k">Since 2021 · 369 commits</span><span class="mini-t">@unicorn: an old app, a new stack, and two AI tools</span></a></li></ul>
       </nav>
     </footer>
-  </article>
+  
+  </section>
+    </article>
 </main>
 <footer class="site-foot">
   <a href="../"><span aria-hidden="true">←</span> All articles</a>
   <a href="https://edgarasneverdauskas.com">edgarasneverdauskas.com</a>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script type="application/json" id="kit-data">{"richHtml":"\u003ch1>Velvet River: poker against robots with moods\u003c/h1>\n\u003cp>\u003cem>No-Limit Hold'em against computer players with styles, skill levels and faces, up to a 10,000-player tournament. The third game, where the hardest part was making the opponents worth playing.\u003c/em>\u003c/p>\n\u003cp>\u003cstrong>[Image: https://articles.edgarasneverdauskas.com/arcade-velvet-river/cover-medium-1500x750.png Caption: Velvet River, one of seven games built in a week. Image and game: Edgaras Neverdauskas. Alt text: Cover in Velvet River's colours. On the left, the label Poker, the title Velvet River and the line: No-Limit Hold'em against robots that aren't stupid, up to a 10,000-player tournament. On the right, three phone screens from the game.]\u003c/strong>\u003c/p>\n\u003cp>\u003cstrong>Velvet River\u003c/strong>, Poker: \u003ca href=\"https://velvetriver.edgarasneverdauskas.com/\">velvetriver.edgarasneverdauskas.com\u003c/a>\u003c/p>\n\u003ch2>How it came together\u003c/h2>\n\u003cul>\n\u003cli>\u003cstrong>Sunday 15:05\u003c/strong> \"ok next app would be Texas Hold'em.\" Thirty-two minutes later the first commit already had side pots and 24 engine tests.\u003c/li>\n\u003cli>\u003cstrong>Sunday 16:51\u003c/strong> I asked for robots that \"should not be stupid\", some skilful and some beginners, with a face showing emotions. A test plays 2,400 hands and fails unless experts beat regulars and regulars beat beginners. Another checks that no robot peeks at cards.\u003c/li>\n\u003cli>\u003cstrong>Tuesday\u003c/strong> The big tournament came: up to 10,000 players. The same day CI stopped two layout problems before they went live.\u003c/li>\n\u003cli>\u003cstrong>Saturday morning\u003c/strong> A question about the shuffle, \"so it was not random before?\" It was random, from a pool small for a deck of 52 cards. Now every step of the shuffle draws its own secure number.\u003c/li>\n\u003c/ul>\n\u003ch2>By the numbers\u003c/h2>\n\u003cdiv class=\"table-wrap\">\u003ctable>\n\u003cthead>\u003ctr>\u003cth>\u003c/th>\u003cth class=\"num\">Velvet River\u003c/th>\u003c/tr>\u003c/thead>\n\u003ctbody>\n\u003ctr>\u003ctd>First commit\u003c/td>\u003ctd class=\"num\">Sun 20 Dec, 15:37\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Commits\u003c/td>\u003ctd class=\"num\">78\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Code (lines)\u003c/td>\u003ctd class=\"num\">3,306\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Tests (lines)\u003c/td>\u003ctd class=\"num\">1,997\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Engine tests\u003c/td>\u003ctd class=\"num\">47\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Browser tests\u003c/td>\u003ctd class=\"num\">94\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Claude, hours (estimate)\u003c/td>\u003ctd class=\"num\">14.8\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Me, hours (estimate)\u003c/td>\u003ctd class=\"num\">4.5\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>My messages\u003c/td>\u003ctd class=\"num\">69\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Tool calls\u003c/td>\u003ctd class=\"num\">1,671\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Tokens\u003c/td>\u003ctd class=\"num\">292 M\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>At API prices (estimate)\u003c/td>\u003ctd class=\"num\">$112\u003c/td>\u003c/tr>\n\u003c/tbody>\n\u003c/table>\u003c/div>\n\u003cp>Counted up to Saturday 26 Dec, 10:00 (UTC+7). Three of the 78 commits weren't pushed yet. CI ran 44 of the 47 engine tests; the other three came with those commits. Hours and cost are estimates from the session logs, as in the main story.\u003c/p>\n\u003ch2>What I'd take from it\u003c/h2>\n\u003cp>Asking for robots that aren't stupid was easy. What made it real was a test that fails if they are.\u003c/p>\n\u003cp>\u003cem>Back to \u003ca href=\"../arcade-week/#game-velvet\">the seven games\u003c/a>.\u003c/em>\u003c/p>","versions":{}}</script>
+<script type="application/json" id="kit-data">{"richHtml":"\u003ch1>Velvet River: poker against robots with moods\u003c/h1>\n\u003cp>\u003cem>No-Limit Hold'em against computer players with styles, skill levels and faces, up to a 10,000-player tournament. The third game, where the hardest part was making the opponents worth playing. In the five days after, its table came alive.\u003c/em>\u003c/p>\n\u003cp>\u003cstrong>[Image: https://articles.edgarasneverdauskas.com/arcade-velvet-river/cover-medium-1500x750.png Caption: Velvet River, one of seven games built in a week. Image and game: Edgaras Neverdauskas. Alt text: Cover in Velvet River's colours. On the left, the label Poker, the title Velvet River and the line: No-Limit Hold'em against robots that aren't stupid, up to a 10,000-player tournament. On the right, three phone screens from the game.]\u003c/strong>\u003c/p>\n\u003cp>\u003cstrong>Velvet River\u003c/strong>, Poker: \u003ca href=\"https://velvetriver.edgarasneverdauskas.com/\">velvetriver.edgarasneverdauskas.com\u003c/a>\u003c/p>\n\u003ch2>How it came together\u003c/h2>\n\u003cul>\n\u003cli>\u003cstrong>Sunday 15:05\u003c/strong> \"ok next app would be Texas Hold'em.\" Thirty-two minutes later the first commit already had side pots and 24 engine tests.\u003c/li>\n\u003cli>\u003cstrong>Sunday 16:51\u003c/strong> I asked for robots that \"should not be stupid\", some skilful and some beginners, with a face showing emotions. A test plays 2,400 hands and fails unless experts beat regulars and regulars beat beginners. Another checks that no robot peeks at cards.\u003c/li>\n\u003cli>\u003cstrong>Tuesday\u003c/strong> The big tournament came: up to 10,000 players. The same day CI stopped two layout problems before they went live.\u003c/li>\n\u003cli>\u003cstrong>Saturday morning\u003c/strong> A question about the shuffle, \"so it was not random before?\" It was random, from a pool small for a deck of 52 cards. Now every step of the shuffle draws its own secure number.\u003c/li>\n\u003c/ul>\n\u003ch2>Since 26 December\u003c/h2>\n\u003cul>\n\u003cli>\u003cstrong>Saturday\u003c/strong> The Menu gets headings, labelled numbers and rows. Large amounts fit their box at the seats, up to every chip of the largest tournament.\u003c/li>\n\u003cli>\u003cstrong>Sunday\u003c/strong> The start screen rests between movements and has new pictures: aces and chips, the robots' table, the cup among many tables. Its robots have the table robots' heads. Back goes one step back.\u003c/li>\n\u003cli>\u003cstrong>Monday\u003c/strong> Label text sits in the middle at any phone text size.\u003c/li>\n\u003cli>\u003cstrong>Wednesday\u003c/strong> Higher blinds are announced with the next deal, never over open cards. In the evening the table came alive: real chips, cards from the dealer, players who come and go, and every bet beside its own player.\u003c/li>\n\u003cli>\u003cstrong>Thursday morning\u003c/strong> 1.0.12: nothing gives the last hand away before the cards, and the game never starts on an empty table.\u003c/li>\n\u003c/ul>\n\u003ch2>By the numbers\u003c/h2>\n\u003cdiv class=\"table-wrap\">\u003ctable>\n\u003cthead>\u003ctr>\u003cth>Velvet River\u003c/th>\u003cth class=\"num\">First week\u003c/th>\u003cth class=\"num\">26 to 31 Dec\u003c/th>\u003cth class=\"num\">Together\u003c/th>\u003c/tr>\u003c/thead>\n\u003ctbody>\n\u003ctr>\u003ctd>Commits\u003c/td>\u003ctd class=\"num\">78\u003c/td>\u003ctd class=\"num\">30\u003c/td>\u003ctd class=\"num\">108\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Code (lines)\u003c/td>\u003ctd class=\"num\">3,306\u003c/td>\u003ctd class=\"num\">+890\u003c/td>\u003ctd class=\"num\">4,196\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Tests (lines)\u003c/td>\u003ctd class=\"num\">1,997\u003c/td>\u003ctd class=\"num\">+527\u003c/td>\u003ctd class=\"num\">2,524\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Engine tests\u003c/td>\u003ctd class=\"num\">47\u003c/td>\u003ctd class=\"num\">0\u003c/td>\u003ctd class=\"num\">47\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Browser tests\u003c/td>\u003ctd class=\"num\">94\u003c/td>\u003ctd class=\"num\">+59\u003c/td>\u003ctd class=\"num\">153\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Test runs (failed)\u003c/td>\u003ctd class=\"num\">58 (4)\u003c/td>\u003ctd class=\"num\">11 (1)\u003c/td>\u003ctd class=\"num\">69 (5)\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Claude, hours (estimate)\u003c/td>\u003ctd class=\"num\">14.8\u003c/td>\u003ctd class=\"num\">13.3\u003c/td>\u003ctd class=\"num\">28.1\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Me, hours (estimate)\u003c/td>\u003ctd class=\"num\">4.5\u003c/td>\u003ctd class=\"num\">1.6\u003c/td>\u003ctd class=\"num\">6.1\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>My messages\u003c/td>\u003ctd class=\"num\">69\u003c/td>\u003ctd class=\"num\">18\u003c/td>\u003ctd class=\"num\">87\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Tool calls\u003c/td>\u003ctd class=\"num\">1,671\u003c/td>\u003ctd class=\"num\">917\u003c/td>\u003ctd class=\"num\">2,588\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Tokens\u003c/td>\u003ctd class=\"num\">292 M\u003c/td>\u003ctd class=\"num\">131 M\u003c/td>\u003ctd class=\"num\">423 M\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>At API prices (estimate)\u003c/td>\u003ctd class=\"num\">$112\u003c/td>\u003ctd class=\"num\">$74\u003c/td>\u003ctd class=\"num\">$186\u003c/td>\u003c/tr>\n\u003c/tbody>\n\u003c/table>\u003c/div>\n\u003cp>The first commit was on Sunday 20 December, 15:37. The first week is counted up to Saturday 26 December, 10:00 (UTC+7), and the days after up to Thursday 31 December, 09:22, as in the main story. Hours are added session by session. After 26 December most of my wishes for it went through the main chat, which passed them on; the main story counts those messages, this table doesn't.\u003c/p>\n\u003ch2>What I'd take from it\u003c/h2>\n\u003cp>Asking for robots that aren't stupid was easy. What made it real was a test that fails if they are. In the five days after, the table came alive: real chips, dealt cards and players who come and go.\u003c/p>\n\u003cp>\u003cem>Back to \u003ca href=\"../arcade-week/#game-velvet\">the seven games\u003c/a>.\u003c/em>\u003c/p>","versions":{}}</script>
 </body>
 </html>

@@ -5,7 +5,7 @@
 [game lilac-tour]
 name | Lilac Lantern
 kind | Escape game
-about | Now 1.0.18. An escape game played by lantern light, with rooms, puzzle boxes that turn in 3D, and dark rooms: five levels of each so far.
+about | 1.0.18 when counted, 31 December. An escape game played by lantern light, with rooms, puzzle boxes that turn in 3D, and dark rooms: five levels of each so far.
 code | https://github.com/Evirtual/lilac-lantern
 url | https://lilaclantern.edgarasneverdauskas.com/
 color | #9b7bff
