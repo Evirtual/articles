@@ -6,11 +6,11 @@
 name | Jade Lattice
 kind | Sudoku
 about | 1.0.11 when counted, 31 December. Sudoku with one solution per puzzle, graded by the techniques a solver needs.
-pictures | Pictures of 1.0.10, taken 31 December.
+pictures | Pictures of 1.0.13, taken 31 December.
 code | https://github.com/Evirtual/jade-lattice
 url | https://jadelattice.edgarasneverdauskas.com/
 color | #2fa36e
-screen | jade-t1.jpg | The game opens on a garden window. Pick a level, then play.
+screen | jade-t1.jpg | The level screen is the game screen: pick a level under the board, then Play.
 screen | jade-t2.jpg | A hint fills in one cell, and every hint is counted.
 screen | jade-t3.jpg | Pencil notes for the digits you are unsure of.
 screen | jade-t4.jpg | The Menu: your puzzle, help while you play and your record.
@@ -31,6 +31,8 @@ screen | jade-t6.jpg | Stats for each level, kept on this device.
 - **Monday** The Menu's title stays level with its X at every phone text size.
 - **Wednesday night** 1.0.9: it opens on a level screen with a round window onto a garden. The garden stays behind the board while you play, faded so the numbers stay clear.
 - **Thursday morning** Opening a puzzle no longer stops for a moment: the board is made ready in small steps. A hint's message is a small pill again. 1.0.11 came after a second look.
+- **Thursday afternoon** 1.0.12: the level screen is the game screen. The board stays, and only the bottom changes, from level, arrows and Play to the tools and keys. Colours follow the level, and Expert's own numbers are a deeper turquoise.
+- **Later that afternoon** 1.0.13: the houses in the garden have tiled roofs, in another colour for each level.
 
 ## By the numbers
 

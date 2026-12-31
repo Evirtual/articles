@@ -11,7 +11,7 @@ From Saturday 26 December, 10:00, to Thursday 31 December, 09:22, the seven game
 Each commit gets one kind, read from its title, so this is an estimate. Of 356 commits to the games, the kit and the arcade page:
 
 - **Looks: 134.** Things stand, hang or lie on something. Chips, cards and foil move as real ones would.
-- **Android test versions: 77.** The games are now 1.0.9 to 1.0.21, still test downloads in no store.
+- **Android test versions: 77.** The games are now 1.0.10 to 1.0.21, still test downloads in no store.
 - **Faults: 49.** Mostly text that didn't fit at large phone text, and labels out of place.
 - **New levels, places and rules: 39.** Nearly all of them Pebble Tide's.
 - **Speed: 27.** Less drawing while a game waits, and quicker opening.
@@ -36,7 +36,7 @@ screen | chime-3.jpg | The rules show what every symbol pays.
 name | Nightcap
 kind | Blackjack
 about | 1.0.9 when counted, 31 December. The table has depth, cards and chips travel, amounts show when their chips land, and four hands fit in older browsers too.
-pictures | Pictures of 1.0.9, taken 31 December.
+pictures | Pictures of 1.0.10, taken 31 December.
 story | ../arcade-nightcap/
 code | https://github.com/Evirtual/nightcap
 url | https://nightcap.edgarasneverdauskas.com/
@@ -75,12 +75,12 @@ screen | lucky-3.jpg | Every ticket lists its exact prizes and odds.
 name | Jade Lattice
 kind | Sudoku
 about | 1.0.11 when counted, 31 December. Opening a puzzle no longer stops for a moment: the board and the garden are drawn ahead, unseen.
-pictures | Pictures of 1.0.10, taken 31 December.
+pictures | Pictures of 1.0.13, taken 31 December.
 story | ../arcade-jade-lattice/
 code | https://github.com/Evirtual/jade-lattice
 url | https://jadelattice.edgarasneverdauskas.com/
 color | #2fa36e
-screen | jade-1.jpg | Pick a level. Every puzzle is new.
+screen | jade-1.jpg | Pick a level right under the board. Every puzzle is new.
 screen | jade-2.jpg | A hint fills in one cell.
 screen | jade-3.jpg | The Menu shows your puzzle and the way back to the levels.
 
@@ -88,7 +88,7 @@ screen | jade-3.jpg | The Menu shows your puzzle and the way back to the levels.
 name | Lilac Lantern
 kind | Escape game
 about | 1.0.18 when counted, 31 December. Level 5 of each kind, puzzle boxes that turn in 3D, tools that do their real work, and everything rests, hangs or stands on something.
-pictures | Pictures of 1.0.18, taken 31 December.
+pictures | Pictures of 1.0.19, taken 31 December.
 story | ../arcade-lilac-lantern/
 code | https://github.com/Evirtual/lilac-lantern
 url | https://lilaclantern.edgarasneverdauskas.com/

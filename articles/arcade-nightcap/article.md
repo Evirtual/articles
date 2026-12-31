@@ -1,19 +1,19 @@
 # Nightcap: blackjack, a moon and a robot dealer
 
-*The second game of the week, started from a one-line message on Sunday afternoon. Plain blackjack, then one extra idea, then a dealer with a face that I spent twenty minutes placing. In the five days after, its table got depth: a card shoe, a tray and chips that travel.*
+*The second game of the week, started from a one-line message on Sunday afternoon. Plain blackjack, then one extra idea, then a dealer with a face that I spent twenty minutes placing. In the five days after, its table got depth: cards come off a pack, go to a pile, and chips travel.*
 
 [game nightcap-tour]
 name | Nightcap
 kind | Blackjack
 about | 1.0.9 when counted, 31 December. Blackjack with a robot dealer whose face changes with the result, and a moon meter that pays for five winning rounds in a row.
-pictures | Pictures of 1.0.9, taken 31 December.
+pictures | Pictures of 1.0.10, taken 31 December.
 code | https://github.com/Evirtual/nightcap
 url | https://nightcap.edgarasneverdauskas.com/
 color | #3f7be0
 screen | nightcap-t1.jpg | A robot dealer, and chips to place a bet.
 screen | nightcap-t2.jpg | Tap chips to build the bet, then Deal.
 screen | nightcap-t3.jpg | Hit, Stand, Double or Split.
-screen | nightcap-t4.jpg | Hit takes one more card, here to 15.
+screen | nightcap-t4.jpg | Hit takes one more card, here to 19.
 screen | nightcap-t6.jpg | Change the table, here to emerald.
 
 ## How it came together
@@ -30,6 +30,7 @@ screen | nightcap-t6.jpg | Change the table, here to emerald.
 - **Monday** Text stays in the middle of its label at any phone text size.
 - **Wednesday night** The table has depth: a card shoe and a discard tray, and cards and chips that travel to the bet.
 - **Thursday morning** 1.0.8 and 1.0.9: amounts show when their chips land, four hands fit in older browsers, lost insurance goes to the dealer at once, and one press is one move.
+- **Thursday evening** 1.0.10: a rounder table and slightly smaller cards. Beside the dealer, a neat pack and a loose pile lie on printed places, in place of the shoe and the tray.
 
 ## By the numbers
 

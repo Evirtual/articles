@@ -6,7 +6,7 @@
 name | Lilac Lantern
 kind | Escape game
 about | 1.0.18 when counted, 31 December. An escape game played by lantern light, with rooms, puzzle boxes that turn in 3D, and dark rooms: five levels of each so far.
-pictures | Pictures of 1.0.18, taken 31 December.
+pictures | Pictures of 1.0.19, taken 31 December.
 code | https://github.com/Evirtual/lilac-lantern
 url | https://lilaclantern.edgarasneverdauskas.com/
 color | #9b7bff
@@ -33,6 +33,7 @@ screen | lilac-t6.jpg | What you have escaped, kind by kind.
 - **Tuesday** Lids on brass strap hinges. Back goes one step at a time, and the dark rooms are softer.
 - **Wednesday** Everything rests, hangs or stands on something: fire irons on hooks, coats with sleeves, the CLOSED card on a nail. Every joined thing shows its joint. Opening a close-up no longer stops for a moment, and a box turns as quickly as it did before.
 - **Thursday morning** 1.0.18: the level list and the home heading fit large phone text.
+- **Thursday afternoon** 1.0.19: the star key is one piece with its star, each box's key keeps its own gold from the shelf to the lock, and the shelf's glass lies over the plate.
 
 ## By the numbers
 
