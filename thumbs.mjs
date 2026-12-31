@@ -17,7 +17,8 @@ export const THUMB_W = 600;
 export const THUMB_H = 300;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-const findBrowser = () => [
+// NO_THUMBS=1 starts no browser: a cover without a thumbnail then loads its full cover on the list
+const findBrowser = () => process.env.NO_THUMBS ? undefined : [
   process.env.BROWSER,
   'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
   'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',

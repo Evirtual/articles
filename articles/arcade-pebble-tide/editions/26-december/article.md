@@ -5,7 +5,7 @@
 [game pebble-tour]
 name | Pebble Tide
 kind | Match-three
-about | A match-three puzzle in a tide pool, with bosses and a gate to space.
+about | A match-three puzzle in a tide pool, with guardians and a gate to space.
 code | https://github.com/Evirtual/pebble-tide
 url | https://pebbletide.edgarasneverdauskas.com/
 color | #f0875a
@@ -20,7 +20,7 @@ screen | pebble-t6.jpg | Your progress so far.
 ## How it came together
 
 - **Thursday 08:18** A match-three with familiar rules in our own style. Fifty-four minutes later there were twenty levels in a tide pool.
-- **Thursday 10:02** "ok make it live, I want my girlfriend to test it." Within the hour it had bosses and, my idea, a gate to space behind the last one.
+- **Thursday 10:02** "ok make it live, I want my girlfriend to test it." Within the hour it had guardians and, my idea, a gate to space behind the last one.
 - **Thursday evening** It lagged on my Pixel 6 when animations played. That started the speed work on every game.
 - **Friday** Space creatures tried and taken back within half an hour. And one speed fix made things worse on slow graphics, so it was undone 33 minutes later.
 
