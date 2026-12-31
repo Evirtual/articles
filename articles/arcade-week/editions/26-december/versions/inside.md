@@ -39,7 +39,7 @@ Chats launched helpers 63 times. Forty-three of those left a record of their job
 | When | Helpers | What they did |
 | --- | ---: | --- |
 | Saturday or Sunday | 1 | Researched free sound packs for the slot |
-| Thursday, 19:29 | 6 | A speed pass on each of six games, all started together |
+| Thursday, 19:29 | 6 | A speed pass on each of six games, all started together |
 | Thursday, 21:21 | 12 | Seven audits, one per game, and five jobs on the escape game: tap tests, captions, and a redesign of each kind of level |
 | Christmas night | 24 | Review passes over the escape game's rooms, puzzle boxes and dark levels |
 

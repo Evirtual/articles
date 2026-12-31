@@ -59,7 +59,7 @@ It only reads. It can't change a game, and it only answers on my own laptop.
 
 On a phone it's the same dashboard in one column: the games as a row of icons, then the game, then the tasks.
 
-![On a phone](dash-phone.png)
+![On a phone](dash-phones.png)
 
 ## How it looks
 

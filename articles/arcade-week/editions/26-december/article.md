@@ -120,7 +120,7 @@ note | Pick a measure. Hours and cost are estimates from the session logs; the t
 | Pebble Tide | 18.5 | 7.5 | 73 | 1,294 | 201 M | $87 |
 | Nightcap | 11.6 | 1.5 | 20 | 986 | 133 M | $66 |
 | Jade Lattice | 7.3 | 1.2 | 12 | 528 | 82 M | $41 |
-| Shared: several games, and arcade-kit | 32.4 | 10.4 | 88 | 2,236 | 403 M | $147 |
+| Shared: several games, and arcade-⁠kit | 32.4 | 10.4 | 88 | 2,236 | 403 M | $147 |
 | The arcade page | 17.5 | 2.4 | 38 | 1,279 | 198 M | $81 |
 | **Total** | **169.5** | **40.7** | **487** | **16,638** | **2,775 M** | **$1,070** |
 
