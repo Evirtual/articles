@@ -1,16 +1,16 @@
 # Lucky Foil: scratch tickets with the odds printed
 
-*Six scratch tickets, each with its exact prize table in the Menu. It started as a side request in the poker session, was live fifteen minutes later, and spent the rest of the week learning to fit its own numbers. In the five days after, its tickets went onto a rack and learned to be scratched.*
+*Six scratch tickets, each with its exact prize table in the Menu. It started as a side request in the poker session, was live fifteen minutes later, and spent the rest of the week learning to fit its own numbers. In the five days after, its foil learned to come off where you rub.*
 
 [game lucky-tour]
 name | Lucky Foil
 kind | Scratch tickets
 about | 1.0.11 when counted, 31 December. Six scratch tickets, each with an exact prize table you can read.
-pictures | Pictures of 1.0.11, taken 31 December.
+pictures | Pictures of 1.0.12, taken 31 December.
 code | https://github.com/Evirtual/lucky-foil
 url | https://luckyfoil.edgarasneverdauskas.com/
 color | #25b3a2
-screen | lucky-t1.jpg | Six tickets on a rack, from 1.00 to 20.00.
+screen | lucky-t1.jpg | A grid of six tickets, from 1.00 to 20.00.
 screen | lucky-t2.jpg | Tap one to buy it and open it full size.
 screen | lucky-t3.jpg | Scratch with a finger, or reveal it all.
 screen | lucky-t4.jpg | Every ticket lists its exact prizes and odds.
@@ -31,6 +31,7 @@ screen | lucky-t6.jpg | The rules: the result is set when you buy.
 - **Monday** Big phone text no longer runs off a ticket.
 - **Wednesday night** 1.0.10: real scratching, the six tickets on a rack as in a shop, and wins told in order.
 - **Thursday morning** 1.0.11 after a second look: small faults in words, messages, keys and sound.
+- **Thursday afternoon** 1.0.12: the shelves are gone again, and the tickets float in a grid.
 
 ## By the numbers
 
@@ -53,6 +54,6 @@ The first commit was on Sunday 20 December, 19:21. The first week is counted up 
 
 ## What I'd take from it
 
-A game that prints its numbers has to fit its biggest one in the smallest spot on the narrowest phone, and the tests found that twice before I could. In the five days after, it got real scratching and a rack.
+A game that prints its numbers has to fit its biggest one in the smallest spot on the narrowest phone, and the tests found that twice before I could. In the five days after, it got real scratching.
 
 *Back to [the seven games](../arcade-week/#game-lucky).*

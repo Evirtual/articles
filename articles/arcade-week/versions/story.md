@@ -61,13 +61,13 @@ screen | velvet-3.jpg | Play robots, each with its own face.
 [game lucky]
 name | Lucky Foil
 kind | Scratch tickets
-about | 1.0.11 when counted, 31 December. Tickets stand on a rack, the shop rests between glints, and big phone text no longer runs off a ticket.
-pictures | Pictures of 1.0.11, taken 31 December.
+about | 1.0.11 when counted, 31 December. The foil comes off where you rub, the shop rests between glints, and big phone text no longer runs off a ticket.
+pictures | Pictures of 1.0.12, taken 31 December.
 story | ../arcade-lucky-foil/
 code | https://github.com/Evirtual/lucky-foil
 url | https://luckyfoil.edgarasneverdauskas.com/
 color | #25b3a2
-screen | lucky-1.jpg | Six tickets on a rack, each with its own prizes.
+screen | lucky-1.jpg | A grid of six tickets, each with its own prizes.
 screen | lucky-2.jpg | Scratch the foil, or reveal it all.
 screen | lucky-3.jpg | Every ticket lists its exact prizes and odds.
 
