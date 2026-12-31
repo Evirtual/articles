@@ -36,6 +36,8 @@ const ANALYTICS = 'https://articles.goatcounter.com/count';
 // --- the articles (newest first, the order of the home page) ----------------------------------
 // medium / linkedin: the story's other copies. project: the thing the story is about.
 // what each game is, in one plain line for search engines (the page's own subtitle stays as written)
+// "31 December" -> 31 Dec<span class="rest">ember</span>: narrow phones hide the rest (May has none)
+const shortMonth = (label) => esc(label).replace(/([A-Z][a-z]{2})([a-z]+)$/, '$1<span class="rest">$2</span>');
 const GAME_LINES = {
   'lilac-lantern': 'Lilac Lantern is a free escape game you play in the browser. How it was built with Claude Code in a week, three times over, and what changed in the five days after.',
   'chime-rush-40': 'Chime Rush 40 is a free slot game you play in the browser. How it was built with Claude Code, and what changed in the five days after.',
@@ -1412,7 +1414,7 @@ function editionsMerge(a, html, out) {
     return `  <section class="edition" id="edition-${e.id}" data-edition="${e.id}" aria-label="The ${esc(e.label)} version">\n${story}\n  </section>`;
   });
   // newest first, as in the page's code; one more date is one more part of the switch
-  const choice = `<nav class="dates" aria-labelledby="dates-tag"><p class="sr" id="dates-tag">Version</p><ol>${eds.map((e) => `<li><a href="#edition-${e.id}" data-edition-link="${e.id}"${e.current ? ' aria-current="true"' : ''}><b>${esc(e.label)}</b><small data-word="${attr(e.sub)}">${esc(e.sub)}</small></a></li>`).join('')}</ol></nav>`;
+  const choice = `<nav class="dates" aria-labelledby="dates-tag"><p class="sr" id="dates-tag">Version</p><ol>${eds.map((e) => `<li><a href="#edition-${e.id}" data-edition-link="${e.id}"${e.current ? ' aria-current="true"' : ''} aria-label="${attr(e.label + ', ' + e.sub)}"><b>${shortMonth(e.label)}</b><small data-word="${attr(e.sub)}">${esc(e.sub)}</small></a></li>`).join('')}</ol></nav>`;
   // the newest edition ends where the story's closing links begin, or with the story
   const end = html.lastIndexOf('</article>');
   const lastAlso = html.lastIndexOf('<nav class="also"', end);
