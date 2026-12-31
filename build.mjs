@@ -863,6 +863,20 @@ ${[{ u: `${SITE_URL}/` }, ...listed.map((a) => ({ u: pageUrl(a.slug), mod: a.upd
 </urlset>
 `);
 fs.writeFileSync(path.join(DOCS, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+for (const f of [path.join(DOCS, 'index.html'), ...fs.readdirSync(DOCS, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => path.join(DOCS, d.name, 'index.html'))]) {
+  if (!fs.existsSync(f)) continue;
+  const h = fs.readFileSync(f, 'utf8'); const k = keepLastPair(h).replace(/(<header class="index-head">[\s\S]*?<p class="kicker">[^<]*)<span class="nw">([^<]*)<\/span>/, '$1$2'); if (k !== h) fs.writeFileSync(f, k);
+}
+
+// No word alone on the last line of a paragraph or list item: the last two words are held together
+// (also across a hyphen, which text-wrap: pretty does not prevent). Web addresses and long pairs are left free.
+// Text in scripts, pre and textarea is not touched; running it twice changes nothing.
+// (The list header's kicker lays out as inline-flex, so the pass takes its span back out there.)
+function keepLastPair(html) {
+  return html.split(/(<script[\s\S]*?<\/script>|<pre[\s\S]*?<\/pre>|<textarea[\s\S]*?<\/textarea>)/).map((part, i) => i % 2 ? part
+    : part.replace(/(\s)([^\s<>]+) ([^\s<>]+)((?:<\/(?:em|strong|b|i|a)>)*<\/(?:p|li)>)/g, (m, sp, a, b, end) => (a + b).length > 28 || /[/@]|\.com|https?:/.test(a + b) ? m : `${sp}<span class="nw">${a} ${b}</span>${end}`)).join('');
+}
+
 
 // --- templates --------------------------------------------------------------------------------
 function head({ pageKey, slug = pageKey, title, description, image, imageAlt, imageW, imageH, url, canonical = url, type, fontsLink, base, counted = false, noindex = false, ld = null }) {
@@ -1072,7 +1086,7 @@ function gameCard(b, a, mode) {
   const host = new URL(f.url).host;
   if (mode === 'copy') return `<p><strong>${esc(f.name)}</strong>, ${esc(f.kind ?? '')}: <a href="${attr(f.url)}">${esc(host)}</a></p>`;
   const shots = screens.map(([file, cap], k) => `<li><img src="screens/${attr(file)}" alt="${attr(f.name)}, screen ${k + 1} of ${screens.length}: ${attr(cap)}" width="750" height="1624" loading="lazy" decoding="async"></li>`).join('');
-  const steps = screens.map(([, cap], k) => `<li><button type="button" data-step="${k}"${k === 0 ? ' aria-current="step"' : ''}><span class="n">${k + 1}</span>${esc(cap)}</button></li>`).join('');
+  const steps = screens.map(([, cap], k) => `<li><button type="button" data-step="${k}"${k === 0 ? ' aria-current="step"' : ''}><span class="n">${k + 1}</span><span>${esc(cap).replace(/ (\S{1,14})$/, '&nbsp;$1')}</span></button></li>`).join('');
   return `<section class="game" id="game-${id}" style="--c:${attr(f.color ?? 'var(--accent)')}" aria-label="${attr(f.name)}">
   <div class="game-phone">
     <ul class="game-shots" tabindex="0" aria-label="${attr(f.name)} screens, swipe or use the steps">${shots}</ul>
@@ -1084,8 +1098,8 @@ function gameCard(b, a, mode) {
     ${f.about ? `<p class="game-about">${inline(f.about, a, mode)}</p>` : ''}
     ${f.pictures ? `<p class="game-when">${esc(f.pictures)}</p>` : ''}
     <ol class="game-steps">${steps}</ol>
-    <a class="game-play" href="${attr(f.url)}" rel="noopener">Play ${esc(f.name)}<span aria-hidden="true"> ↗</span></a>
-    <p class="game-links">${f.story ? `<a href="${attr(f.story)}">Read its story</a>` : ''}${f.code ? `<a href="${attr(f.code)}">Code on GitHub ↗</a>` : ''}</p>
+    <a class="game-play" href="${attr(f.url)}" rel="noopener">Play ${esc(f.name)}<span aria-hidden="true">&nbsp;↗</span></a>
+    <p class="game-links">${f.story ? `<a href="${attr(f.story)}">Read its story</a>` : ''}${f.code ? `<a href="${attr(f.code)}">Code on GitHub&nbsp;↗</a>` : ''}</p>
   </div>
 </section>`;
 }
@@ -1106,7 +1120,7 @@ function figure(i, { hero = false } = {}) {
 }
 
 function hostOf(url) { return new URL(url).host; }
-function ext(url, text) { return `<a href="${attr(url)}" rel="noopener">${text}<span aria-hidden="true"> ↗</span></a>`; }
+function ext(url, text) { return `<a href="${attr(url)}" rel="noopener">${text}<span aria-hidden="true">&nbsp;↗</span></a>`; }
 
 // "Also on": the story's Medium and LinkedIn copies, and the project it is about.
 function alsoTop(a) {
