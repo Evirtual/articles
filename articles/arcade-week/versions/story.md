@@ -23,6 +23,7 @@ Each commit gets one kind, read from its title, so this is an estimate. Of 356 c
 name | Chime Rush 40
 kind | Slot · 40 lines
 about | 1.0.11 when counted, 31 December. A new round of reels, Bell Rush, wins and the card guess; win lines are drawn from left to right, the Rules give the longer simulation's return, about 96%, and the Menu's amounts fit at large phone text.
+pictures | Pictures of 1.0.12, taken 31 December.
 story | ../arcade-chime-rush-40/
 code | https://github.com/Evirtual/chime-rush-40
 url | https://chimerush40.edgarasneverdauskas.com/
@@ -35,6 +36,7 @@ screen | chime-3.jpg | The rules show what every symbol pays.
 name | Nightcap
 kind | Blackjack
 about | 1.0.9 when counted, 31 December. The table has depth, cards and chips travel, amounts show when their chips land, and four hands fit in older browsers too.
+pictures | Pictures of 1.0.9, taken 31 December.
 story | ../arcade-nightcap/
 code | https://github.com/Evirtual/nightcap
 url | https://nightcap.edgarasneverdauskas.com/
@@ -47,6 +49,7 @@ screen | nightcap-3.jpg | The Menu shows your hand and this visit's results.
 name | Velvet River
 kind | Poker
 about | 1.0.12 when counted, 31 December. Real chips, cards from the dealer, players who come and go, every bet beside its own player, and the pots never run over a seat.
+pictures | Pictures of 1.0.12, taken 31 December.
 story | ../arcade-velvet-river/
 code | https://github.com/Evirtual/velvet-river
 url | https://velvetriver.edgarasneverdauskas.com/
@@ -59,6 +62,7 @@ screen | velvet-3.jpg | Play robots, each with its own face.
 name | Lucky Foil
 kind | Scratch tickets
 about | 1.0.11 when counted, 31 December. Tickets stand on a rack, the shop rests between glints, and big phone text no longer runs off a ticket.
+pictures | Pictures of 1.0.11, taken 31 December.
 story | ../arcade-lucky-foil/
 code | https://github.com/Evirtual/lucky-foil
 url | https://luckyfoil.edgarasneverdauskas.com/
@@ -71,6 +75,7 @@ screen | lucky-3.jpg | Every ticket lists its exact prizes and odds.
 name | Jade Lattice
 kind | Sudoku
 about | 1.0.11 when counted, 31 December. Opening a puzzle no longer stops for a moment: the board and the garden are drawn ahead, unseen.
+pictures | Pictures of 1.0.10, taken 31 December.
 story | ../arcade-jade-lattice/
 code | https://github.com/Evirtual/jade-lattice
 url | https://jadelattice.edgarasneverdauskas.com/
@@ -83,6 +88,7 @@ screen | jade-3.jpg | The Menu shows your puzzle and the way back to the levels.
 name | Lilac Lantern
 kind | Escape game
 about | 1.0.18 when counted, 31 December. Level 5 of each kind, puzzle boxes that turn in 3D, tools that do their real work, and everything rests, hangs or stands on something.
+pictures | Pictures of 1.0.18, taken 31 December.
 story | ../arcade-lilac-lantern/
 code | https://github.com/Evirtual/lilac-lantern
 url | https://lilaclantern.edgarasneverdauskas.com/
@@ -95,6 +101,7 @@ screen | lilac-3.jpg | The Menu shows what you have escaped and what's next.
 name | Pebble Tide
 kind | Match-three
 about | 1.0.21 when counted, 31 December. It grew from the sea into space: 56 stops in eight places, a guardian at the end of each, and 16 special levels played out beside the board.
+pictures | Pictures of 1.0.21, taken 31 December.
 story | ../arcade-pebble-tide/
 code | https://github.com/Evirtual/pebble-tide
 url | https://pebbletide.edgarasneverdauskas.com/

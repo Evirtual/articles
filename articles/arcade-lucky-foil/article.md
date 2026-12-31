@@ -6,6 +6,7 @@
 name | Lucky Foil
 kind | Scratch tickets
 about | 1.0.11 when counted, 31 December. Six scratch tickets, each with an exact prize table you can read.
+pictures | Pictures of 1.0.11, taken 31 December.
 code | https://github.com/Evirtual/lucky-foil
 url | https://luckyfoil.edgarasneverdauskas.com/
 color | #25b3a2

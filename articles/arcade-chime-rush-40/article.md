@@ -6,6 +6,7 @@
 name | Chime Rush 40
 kind | Slot · 40 lines
 about | 1.0.11 when counted, 31 December. A bell slot with 40 lines and a hold-and-respin bonus with four jackpots.
+pictures | Pictures of 1.0.12, taken 31 December.
 code | https://github.com/Evirtual/chime-rush-40
 url | https://chimerush40.edgarasneverdauskas.com/
 color | #e0a526

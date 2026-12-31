@@ -1082,6 +1082,7 @@ function gameCard(b, a, mode) {
     <p class="game-kind">${esc(f.kind ?? '')}</p>
     <h3 class="game-name">${esc(f.name)}</h3>
     ${f.about ? `<p class="game-about">${inline(f.about, a, mode)}</p>` : ''}
+    ${f.pictures ? `<p class="game-when">${esc(f.pictures)}</p>` : ''}
     <ol class="game-steps">${steps}</ol>
     <a class="game-play" href="${attr(f.url)}" rel="noopener">Play ${esc(f.name)}<span aria-hidden="true"> ↗</span></a>
     <p class="game-links">${f.story ? `<a href="${attr(f.story)}">Read its story</a>` : ''}${f.code ? `<a href="${attr(f.code)}">Code on GitHub ↗</a>` : ''}</p>

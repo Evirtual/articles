@@ -6,6 +6,7 @@
 name | Pebble Tide
 kind | Match-three
 about | 1.0.21 when counted, 31 December. A match-three puzzle from a tide pool to space: 56 stops in eight places, a guardian at the end of each, and 16 special levels played out beside the board.
+pictures | Pictures of 1.0.21, taken 31 December; Castle Walls and Turtle Trail from 1.0.20 the same morning.
 code | https://github.com/Evirtual/pebble-tide
 url | https://pebbletide.edgarasneverdauskas.com/
 color | #f0875a

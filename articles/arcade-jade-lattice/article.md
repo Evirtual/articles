@@ -6,6 +6,7 @@
 name | Jade Lattice
 kind | Sudoku
 about | 1.0.11 when counted, 31 December. Sudoku with one solution per puzzle, graded by the techniques a solver needs.
+pictures | Pictures of 1.0.10, taken 31 December.
 code | https://github.com/Evirtual/jade-lattice
 url | https://jadelattice.edgarasneverdauskas.com/
 color | #2fa36e

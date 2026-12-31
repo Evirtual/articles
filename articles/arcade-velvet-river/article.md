@@ -6,6 +6,7 @@
 name | Velvet River
 kind | Poker
 about | 1.0.12 when counted, 31 December. No-Limit Hold'em against computer players with styles, skill levels and moods, up to a 10,000-player tournament.
+pictures | Pictures of 1.0.12, taken 31 December.
 code | https://github.com/Evirtual/velvet-river
 url | https://velvetriver.edgarasneverdauskas.com/
 color | #c0396b

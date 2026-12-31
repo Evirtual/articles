@@ -6,13 +6,14 @@
 name | Nightcap
 kind | Blackjack
 about | 1.0.9 when counted, 31 December. Blackjack with a robot dealer whose face changes with the result, and a moon meter that pays for five winning rounds in a row.
+pictures | Pictures of 1.0.9, taken 31 December.
 code | https://github.com/Evirtual/nightcap
 url | https://nightcap.edgarasneverdauskas.com/
 color | #3f7be0
 screen | nightcap-t1.jpg | A robot dealer, and chips to place a bet.
 screen | nightcap-t2.jpg | Tap chips to build the bet, then Deal.
 screen | nightcap-t3.jpg | Hit, Stand, Double or Split.
-screen | nightcap-t4.jpg | Hit once too often and the hand busts.
+screen | nightcap-t4.jpg | Hit takes one more card, here to 15.
 screen | nightcap-t6.jpg | Change the table, here to emerald.
 
 ## How it came together
