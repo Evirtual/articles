@@ -43,6 +43,30 @@ it again when the cover changes. With no browser, the cards use the full covers 
 leaves it out of the home page, the sitemap and the other stories' lists, and doesn't count its
 visits. Delete the line to publish it.
 
+**Game cards.** A `[game <id>]` block in `article.md` becomes a card with the game on a phone:
+
+```
+[game chime-tour]
+name | Chime Rush 40
+kind | Slot · 40 lines
+about | A bell slot with 40 lines.
+pictures | Pictures of 1.0.12, taken 31 December.
+code | https://github.com/Evirtual/chime-rush-40
+url | https://chimerush40.edgarasneverdauskas.com/
+color | #e0a526
+screen | chime-1.jpg | Set your bet and press Start.
+```
+
+The id, `name`, `url` and at least one `screen` are required, and each `screen` file must be in the
+story's `screens/` folder, or the build stops. `pictures` is optional. It shows under the card text and
+says which version the pictures show, because the game may have moved on since. Change it whenever you
+change the pictures. Copying a story keeps only the game's name, kind and link.
+
+**Line endings.** No word should stand alone on the last line of a paragraph:
+
+- The build keeps the last two words of each paragraph and list item together (`<span class="nw">`), on the home page and on each story's `docs/<slug>/index.html`. It leaves out web addresses, pairs longer than 28 characters and the home page header's small top line.
+- `src/site.css` does the rest: `text-wrap: pretty` for running text, `text-wrap: balance` for headings and kickers. A browser without these wraps lines the usual way.
+
 To rebuild the hub and synchronize the matching single-article page into every project's public
 assets, run:
 
