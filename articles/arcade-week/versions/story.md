@@ -1,27 +1,28 @@
 # Seven games in a week, built with Claude Code
 
-*A slot, blackjack, poker, scratch tickets, Sudoku, an escape game and a match-three puzzle. Claude Code built them; I directed and played. This is how the week went, and the work behind it that I never saw.*
+*The week ended on 26 December with seven games live. I kept playing them on my phone, and Claude kept fixing what I noticed. This is what changed until 31 December.*
 
-From 19 to 26 December, Claude Code built seven browser games while I played them on my phone and said what felt off. The ideas are ordinary, the kind people have made for decades. What surprised me was everything in between: how fast one sentence became a game I could play, how much was checked before I ever saw it, and how much carried on while I slept.
-
-This tab is the short version. The other tabs go into the detail, and each game below has a tour you can click through and its own full story.
+From Saturday 26 December, 10:00, to Thursday 31 December, 09:22, the seven games got more polish than size. The biggest share of the work went to how things look and move. The numbers for these days, beside the first week's, are in [the Numbers tab](#numbers).
 
 ![The seven games](games-1400.png)
 
-## The week in five moments
+## What the five days were
 
-1. **One screenshot.** On Saturday evening I sent a screenshot of a slot machine and asked for a game that plays the same way. Twenty-two minutes later it worked. From then on Claude built, and I played and said what felt off.
-2. **"Do we have tests?"** I asked on Sunday, after finding a bug by playing. From that evening no game could go live unless its tests passed, and by the end of the week they had stopped thirteen real problems. They're counted in [the numbers](#numbers).
-3. **Starting over.** The escape game was built, reworked, and on Wednesday started over from nothing. It cost about a third of the week. Its card below links to the whole story.
-4. **Two kinds of players.** My girlfriend enjoyed every game and never noticed a lag. I noticed every one. What that means for the person directing is in [its own essay](#directing).
-5. **The work I never saw.** Most of the building happened where I couldn't see it, some of it overnight. [The Inside tab](#inside) shows how it worked.
+Each commit gets one kind, read from its title, so this is an estimate. Of 356 commits to the games, the kit and the arcade page:
 
-## The seven games, one by one
+- **Looks: 134.** Things stand, hang or lie on something. Chips, cards and foil move as real ones would.
+- **Android test versions: 77.** The games are now 1.0.9 to 1.0.21, still test downloads in no store.
+- **Faults: 49.** Mostly text that didn't fit at large phone text, and labels out of place.
+- **New levels, places and rules: 39.** Nearly all of them Pebble Tide's.
+- **Speed: 27.** Less drawing while a game waits, and quicker opening.
+- **Tests: 20,** and **10** I couldn't sort.
+
+## The seven games now
 
 [game chime]
 name | Chime Rush 40
 kind | Slot · 40 lines
-about | A bell slot with 40 lines and a hold-and-respin bonus with four jackpots.
+about | Now 1.0.11. A new round of reels, Bell Rush, wins and the card guess; win lines are drawn from left to right, the Rules give the longer simulation's return, about 96%, and the Menu's amounts fit at large phone text.
 story | ../arcade-chime-rush-40/
 code | https://github.com/Evirtual/chime-rush-40
 url | https://chimerush40.edgarasneverdauskas.com/
@@ -33,7 +34,7 @@ screen | chime-3.jpg | The rules show what every symbol pays.
 [game nightcap]
 name | Nightcap
 kind | Blackjack
-about | Blackjack with a robot dealer whose face changes with the result, and a moon meter that pays for five winning rounds in a row.
+about | Now 1.0.9. The table has depth, cards and chips travel, amounts show when their chips land, and four hands fit in older browsers too.
 story | ../arcade-nightcap/
 code | https://github.com/Evirtual/nightcap
 url | https://nightcap.edgarasneverdauskas.com/
@@ -45,7 +46,7 @@ screen | nightcap-3.jpg | The Menu shows your hand and this visit's results.
 [game velvet]
 name | Velvet River
 kind | Poker
-about | No-Limit Hold'em against computer players with styles, skill levels and moods, up to a 10,000-player tournament.
+about | Now 1.0.12. Real chips, cards from the dealer, players who come and go, every bet beside its own player, and the pots never run over a seat.
 story | ../arcade-velvet-river/
 code | https://github.com/Evirtual/velvet-river
 url | https://velvetriver.edgarasneverdauskas.com/
@@ -57,7 +58,7 @@ screen | velvet-3.jpg | Play robots, each with its own face.
 [game lucky]
 name | Lucky Foil
 kind | Scratch tickets
-about | Six scratch tickets, each with an exact prize table you can read.
+about | Now 1.0.11. Tickets stand on a rack, the shop rests between glints, and big phone text no longer runs off a ticket.
 story | ../arcade-lucky-foil/
 code | https://github.com/Evirtual/lucky-foil
 url | https://luckyfoil.edgarasneverdauskas.com/
@@ -69,7 +70,7 @@ screen | lucky-3.jpg | Every ticket lists its exact prizes and odds.
 [game jade]
 name | Jade Lattice
 kind | Sudoku
-about | Sudoku with one solution per puzzle, graded by the techniques a solver needs.
+about | Now 1.0.11. Opening a puzzle no longer stops for a moment: the board and the garden are drawn ahead, unseen.
 story | ../arcade-jade-lattice/
 code | https://github.com/Evirtual/jade-lattice
 url | https://jadelattice.edgarasneverdauskas.com/
@@ -81,7 +82,7 @@ screen | jade-3.jpg | The Menu shows your puzzle and the way back to the levels.
 [game lilac]
 name | Lilac Lantern
 kind | Escape game
-about | An escape game played by lantern light, with rooms, puzzle boxes that turn in 3D, and dark rooms: five levels of each so far.
+about | Now 1.0.18. Level 5 of each kind, puzzle boxes that turn in 3D, tools that do their real work, and everything rests, hangs or stands on something.
 story | ../arcade-lilac-lantern/
 code | https://github.com/Evirtual/lilac-lantern
 url | https://lilaclantern.edgarasneverdauskas.com/
@@ -93,7 +94,7 @@ screen | lilac-3.jpg | The Menu shows what you have escaped and what's next.
 [game pebble]
 name | Pebble Tide
 kind | Match-three
-about | A match-three puzzle from a tide pool to space: 56 stops in eight places, a guardian at the end of each, and 16 special levels played out beside the board.
+about | Now 1.0.21. It grew from the sea into space: 56 stops in eight places, a guardian at the end of each, and 16 special levels played out beside the board.
 story | ../arcade-pebble-tide/
 code | https://github.com/Evirtual/pebble-tide
 url | https://pebbletide.edgarasneverdauskas.com/
@@ -102,10 +103,8 @@ screen | pebble-1.jpg | The way starts at the shore, seven stops to a place.
 screen | pebble-2.jpg | Each level has a goal and a move count.
 screen | pebble-3.jpg | Slide a piece to line up three.
 
-## Where it leaves me
+## How the days ran
 
-One week, seven ordinary games, and a lot of work I didn't see happen. If you have questions, the [Q&A tab](#questions) answers the ones people ask most.
+The work went on the same way as in the first week: I played, said what felt off, and the tests decided what went live. On Wednesday afternoon, 30 December, I asked for a screen to watch all seven at once, [the arcade dashboard](../arcade-dashboard/). From then on each game went through the same steps to live, and the dashboard showed where it was.
 
-To watch the games while they're built, I later had a screen made for that too: [the arcade dashboard](../arcade-dashboard/).
-
-*All seven games are free to play at [arcade.edgarasneverdauskas.com](https://arcade.edgarasneverdauskas.com/). Claude drafted this story from the session logs, git and CI; I checked it.*
+*The games are free to play at [arcade.edgarasneverdauskas.com](https://arcade.edgarasneverdauskas.com/). Claude drafted this from the session logs, git and CI; I checked it.*

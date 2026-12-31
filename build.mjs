@@ -35,6 +35,10 @@ const ANALYTICS = 'https://articles.goatcounter.com/count';
 
 // --- the articles (newest first, the order of the home page) ----------------------------------
 // medium / linkedin: the story's other copies. project: the thing the story is about.
+// what each game is, in one plain line for search engines (the page's own subtitle stays as written)
+const GAME_LINES = {
+  'lilac-lantern': 'Lilac Lantern is a free escape game you play in the browser. How it was built with Claude Code in a week, three times over, and what changed in the five days after.',
+};
 const ALL_ARTICLES = [
   {
     slug: 'arcade-dashboard',
@@ -75,20 +79,29 @@ const ALL_ARTICLES = [
     linkedin: '',
     project: 'https://arcade.edgarasneverdauskas.com',
     mirrorDir: null,
-    kicker: 'One week · 7 games · 479 commits',
+    kicker: '19 to 31 December · 7 games · 815 commits',
     coverInCopy: true,
     theme: 'index',
     closeNote: false,
     fontsLink: '',
     // listed since 26 December 2026; it was a draft while it was written
     labels: { 'agents-1400.png': 'How the work moved' },
+    // dated versions: as published on 26 December, and refined until 31 December (the newest,
+    // this folder). Another date is one more entry, newest first, with its folder in editions/.
+    published: '26 December 2026',
+    updated: '31 December 2026',
+    editions: [
+      { id: '31-december', label: '31 December', sub: 'refined', current: true },
+      // set: what differs in that version's settings
+      { id: '26-december', label: '26 December', sub: 'built', dir: 'editions/26-december', set: { kicker: 'One week · 7 games · 479 commits' } },
+    ],
     // the same week told five ways, as tabs on one page; article.md is the numbers version
     versions: [
       { id: 'story', file: 'versions/story.md', label: 'Story', sub: 'The short version', icon: 'book' },
       { id: 'inside', file: 'versions/inside.md', label: 'Inside', sub: 'How it was built', icon: 'agents' },
       { id: 'questions', file: 'versions/questions.md', label: 'Q&A', sub: 'Common questions', icon: 'question' },
       { id: 'directing', file: 'versions/directing.md', label: 'Directing', sub: 'On the role', icon: 'clapper' },
-      { id: 'numbers', main: true, label: 'Numbers', sub: 'The week, counted', icon: 'chart' },
+      { id: 'numbers', main: true, label: 'Numbers', sub: 'Counted', icon: 'chart' },
     ],
     // its diagrams carry their own dark background, so they sit without the frame's padding
     bareFigures: true,
@@ -112,6 +125,17 @@ const ALL_ARTICLES = [
     closeNote: false,
     fontsLink: '',
     // listed with the main story since 26 December 2026
+    published: '26 December 2026',
+    // dated versions, as arcade-week: a game whose first version is in editions/26-december has both
+    ...(fs.existsSync(path.join(here, 'articles', `arcade-${game}`, 'editions', '26-december')) ? {
+      updated: '31 December 2026',
+      editions: [
+        { id: '31-december', label: '31 December', sub: 'refined', current: true },
+        { id: '26-december', label: '26 December', sub: 'built', dir: 'editions/26-december' },
+      ],
+      // for search engines: plainly what it is, a free browser game, its kind and its name
+      description: GAME_LINES[game],
+    } : {}),
   })),
   {
     slug: 'css-3d-lab-shapes',
@@ -583,8 +607,15 @@ const coverOf = (a) => path.join(isReady(a) ? a.dir : path.join(DOCS, a.slug), '
 const thumbs = await ensureThumbs(LISTED.map((a) => ({ slug: a.slug, file: coverOf(a) })), path.join(here, 'src', 'thumbs'));
 fs.mkdirSync(path.join(DOCS, 'assets', 'thumbs'), { recursive: true });
 for (const name of Object.values(thumbs.names)) fs.copyFileSync(path.join(here, 'src', 'thumbs', name), path.join(DOCS, 'assets', 'thumbs', name));
-for (const a of ARTICLES) {
-  const out = path.join(DOCS, a.slug);
+// Dated versions of one story (editions): the newest is the article's own folder; each older one
+// lives in editions/<id>/ with its own text and pictures, is built first into docs/<slug>/<id>/
+// the same way, and then set into the newest page under a date choice (see editionsMerge).
+const withEditions = (a) => [
+  ...(a.editions ?? []).filter((e) => !e.current).map((e) => ({ ...a, ...(e.set ?? {}), dir: path.join(a.dir, e.dir), editions: null, editionOf: a, edition: e, out: path.join(DOCS, a.slug, e.id) })),
+  a,
+];
+for (const a of ARTICLES.flatMap(withEditions)) {
+  const out = a.out ?? path.join(DOCS, a.slug);
   fs.mkdirSync(out, { recursive: true });
   const src = readSourcePage(a);
 
@@ -782,10 +813,11 @@ for (const a of ARTICLES) {
   }
 
   const info = { ...a, title, subtitle, words, minutes, cover, images, shares, versionList: versions };
-  built.push(info);
+  if (!a.editionOf) built.push(info);
 
   const kitData = JSON.stringify({ richHtml: copy.join('\n').replace(/href="#([a-z-]+)"/g, `href="${pageUrl(a.slug)}#$1"`), versions: Object.fromEntries(versions.filter((v) => !v.main).map((v) => [v.id, { title: v.title, richHtml: v.richHtml, md: v.md }])) }).replace(/</g, '\\u003c');
-  fs.writeFileSync(path.join(out, 'index.html'), articlePage(info, page.join('\n'), mdCopy, kitData));
+  if (a.editionOf) { fs.writeFileSync(path.join(out, 'edition.html'), articlePage(info, page.join('\n'), mdCopy, kitData)); continue; }
+  fs.writeFileSync(path.join(out, 'index.html'), a.editions ? editionsMerge(info, articlePage(info, page.join('\n'), mdCopy, kitData), out) : articlePage(info, page.join('\n'), mdCopy, kitData));
   writeIcon(out, info.theme ?? info.slug, info.slug);
   if (SYNC_PROJECTS && a.mirrorDir) syncProjectArticle(info, mirror.join('\n'), mdCopy, kitData);
 }
@@ -817,13 +849,13 @@ const listed = LISTED.map((a) => built.find((b) => b.slug === a.slug) ?? carried
 fs.writeFileSync(path.join(DOCS, 'index.html'), indexPage(listed));
 fs.writeFileSync(path.join(DOCS, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[`${SITE_URL}/`, ...listed.map((a) => pageUrl(a.slug))].map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}
+${[{ u: `${SITE_URL}/` }, ...listed.map((a) => ({ u: pageUrl(a.slug), mod: a.updated ? isoDay(a.updated) : null }))].map(({ u, mod }) => `  <url><loc>${u}</loc>${mod ? `<lastmod>${mod}</lastmod>` : ''}</url>`).join('\n')}
 </urlset>
 `);
 fs.writeFileSync(path.join(DOCS, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 
 // --- templates --------------------------------------------------------------------------------
-function head({ pageKey, slug = pageKey, title, description, image, imageAlt, imageW, imageH, url, canonical = url, type, fontsLink, base, counted = false, noindex = false }) {
+function head({ pageKey, slug = pageKey, title, description, image, imageAlt, imageW, imageH, url, canonical = url, type, fontsLink, base, counted = false, noindex = false, ld = null }) {
   return `<!doctype html>
 <html lang="en" data-page="${pageKey}">
 <head>
@@ -835,7 +867,8 @@ function head({ pageKey, slug = pageKey, title, description, image, imageAlt, im
 <meta name="robots" content="noindex">` : ''}
 <meta name="color-scheme" content="light dark">
 <script>try{var t=localStorage.getItem('articles-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="canonical" href="${attr(canonical)}">
+<link rel="canonical" href="${attr(canonical)}">${ld ? `
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}
 <meta property="og:type" content="${type}">
 <meta property="og:url" content="${attr(url)}">
 <meta property="og:site_name" content="Articles — ${AUTHOR}">
@@ -1126,8 +1159,9 @@ function kit(a, md) {
           <p class="share-meta">${num([...s.text].length)} characters</p>
           <pre id="share-${s.id}" tabindex="0">${esc(s.text)}</pre>
         </div>`).join('\n');
-  return `<aside class="kit" id="kit-aside" aria-label="Share kit">
-    <details class="kit-box" id="kit" open>
+  // closed on every visit: the article is the main thing; the header button opens it (site.js)
+  return `<aside class="kit" id="kit-aside" aria-label="Share kit" data-built>
+    <details class="kit-box" id="kit">
       <summary><span class="kit-sum"><span class="kit-title">Share kit</span><span class="kit-hint">Copy the story, images and posts</span></span></summary>
       <div class="kit-body">
         <section aria-labelledby="kit-story">
@@ -1180,46 +1214,104 @@ function versionTabs(a) {
   };
   const icon = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${VERSION_ICONS[k]}</svg>`;
   // a hidden version (a game's own story) has no tab: it opens from a link, under its parent's tab
-  const tabs = a.versionList.filter((v) => !v.hidden).map((v) => `<li><a href="#${v.id}" data-version-tab="${v.id}">${icon(v.icon)}<span>${esc(v.label)}<small>${esc(v.sub)}</small></span></a></li>`).join('');
-  return `<nav class="vtabs" aria-label="Ways to read this story"><ul>${tabs}</ul></nav>
+  // a story with dated versions but no tabs (a game's own story) gets the script without the tab bar
+  const list = a.versionList ?? [];
+  const tabs = list.filter((v) => !v.hidden).map((v) => `<li><a href="#${v.id}" data-version-tab="${v.id}">${icon(v.icon)}<span>${esc(v.label)}<small>${esc(v.sub)}</small></span></a></li>`).join('');
+  return `${list.length ? `<nav class="vtabs" aria-label="Ways to read this story"><ul>${tabs}</ul></nav>` : ''}
     <script>
     (() => {
-      const ids = ${JSON.stringify(a.versionList.map((v) => v.id))};
-      const parent = ${JSON.stringify(Object.fromEntries(a.versionList.filter((v) => v.parent).map((v) => [v.id, v.parent])))};
+      const ids = ${JSON.stringify(list.map((v) => v.id))};
+      const parent = ${JSON.stringify(Object.fromEntries(list.filter((v) => v.parent).map((v) => [v.id, v.parent])))};
+      // Dated versions (editions): each has its own tabs. The address names both, as #<date>/<tab>;
+      // the newest needs no date, so #story and every link written before still work.
+      const editions = () => [...document.querySelectorAll('.edition[data-edition]')];
+      const where = () => {
+        const h = decodeURIComponent(location.hash.slice(1));
+        const all = editions();
+        let ed = all[0]?.dataset.edition ?? null, tab = null, target = null;
+        const m = /^([a-z0-9-]+)[/]([a-z0-9-]+)$/.exec(h);
+        if (m && all.some((x) => x.dataset.edition === m[1])) { ed = m[1]; tab = m[2]; }
+        else if (ids.includes(h)) tab = h;
+        else if (h) {
+          const el = document.getElementById(h);
+          if (el) {
+            ed = el.closest('.edition[data-edition]')?.dataset.edition ?? ed;
+            const v = el.closest('.version[data-version]');
+            if (v) tab = v.dataset.version;
+            if (el !== v && !el.matches('.edition')) target = el;
+          }
+        }
+        return { ed, tab, target };
+      };
+      let lastTab = null;
       const show = (scroll) => {
-        // a link to something inside one version (a game's card) opens that version and scrolls to it
-        const target = location.hash.length > 1 && !ids.includes(location.hash.slice(1)) ? document.getElementById(location.hash.slice(1)) : null;
-        const inside = target?.closest('.version[data-version]')?.dataset.version;
-        const id = inside ?? (ids.includes(location.hash.slice(1)) ? location.hash.slice(1) : ids[0]);
-        document.querySelectorAll('.version[data-version]').forEach((p) => { p.hidden = p.dataset.version !== id; });
-        document.querySelectorAll('[data-version-tab]').forEach((t) => (t.dataset.versionTab === (parent[id] ?? id) ? t.setAttribute('aria-current', 'page') : t.removeAttribute('aria-current')));
-        // the share kit follows the open tab: title, subtitle, Markdown and rich text are this version's
-        const main = !document.getElementById(id + '-title');
+        const { ed, tab: asked, target } = where();
+        const all = editions();
+        delete document.documentElement.dataset.earlyEdition;
+        if (all.length) document.documentElement.dataset.editions = '';
+        const scope = ed ? all.find((x) => x.dataset.edition === ed) : document;
+        const newest = !ed || ed === all[0].dataset.edition;
+        all.forEach((x) => { x.hidden = x !== scope; });
+        document.querySelectorAll('[data-edition-link]').forEach((l) => (l.dataset.editionLink === ed ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current')));
+        const here = [...scope.querySelectorAll('.version[data-version]')].map((p) => p.dataset.version);
+        const id = here.includes(asked) ? asked : here.includes(lastTab) && !asked ? lastTab : (ids.find((x) => here.includes(x)) ?? here[0]);
+        lastTab = id;
+        scope.querySelectorAll('.version[data-version]').forEach((p) => { p.hidden = p.dataset.version !== id; });
+        scope.querySelectorAll('[data-version-tab]').forEach((t) => (t.dataset.versionTab === (parent[id] ?? id) ? t.setAttribute('aria-current', 'page') : t.removeAttribute('aria-current')));
+        // the share kit follows the open tab of the newest version; an older version is for reading
+        const main = !newest || !document.getElementById(id + '-title');
         document.documentElement.dataset.openVersion = main ? '' : id;
         const kd = JSON.parse(document.getElementById('kit-data')?.textContent || '{}');
         const md = document.getElementById('md-source');
         if (md) { md.dataset.main ??= md.value; md.value = main ? md.dataset.main : kd.versions[id].md; }
         const t = document.querySelector('[data-kit="title"]'); if (t) t.dataset.copy = main ? 'story-title' : id + '-title';
         const d = document.querySelector('[data-kit="dek"]'); if (d) d.dataset.copy = main ? 'story-dek' : id + '-dek';
-        const label = document.querySelector('[data-kit-version]'); if (label) label.textContent = 'This tab: ' + document.querySelector('[data-version-tab="' + (parent[id] ?? id) + '"] span').firstChild.textContent;
-        document.title = (main ? document.getElementById('story-title') : document.getElementById(id + '-title')).textContent;
+        const tabName = scope.querySelector('[data-version-tab="' + (parent[id] ?? id) + '"] span')?.firstChild.textContent ?? '';
+        const label = document.querySelector('[data-kit-version]'); if (label) label.textContent = newest ? 'This tab: ' + tabName : 'The kit copies the newest version';
+        const h1 = scope.querySelector('.version:not([hidden]) :is(h1, h2.h1)'); if (h1) document.title = h1.textContent;
         // back to the top of the story: a stuck bar is always "in view", so scrollIntoView would not move
-        const bar = document.querySelector('.vtabs').offsetHeight + (document.querySelector('.site-head')?.offsetHeight ?? 0);
-        if (inside) requestAnimationFrame(() => scrollTo({ top: target.getBoundingClientRect().top + scrollY - bar - 16, behavior: scroll ? 'smooth' : 'auto' }));
+        const bar = (scope.querySelector('.vtabs')?.offsetHeight ?? 0) + (document.querySelector('.site-head')?.offsetHeight ?? 0);
+        if (target) requestAnimationFrame(() => scrollTo({ top: target.getBoundingClientRect().top + scrollY - bar - 16, behavior: scroll ? 'smooth' : 'auto' }));
         else if (scroll) scrollTo(0, Math.max(0, document.getElementById('story').getBoundingClientRect().top + scrollY - (document.querySelector('.site-head')?.offsetHeight ?? 0) - 8));
       };
-      addEventListener('hashchange', () => show(true));
+      // a date keeps the tab you are on
+      document.addEventListener('click', (e) => {
+        const l = e.target.closest('[data-edition-link]');
+        if (!l) return;
+        e.preventDefault();
+        const to = l.dataset.editionLink, first = editions()[0]?.dataset.edition;
+        const sec = editions().find((x) => x.dataset.edition === to);
+        const tab = sec?.querySelector('.version[data-version="' + lastTab + '"]') ? lastTab : ids.find((x) => sec?.querySelector('.version[data-version="' + x + '"]'));
+        location.hash = tab ? (to === first ? tab : to + '/' + tab) : (to === first ? '' : 'edition-' + to);
+      });
+      // the bar: the chosen date brought into view inside it (never the page), faded only where more follows
+      const bar = () => {
+        const ol = document.querySelector('.dates ol'); if (!ol) return;
+        const cur = ol.querySelector('[aria-current]');
+        if (cur) { const a = cur.offsetLeft - ol.offsetLeft, b = a + cur.offsetWidth; if (a < ol.scrollLeft) ol.scrollLeft = a - 4; else if (b > ol.scrollLeft + ol.clientWidth) ol.scrollLeft = b - ol.clientWidth + 4; }
+        const l = ol.scrollLeft > 2, r = ol.scrollLeft + ol.clientWidth < ol.scrollWidth - 2;
+        if (l || r) ol.dataset.more = l && r ? 'both' : l ? 'left' : 'right'; else delete ol.dataset.more;
+      };
+      document.querySelector('.dates ol')?.addEventListener('scroll', () => { const ol = document.querySelector('.dates ol'); const l = ol.scrollLeft > 2, r = ol.scrollLeft + ol.clientWidth < ol.scrollWidth - 2; if (l || r) ol.dataset.more = l && r ? 'both' : l ? 'left' : 'right'; else delete ol.dataset.more; }, { passive: true });
+      addEventListener('resize', bar);
+      addEventListener('hashchange', () => { show(true); bar(); });
+      document.addEventListener('DOMContentLoaded', bar);
       document.addEventListener('DOMContentLoaded', () => show(false));
     })();
     </script>`;
 }
-function versionPanel(v) {
+// the story's date, and for the newest of several dated versions the day it was last updated
+function dateSpans(a) {
+  if (!a?.published) return '';
+  return `<span>${esc(a.published)}</span>${!a.editionOf && a.updated ? `<span>Updated ${esc(a.updated)}</span>` : ''}`;
+}
+function versionPanel(v, a) {
   return `    <div class="version${v.hidden ? ' version-game' : ''}" id="v-${v.id}" data-version="${v.id}">
     <header class="story-head">
       <p class="kicker">${esc(v.sub)}</p>
-      <h1 id="${v.id}-title">${esc(v.title)}</h1>
+      <h2 class="h1" id="${v.id}-title">${esc(v.title)}</h2>
       <p class="dek" id="${v.id}-dek">${esc(v.subtitle)}</p>
-      <p class="byline"><span>${AUTHOR}</span><span>${v.minutes} min read</span><span>${num(v.words)} words</span></p>
+      <p class="byline"><span>${AUTHOR}</span><span>${v.minutes} min read</span><span>${num(v.words)} words</span>${dateSpans(a)}</p>
     </header>
     <div class="prose">
 ${v.body}
@@ -1227,11 +1319,31 @@ ${v.body}
     </div>`;
 }
 
+/* What a search engine reads about a story: the same title, line, cover and dates a reader sees.
+   Published is the date shown (a story's own date line, else the day it was added to this site, as
+   its card on the home page says); modified only where an update is shown. */
+function isoDay(text) {
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const m = /^(\d{1,2}) (\w+) (\d{4})$/.exec(text ?? '');
+  if (!m || !MONTHS.includes(m[2])) throw new Error('not a date: ' + text);
+  return `${m[3]}-${String(MONTHS.indexOf(m[2]) + 1).padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+}
+function articleLd(a, url) {
+  articleLd.added ??= addedDates(); // functions are ready before the build's loop runs; a let would not be
+  const published = a.published ? isoDay(a.published) : articleLd.added[a.slug] || today();
+  return {
+    '@context': 'https://schema.org', '@type': 'Article', mainEntityOfPage: pageUrl(a.slug),
+    headline: a.title, description: a.description ?? a.subtitle, image: [url + a.cover.file],
+    author: { '@type': 'Person', name: AUTHOR }, datePublished: published,
+    ...(a.updated ? { dateModified: isoDay(a.updated) } : {}),
+  };
+}
+
 function articlePage(a, body, md, kitData, { mirror = false } = {}) {
   const url = mirror ? `${a.project}/article/` : pageUrl(a.slug);
-  return `${head({ pageKey: a.theme ?? a.slug, slug: a.slug, title: a.title, description: a.subtitle, image: url + a.cover.file, imageAlt: a.cover.alt, imageW: a.cover.w, imageH: a.cover.h, url, canonical: pageUrl(a.slug), type: 'article', fontsLink: a.fontsLink, base: mirror ? './' : '../', counted: !mirror && !a.draft, noindex: !!a.draft })}
+  return `${head({ pageKey: a.theme ?? a.slug, slug: a.slug, title: a.title, description: a.description ?? a.subtitle, image: url + a.cover.file, imageAlt: a.cover.alt, imageW: a.cover.w, imageH: a.cover.h, url, canonical: pageUrl(a.slug), type: 'article', fontsLink: a.fontsLink, base: mirror ? './' : '../', counted: !mirror && !a.draft, noindex: !!a.draft, ld: articleLd(a, pageUrl(a.slug)) })}
 <body>
-<script>try{var k=localStorage.getItem('kit');}catch(e){}document.documentElement.dataset.kit=k||(matchMedia('(min-width: 1100px)').matches?'open':'closed');</script>
+<script>document.documentElement.dataset.kit='closed';try{localStorage.removeItem('kit')}catch(e){}</script>
 <a class="skip" href="#story">Skip to the article</a>
 <header class="site-head">
   <nav aria-label="Site"><a class="home" href="${mirror ? `${SITE_URL}/` : '../'}"><span aria-hidden="true">←</span> All articles</a></nav>
@@ -1240,13 +1352,13 @@ function articlePage(a, body, md, kitData, { mirror = false } = {}) {
 <main class="layout" id="main">
   ${kit(a, md)}
   <article class="story" id="story" aria-labelledby="story-title" tabindex="-1">
-    ${a.versionList?.length ? versionTabs(a) : ''}
+    ${a.versionList?.length || a.editions?.length ? versionTabs(a) : ''}
     <div${mainVersionAttrs(a)}>
     <header class="story-head">
       <p class="kicker">${esc(a.kicker)}</p>
       <h1 id="story-title">${esc(a.title)}</h1>
       <p class="dek" id="story-dek">${esc(a.subtitle)}</p>
-      <p class="byline"><span>${AUTHOR}</span><span>${a.minutes} min read</span><span>${num(a.words)} words</span></p>
+      <p class="byline"><span>${AUTHOR}</span><span>${a.minutes} min read</span><span>${num(a.words)} words</span>${dateSpans(a)}</p>
       ${alsoTop(a)}
     </header>
     ${figure(a.cover, { hero: true })}
@@ -1254,7 +1366,7 @@ function articlePage(a, body, md, kitData, { mirror = false } = {}) {
 ${body}
     </div>
     </div>
-${(a.versionList ?? []).filter((v) => !v.main).map((v) => versionPanel(v)).join('\n')}
+${(a.versionList ?? []).filter((v) => !v.main).map((v) => versionPanel(v, a)).join('\n')}
     ${alsoEnd(a, LISTED, mirror)}
   </article>
 </main>
@@ -1264,6 +1376,47 @@ ${siteFoot(true, mirror)}
 </body>
 </html>
 `;
+}
+
+// Editions on one page. The newest is the page as built; each older one is taken from the page it
+// was built into (docs/<slug>/<id>/edition.html): its story, with every id and in-page link given
+// the edition's prefix, its tab links as #<id>/<tab>, its pictures from its own folder, all of them
+// lazy, so a version that isn't shown loads nothing. A date choice above the tabs switches between
+// them (site.js); without scripts they stand one under the other.
+function editionsMerge(a, html, out) {
+  const eds = a.editions;
+  const newest = eds.find((e) => e.current);
+  const tabIds = (a.versionList ?? []).map((v) => v.id);
+  const parts = eds.filter((e) => !e.current).map((e) => {
+    const file = path.join(out, e.id, 'edition.html');
+    const page = fs.readFileSync(file, 'utf8');
+    fs.rmSync(file);
+    let story = /<article class="story"[^>]*>([\s\S]*)<\/article>/.exec(page)[1];
+    // one h1 per page: an older version's title is an h2 that looks the same
+    story = story.replace(/<h1( [^>]*)?>([\s\S]*?)<\/h1>/g, (m, at = '', x) => `<h2 class="h1"${at}>${x}</h2>`);
+    story = story.replace(/<script>[\s\S]*?<\/script>/g, '').replace(/<nav class="also"[\s\S]*?<\/nav>/g, '');
+    const P = e.id + '--';
+    story = story
+      .replace(/\b(id|aria-labelledby|aria-controls|aria-describedby|for|data-copy)="([^"#]+)"/g, (m, k, v) => `${k}="${v.split(' ').map((x) => P + x).join(' ')}"`)
+      .replace(/href="#([^"]+)"/g, (m, h) => (tabIds.includes(h) ? `href="#${e.id}/${h}"` : `href="#${P}${h}"`))
+      .replace(/\b(src|href)="(?!https?:|\/|\.\.\/|#|data:|mailto:)([^"]+)"/g, (m, k, v) => `${k}="${e.id}/${v}"`)
+      .replace(/ fetchpriority="high"/g, ' loading="lazy"');
+    return `  <section class="edition" id="edition-${e.id}" data-edition="${e.id}" aria-label="The ${esc(e.label)} version">\n${story}\n  </section>`;
+  });
+  // newest first, as in the page's code; one more date is one more part of the switch
+  const choice = `<nav class="dates" aria-labelledby="dates-tag"><p class="sr" id="dates-tag">Version</p><ol>${eds.map((e) => `<li><a href="#edition-${e.id}" data-edition-link="${e.id}"${e.current ? ' aria-current="true"' : ''}><b>${esc(e.label)}</b><small data-word="${attr(e.sub)}">${esc(e.sub)}</small></a></li>`).join('')}</ol></nav>`;
+  // the newest edition ends where the story's closing links begin, or with the story
+  const end = html.lastIndexOf('</article>');
+  const lastAlso = html.lastIndexOf('<nav class="also"', end);
+  const cut = lastAlso > 0 && /^<\/nav>\s*$/.test(html.slice(html.indexOf('</nav>', lastAlso), end)) ? lastAlso : end;
+  // Only the version shown loads its pictures. An address that opens an older version marks the page
+  // before the newest is read, so the newest stays out of layout; its pictures wait to be needed.
+  const start = html.indexOf('<article class="story"');
+  const lazy = html.slice(start, cut).replace(/<img (?![^>]*\bloading=)/g, '<img loading="lazy" ');
+  html = html.slice(0, start) + lazy + `</section>\n${parts.join('\n')}\n    ` + html.slice(cut);
+  const olds = JSON.stringify(eds.filter((e) => !e.current).map((e) => e.id));
+  const early = `<script>(()=>{const h=decodeURIComponent(location.hash.slice(1));const m=${olds}.find((id)=>h===id||h==='edition-'+id||h.startsWith(id+'/')||h.startsWith(id+'--'));if(m)document.documentElement.dataset.earlyEdition=m})()</script>`;
+  return html.replace(/(<article class="story"[^>]*>)/, `$1\n    ${choice}${early}\n  <section class="edition" id="edition-${newest.id}" data-edition="${newest.id}" data-newest aria-label="The ${esc(newest.label)} version">`);
 }
 
 function syncProjectArticle(a, body, md, kitData) {
