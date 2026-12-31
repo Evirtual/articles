@@ -10,22 +10,56 @@ So on Wednesday afternoon I asked how to make "the whole building fixing and stu
 
 That was 14:05. At 14:13 the first version was saved.
 
-![All seven games](dash-seven-2160.png)
+[dash The arcade dashboard, one game from waiting to live]
+color | #ffcf40
+size | 1920 | 1200
+start | jade-lattice | 1
+step | To do | The game waits its turn. You see the live version and the list of what's planned.
+step | In progress | The version being built next to the live one, the task in hand with a rough time left, and the seven steps to live.
+step | Up to date | A gold card with the new version, and what was saved on the way.
+game | lilac-lantern | Lilac Lantern | 0.94 9.25 16.25 8
+game | pebble-tide | Pebble Tide | 0.94 17.75 16.25 8
+game | velvet-river | Velvet River | 0.94 26.25 16.25 8
+game | jade-lattice | Jade Lattice | 0.94 36.63 16.25 6.13
+game | nightcap | Nightcap | 0.94 45.13 16.25 6.13
+game | lucky-foil | Lucky Foil | 0.94 53.63 16.25 6.13
+game | chime-rush-40 | Chime Rush 40 | 0.94 62.13 16.25 6.13
+shot | lilac-lantern | 0 | The dashboard on a laptop with Lilac Lantern chosen. It hasn't started yet: its live version, 1.0.16, runs in a phone frame, and on the right is the list of what's planned.
+shot | lilac-lantern | 1 | The dashboard on a laptop with Lilac Lantern being worked on: the version being built next to the live version 1.0.16, step 3 of 7 (Big faults, then small faults), and the tasks, with about 1 h 55 min left as a rough estimate.
+shot | lilac-lantern | 2 | The dashboard on a laptop with Lilac Lantern up to date: version 1.0.17 runs in a phone frame, a gold card says it is ready to check on a phone, and below it are the latest saved changes.
+shot | pebble-tide | 0 | The dashboard on a laptop with Pebble Tide chosen. It hasn't started yet: its live version, 1.0.19, runs in a phone frame, and on the right is the list of what's planned.
+shot | pebble-tide | 1 | The dashboard on a laptop with Pebble Tide being worked on: the version being built next to the live version 1.0.19, step 3 of 7 (Big faults, then small faults), and the tasks, with about 25 min left as a rough estimate.
+shot | pebble-tide | 2 | The dashboard on a laptop with Pebble Tide up to date: version 1.0.20 runs in a phone frame, a gold card says it is ready to check on a phone, and below it are the latest saved changes.
+shot | velvet-river | 0 | The dashboard on a laptop with Velvet River chosen. It hasn't started yet: its live version, 1.0.10, runs in a phone frame, and on the right is the list of what's planned.
+shot | velvet-river | 1 | The dashboard on a laptop with Velvet River being worked on: the version being built next to the live version 1.0.10, step 3 of 7 (Big faults, then small faults), and the tasks, with about 30 min left as a rough estimate.
+shot | velvet-river | 2 | The dashboard on a laptop with Velvet River up to date: version 1.0.11 runs in a phone frame, a gold card says it is ready to check on a phone, and below it are the latest saved changes.
+shot | jade-lattice | 0 | The dashboard on a laptop with Jade Lattice chosen. It hasn't started yet: its live version, 1.0.8, runs in a phone frame, and on the right is the list of what's planned.
+shot | jade-lattice | 1 | The dashboard on a laptop with Jade Lattice being worked on: the version being built next to the live version 1.0.8, step 6 of 7 (Speed check, then live), and the tasks, with about 13 min left as a rough estimate.
+shot | jade-lattice | 2 | The dashboard on a laptop with Jade Lattice up to date: version 1.0.10 runs in a phone frame, a gold card says it is ready to check on a phone, and below it are the latest saved changes.
+shot | nightcap | 0 | The dashboard on a laptop with Nightcap chosen. It hasn't started yet: its live version, 1.0.7, runs in a phone frame, and on the right is the list of what will be checked.
+shot | nightcap | 1 | The dashboard on a laptop with Nightcap being worked on: the version being built next to the live version 1.0.7, step 5 of 7 (Full test, then speed check), and the tasks, with about 7 min left as a rough estimate.
+shot | nightcap | 2 | The dashboard on a laptop with Nightcap up to date: version 1.0.8 runs in a phone frame, a gold card says it is ready to check on a phone, and below it are the latest saved changes.
+shot | lucky-foil | 0 | The dashboard on a laptop with Lucky Foil chosen. It hasn't started yet: its live version, 1.0.9, runs in a phone frame, and on the right is the list of what will be checked.
+shot | lucky-foil | 1 | The dashboard on a laptop with Lucky Foil being worked on: the version being built next to the live version 1.0.9, step 6 of 7 (Speed check, then live), and the tasks, with about 11 min left as a rough estimate.
+shot | lucky-foil | 2 | The dashboard on a laptop with Lucky Foil up to date: version 1.0.10 runs in a phone frame, a gold card says it is ready to check on a phone, and below it are the latest saved changes.
+shot | chime-rush-40 | 0 | The dashboard on a laptop with Chime Rush 40 chosen. It hasn't started yet: its live version, 1.0.9, runs in a phone frame, and on the right is the list of what will be checked.
+shot | chime-rush-40 | 1 | The dashboard on a laptop with Chime Rush 40 being worked on: the version being built next to the live version 1.0.9, step 3 of 7 (Big faults, then small faults), and the tasks, with about 16 min left as a rough estimate.
+shot | chime-rush-40 | 2 | The dashboard on a laptop with Chime Rush 40 up to date: version 1.0.10 runs in a phone frame, a gold card says it is ready to check on a phone, and below it are the latest saved changes.
 
 ## What it does
 
+The pictures above follow one game from waiting to live. Besides that:
+
 - **The real games, playable.** Not pictures of them. A second or so after Claude saves a file, the game on my screen changes.
-- **Now next to live.** The version being built on the left, what players have on the right.
 - **Any screen.** Big phone, small phone, tablet, laptop, and sideways.
-- **Working now.** What each game's chat says it's doing, and when it last gave a sign.
-- **Tasks with time left.** The job in hand has a yellow bar and an estimate. Finished ones show the real time.
-- **Activity and changes.** What just happened, which files changed, and what is saved but not live yet. A click on a commit opens its details.
-- **Seven steps to live.** From looking a game over to releasing it, as a row of seven bars.
+- **Activity and changes.** What just happened, which files changed, and what is saved but not live yet.
 - **Memory.** How much Claude's work is using, because at one point my laptop stopped answering.
 
 It only reads. It can't change a game, and it only answers on my own laptop.
 
-![Being built next to live](dash-nextlive-2160.png)
+On a phone it's the same dashboard in one column: the games as a row of icons, then the game, then the tasks.
+
+![On a phone](dash-phone.png)
 
 ## How it looks
 
@@ -41,9 +75,8 @@ Most of the design came from saying no.
 | Pictures from the chats | A strip of them | Gone. I never looked at it |
 | Finished game | A plain message | A golden card, with what changed folded away below it |
 
-The golden card took the most tries. The first didn't match the rest. The next said too much: a version and two texts. I asked for examples, picked one, then asked for a small divider and a number. Now a finished game shows one gold card, and that's enough.
+The golden card took the most tries. The first didn't match the rest. The next said too much: a version and two texts. I asked for examples, picked one, then asked for a small divider and a number. Now a finished game shows one gold card, and that's enough. Choose "Up to date" above to see it.
 
-![The gold card](dash-goldcard-696.png)
 
 One idea we left out on purpose: the chat itself, inside the dashboard. It was possible. Then I asked whether we were over-engineering, and we were. I already have a chat.
 
@@ -76,7 +109,7 @@ Counted from its git history on 31 December 2026. The code is in a private repos
 
 That evening I went to bed and left the main chat in charge, with all seven games to finish. It used the dashboard's data to see which chat was working, which was waiting, and whose turn it was. That mattered more than I'd thought: speed can only be measured on a quiet laptop, and twice a measurement had to be thrown away because another game was still testing beside it.
 
-By a quarter to six in the morning all seven were live. Not without a mistake. Jade Lattice went out with every hint sitting on an empty gold bar, and all its tests had passed. A new picture taken for these articles gave it away. Within half an hour the fix was live too; the picture above shows both versions side by side, just before.
+By a quarter to six in the morning all seven were live. Not without a mistake. Jade Lattice went out with every hint sitting on an empty gold bar, and all its tests had passed. A new picture taken for these articles gave it away. Within half an hour the fix was live too.
 
 The dashboard was wrong once more that night as well. It asked GitHub only once an hour what was live, so a game that had just gone out still read "not live yet". Now it asks every five minutes.
 

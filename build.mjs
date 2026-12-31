@@ -47,7 +47,7 @@ const ALL_ARTICLES = [
     mirrorDir: null,
     kicker: 'Seven games · one screen',
     // the gold card is a narrow piece of the screen: shown at its real size (348 px), not stretched
-    figureWidths: { 'dash-goldcard-696.png': 348 },
+    figureWidths: { 'dash-phone.png': 300 },
     coverInCopy: true,
     theme: 'index',
     closeNote: false,
@@ -290,9 +290,7 @@ const IMAGE_LABELS = {
   'agents-1400.png': 'Agents per day',
   'machine-1400.png': 'What it cost the machine',
   // the dashboard story: screenshots of the dashboard itself
-  'dash-seven-2160.png': 'All seven games at once',
-  'dash-nextlive-2160.png': 'Being built next to live',
-  'dash-goldcard-696.png': 'The gold card',
+  'dash-phone.png': 'On a phone',
   'fonts-1400.png': 'What the export embedded',
 };
 const SHARE_FILES = [
@@ -602,6 +600,13 @@ for (const a of ARTICLES) {
     fs.mkdirSync(path.join(out, 'screens'), { recursive: true });
     for (const f of fs.readdirSync(screensDir)) fs.copyFileSync(path.join(screensDir, f), path.join(out, 'screens', f));
   }
+  // dash/: the pictures a [dash] piece switches between; copied as they are
+  const dashDir = path.join(a.dir, 'dash');
+  if (fs.existsSync(dashDir)) {
+    fs.rmSync(path.join(out, 'dash'), { recursive: true, force: true });
+    fs.mkdirSync(path.join(out, 'dash'), { recursive: true });
+    for (const f of fs.readdirSync(dashDir)) fs.copyFileSync(path.join(dashDir, f), path.join(out, 'dash', f));
+  }
   const images = inStoryOrder.map((file) => {
     fs.copyFileSync(path.join(a.dir, file), path.join(out, file));
     let from = src.figures[file];
@@ -682,6 +687,7 @@ for (const a of ARTICLES) {
     else if (b.startsWith('[stages ')) both((m) => stagesChart(b, a, m));
     else if (b.startsWith('[split ')) both((m) => splitChart(b, a, m));
     else if (b.startsWith('[flow ')) both((m) => flowChart(b, a, m));
+    else if (b.startsWith('[dash')) both((m) => dashPiece(b, a, m));
     else if (b.startsWith('[numbers]')) both((m) => {
       // A row of figures to land on: "614 | commits, none pushed" per line. The page draws cards;
       // the paste copy is a plain list, since a grid does not survive being pasted anywhere.
@@ -976,6 +982,41 @@ function flowChart(b, a, mode) {
   <div class="fl-step fl-tools">${by.tools.map(([n, l]) => `<div><b>${esc(n)}</b><span>${inline(l, a, mode)}</span></div>`).join('')}</div>
   ${by.note ? `<p class="chart-note">${inline(by.note[0].join('|'), a, mode)}</p>` : ''}
 </figure>`;
+}
+
+// [dash The arcade dashboard]: one screen of a program in several states, the way the game cards
+// show a game's screens. A picture per game and stage, in dash/<game>-<stage>.webp; the games are
+// buttons lying over the picture's own list, and the stages are the numbered steps below it.
+//   size | 1920 | 1200                      start | jade-lattice | 1
+//   step | To do | what you see             game | lilac-lantern | Lilac Lantern | left top width height (in %)
+//   shot | lilac-lantern | 0 | alt text (one per game and step)
+function dashPiece(b, a, mode) {
+  const [head, ...lines] = b.split('\n');
+  const title = /^\[dash\s+([^\]]+)\]/.exec(head)?.[1] ?? 'Pictures';
+  const f = {}; const steps = []; const games = []; const shots = {};
+  for (const l of lines) {
+    const [k, ...v] = l.split('|').map((s) => s.trim());
+    if (k === 'step') steps.push(v); else if (k === 'game') games.push(v); else if (k === 'shot') shots[`${v[0]}-${v[1]}`] = v.slice(2).join('|'); else f[k] = v;
+  }
+  const [W, H] = (f.size ?? []).map(Number);
+  const [g0, s0] = f.start ?? [games[0]?.[0], '0'];
+  if (!W || !H || !steps.length || !games.length) throw new Error(`${a.slug}: [dash] needs a size, steps and games`);
+  for (const [g] of games) for (let s = 0; s < steps.length; s++) {
+    if (!shots[`${g}-${s}`]) throw new Error(`${a.slug}: [dash] has no shot line for ${g} ${s}`);
+    if (!fs.existsSync(path.join(a.dir, 'dash', `${g}-${s}.webp`))) throw new Error(`${a.slug}: dash/${g}-${s}.webp is missing`);
+  }
+  const key0 = `${g0}-${s0}`;
+  if (mode === 'copy') return `<p><strong>${esc(title)}</strong>: ${steps.map(([n, w]) => `${esc(n)}: ${esc(w)}`).join(' · ')}</p>`;
+  const data = { names: Object.fromEntries(games.map(([g, n]) => [g, n])), steps: steps.map(([n]) => n), alts: shots };
+  return `<section class="game dash" id="dash" style="--c:${attr(f.color?.[0] ?? 'var(--accent)')}" aria-label="${attr(title)}" data-dash="${attr(JSON.stringify(data))}" data-game="${attr(g0)}" data-stage="${attr(s0)}">
+  <div class="dash-pic">
+    <img class="dash-img" src="dash/${attr(key0)}.webp" alt="${attr(shots[key0])}" width="${W}" height="${H}" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Open larger: ${attr(shots[key0])}">
+    <div class="dash-over" role="group" aria-label="Game">${games.map(([g, n, box]) => { const [l, tp, w, h] = box.split(/\s+/).map(Number); return `<button type="button" data-game="${attr(g)}" aria-pressed="${g === g0}" style="left:${l}%;top:${tp}%;width:${w}%;height:${h}%"><span class="sr">${esc(n)}</span></button>`; }).join('')}</div>
+  </div>
+  <div class="dash-chips" role="group" aria-label="Game">${games.map(([g, n]) => `<button type="button" class="chip" data-game="${attr(g)}" aria-pressed="${g === g0}">${esc(n)}</button>`).join('')}</div>
+  <ol class="game-steps dash-steps">${steps.map(([n, w], k) => `<li><button type="button" data-stage="${k}"${String(k) === String(s0) ? ' aria-current="step"' : ''}><span class="n">${k + 1}</span><span class="dash-step"><b>${esc(n)}</b><span>${inline(w, a, mode)}</span></span></button></li>`).join('')}</ol>
+  <p class="sr" aria-live="polite" data-dash-said></p>
+</section>`;
 }
 
 function gameCard(b, a, mode) {
