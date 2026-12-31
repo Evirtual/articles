@@ -88,7 +88,7 @@ screen | jade-3.jpg | The Menu shows your puzzle and the way back to the levels.
 name | Lilac Lantern
 kind | Escape game
 about | 1.0.18 when counted, 31 December. Level 5 of each kind, puzzle boxes that turn in 3D, tools that do their real work, and everything rests, hangs or stands on something.
-pictures | Pictures of 1.0.19, taken 31 December.
+pictures | Pictures of 1.0.20, taken 1 January.
 story | ../arcade-lilac-lantern/
 code | https://github.com/Evirtual/lilac-lantern
 url | https://lilaclantern.edgarasneverdauskas.com/

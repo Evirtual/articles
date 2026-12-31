@@ -39,7 +39,7 @@ const ANALYTICS = 'https://articles.goatcounter.com/count';
 // "31 December" -> 31 Dec<span class="rest">ember</span>: narrow phones hide the rest (May has none)
 const shortMonth = (label) => esc(label).replace(/([A-Z][a-z]{2})([a-z]+)$/, '$1<span class="rest">$2</span>');
 const GAME_LINES = {
-  'lilac-lantern': 'Lilac Lantern is a free escape game you play in the browser. How it was built with Claude Code in a week, three times over, and what changed in the five days after.',
+  'lilac-lantern': 'Lilac Lantern is a free escape game you play in the browser. How it was built with Claude Code in a week, three times over, and what changed in the days after.',
   'chime-rush-40': 'Chime Rush 40 is a free slot game you play in the browser. How it was built with Claude Code, and what changed in the five days after.',
   'jade-lattice': 'Jade Lattice is a free Sudoku game you play in the browser. How it was built with Claude Code, and what changed in the five days after.',
   'lucky-foil': 'Lucky Foil is a free scratch-ticket game you play in the browser. How it was built with Claude Code, and what changed in the five days after.',
@@ -94,12 +94,13 @@ const ALL_ARTICLES = [
     fontsLink: '',
     // listed since 26 December 2026; it was a draft while it was written
     labels: { 'agents-1400.png': 'How the work moved' },
-    // dated versions: as published on 26 December, and refined until 31 December (the newest,
+    // dated versions: as published on 26 December, and refined since (the newest,
     // this folder). Another date is one more entry, newest first, with its folder in editions/.
     published: '26 December 2026',
-    updated: '31 December 2026',
+    // refined until 1 January 2027: Lilac Lantern's card shows 1.0.20 (the newest keeps its id)
+    updated: '1 January 2027',
     editions: [
-      { id: '31-december', label: '31 December', sub: 'refined', current: true },
+      { id: '31-december', label: '1 January', sub: 'refined', current: true },
       // set: what differs in that version's settings
       { id: '26-december', label: '26 December', sub: 'built', dir: 'editions/26-december', set: { kicker: 'One week · 7 games · 479 commits' } },
     ],
@@ -135,10 +136,12 @@ const ALL_ARTICLES = [
     // listed with the main story since 26 December 2026
     published: '26 December 2026',
     // dated versions, as arcade-week: a game whose first version is in editions/26-december has both
+    // Lilac Lantern 1.0.20 came in the night to 1 January, and its story was refined that day (the
+    // newest version keeps its id, so links written before still work)
     ...(fs.existsSync(path.join(here, 'articles', `arcade-${game}`, 'editions', '26-december')) ? {
-      updated: '31 December 2026',
+      updated: game === 'lilac-lantern' ? '1 January 2027' : '31 December 2026',
       editions: [
-        { id: '31-december', label: '31 December', sub: 'refined', current: true },
+        { id: '31-december', label: game === 'lilac-lantern' ? '1 January' : '31 December', sub: 'refined', current: true },
         { id: '26-december', label: '26 December', sub: 'built', dir: 'editions/26-december' },
       ],
       // for search engines: plainly what it is, a free browser game, its kind and its name

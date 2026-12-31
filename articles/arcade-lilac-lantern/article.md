@@ -1,12 +1,12 @@
 # Lilac Lantern: the game built three times
 
-*An escape game played by lantern light. It took three versions, a night of review agents and about a third of the first week's cost. In the five days after, its puzzle boxes learned to turn and its tools to do their real work.*
+*An escape game played by lantern light. It took three versions, a night of review agents and about a third of the first week's cost. In the days after, its puzzle boxes learned to turn and its tools to do their real work.*
 
 [game lilac-tour]
 name | Lilac Lantern
 kind | Escape game
 about | 1.0.18 when counted, 31 December. An escape game played by lantern light, with rooms, puzzle boxes that turn in 3D, and dark rooms: five levels of each so far.
-pictures | Pictures of 1.0.19, taken 31 December.
+pictures | Pictures of 1.0.20, taken 1 January.
 code | https://github.com/Evirtual/lilac-lantern
 url | https://lilaclantern.edgarasneverdauskas.com/
 color | #9b7bff
@@ -34,6 +34,7 @@ screen | lilac-t6.jpg | What you have escaped, kind by kind.
 - **Wednesday** Everything rests, hangs or stands on something: fire irons on hooks, coats with sleeves, the CLOSED card on a nail. Every joined thing shows its joint. Opening a close-up no longer stops for a moment, and a box turns as quickly as it did before.
 - **Thursday morning** 1.0.18: the level list and the home heading fit large phone text.
 - **Thursday afternoon** 1.0.19: the star key is one piece with its star, each box's key keeps its own gold from the shelf to the lock, and the shelf's glass lies over the plate.
+- **New Year's night** 1.0.20: keys go into the lock upright and turn round their own shaft, as real ones do, and the star key slides its star into the star-shaped hole. The clock key and the music box key wind round their own shaft, and the screwdriver's blade turns in the cut of each screw. The tea caddy in the Lantern Inn has a lid hinged at the back, flush when shut, and you can see inside when it's open. On short screens the open compartment of the Post Office safe is no longer hidden behind the name of the view.
 
 ## By the numbers
 
