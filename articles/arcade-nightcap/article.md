@@ -31,6 +31,7 @@ screen | nightcap-t6.jpg | Change the table, here to emerald.
 - **Wednesday night** The table has depth: a card shoe and a discard tray, and cards and chips that travel to the bet.
 - **Thursday morning** 1.0.8 and 1.0.9: amounts show when their chips land, four hands fit in older browsers, lost insurance goes to the dealer at once, and one press is one move.
 - **Thursday evening** 1.0.10: a rounder table and slightly smaller cards. Beside the dealer, a neat pack and a loose pile lie on printed places, in place of the shoe and the tray.
+- **Friday morning** 1.0.11: the curved words on the table stay whole at every phone text size.
 
 ## By the numbers
 

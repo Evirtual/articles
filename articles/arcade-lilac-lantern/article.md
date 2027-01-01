@@ -35,6 +35,9 @@ screen | lilac-t6.jpg | What you have escaped, kind by kind.
 - **Thursday morning** 1.0.18: the level list and the home heading fit large phone text.
 - **Thursday afternoon** 1.0.19: the star key is one piece with its star, each box's key keeps its own gold from the shelf to the lock, and the shelf's glass lies over the plate.
 - **New Year's night** 1.0.20: keys go into the lock upright and turn round their own shaft, as real ones do, and the star key slides its star into the star-shaped hole. The clock key and the music box key wind round their own shaft, and the screwdriver's blade turns in the cut of each screw. The tea caddy in the Lantern Inn has a lid hinged at the back, flush when shut, and you can see inside when it's open. On short screens the open compartment of the Post Office safe is no longer hidden behind the name of the view.
+- **Friday morning** 1.0.21: level names fit at any phone text size, and on a phone on its side the Rooms picture goes on up to the top.
+- **Later that morning** 1.0.22: the note, anchor and sun keys are each one piece of gold, and the star key's star stays whole in its lock. An open drawer no longer shows through its box, and on a phone on its side the main screen's box stays clear of the words.
+- **Just before noon** 1.0.23: eight openings are hollow, with a back, sides and a floor their pieces lie on.
 
 ## By the numbers
 

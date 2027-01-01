@@ -94,6 +94,6 @@ In the first week 20 of 284 runs failed, 7%; now 9 of 82, 11%. None failed on a 
 
 ## Where it stands
 
-All seven games are live at [arcade.edgarasneverdauskas.com](https://arcade.edgarasneverdauskas.com/), versions 1.0.10 to 1.0.21. The Android downloads are test builds, in no store. Lilac Lantern still has one level of each kind to build. Each game has its own story, and the screen I watch them on has one too: [the arcade dashboard](../arcade-dashboard/).
+All seven games are live at [arcade.edgarasneverdauskas.com](https://arcade.edgarasneverdauskas.com/), versions 1.0.11 to 1.0.23. The Android downloads are test builds, in no store. Lilac Lantern still has one level of each kind to build. Each game has its own story, and the screen I watch them on has one too: [the arcade dashboard](../arcade-dashboard/).
 
 *Play them at [arcade.edgarasneverdauskas.com](https://arcade.edgarasneverdauskas.com/). The code is on GitHub at [github.com/Evirtual](https://github.com/Evirtual). Built with Claude Code, Claude Opus 5.5 and Claude Opus 5.6.*

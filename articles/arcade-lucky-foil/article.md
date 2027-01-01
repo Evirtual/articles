@@ -6,7 +6,7 @@
 name | Lucky Foil
 kind | Scratch tickets
 about | 1.0.11 when counted, 31 December. Six scratch tickets, each with an exact prize table you can read.
-pictures | Pictures of 1.0.12, taken 31 December.
+pictures | Pictures of 1.0.14, taken 1 January.
 code | https://github.com/Evirtual/lucky-foil
 url | https://luckyfoil.edgarasneverdauskas.com/
 color | #25b3a2
@@ -32,6 +32,8 @@ screen | lucky-t6.jpg | The rules: the result is set when you buy.
 - **Wednesday night** 1.0.10: real scratching, the six tickets on a rack as in a shop, and wins told in order.
 - **Thursday morning** 1.0.11 after a second look: small faults in words, messages, keys and sound.
 - **Thursday afternoon** 1.0.12: the shelves are gone again, and the tickets float in a grid.
+- **Friday morning** 1.0.13: the win sound starts the moment the last spot is uncovered. It had come 1.3 to 1.8 seconds late.
+- **Friday afternoon** 1.0.14: an ordinary win plays the bright three-note chime from Nightcap.
 
 ## By the numbers
 
