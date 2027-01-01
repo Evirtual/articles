@@ -138,12 +138,12 @@ const ALL_ARTICLES = [
     // listed with the main story since 26 December 2026
     published: '26 December 2026',
     // dated versions, as arcade-week: a game whose first version is in editions/26-december has both
-    // Lilac Lantern, Lucky Foil and Nightcap got new versions on 1 January, and their stories were refined
+    // Lilac Lantern, Lucky Foil and Nightcap got new versions on 1 January, Velvet River on 2 January, and their stories were refined
     // that day (the newest version keeps its id, so links written before still work)
     ...(fs.existsSync(path.join(here, 'articles', `arcade-${game}`, 'editions', '26-december')) ? {
-      updated: JAN1.includes(game) ? '1 January 2027' : '31 December 2026',
+      updated: game === 'velvet-river' ? '2 January 2027' : JAN1.includes(game) ? '1 January 2027' : '31 December 2026',
       editions: [
-        { id: '31-december', label: JAN1.includes(game) ? '1 January' : '31 December', sub: 'refined', current: true },
+        { id: '31-december', label: game === 'velvet-river' ? '2 January' : JAN1.includes(game) ? '1 January' : '31 December', sub: 'refined', current: true },
         { id: '26-december', label: '26 December', sub: 'built', dir: 'editions/26-december' },
       ],
       // for search engines: plainly what it is, a free browser game, its kind and its name
