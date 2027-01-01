@@ -30,7 +30,8 @@ screen | velvet-t6.jpg | Table themes, card backs and colours.
 - **Monday** Label text sits in the middle at any phone text size.
 - **Wednesday** Higher blinds are announced with the next deal, never over open cards. In the evening the table came alive: real chips, cards from the dealer, players who come and go, and every bet beside its own player.
 - **Thursday morning** 1.0.12: nothing gives the last hand away before the cards, and the game never starts on an empty table.
-- **Early Saturday** 1.0.13: cards appear in their places, with no pile, and folded cards sink behind the name box and turn pale. Each bet lies in front of its player with the amount under the chips, in the same places in all three kinds of game, and the pot's chips sit on its label. Fold, Check, Call, Bet and Raise show in the player's box for about a second and a half. Held sideways, on small phones and on tablets everything has its own room. Sit & Go and tournaments use whole chips, cash games steps of 0.05, and a second line under the title says what you play. A tournament hand decided by the blinds alone now ends the tournament and pays the prize.
+- **Early Saturday** 1.0.13: cards appear in their places, with no pile, and folded cards sink behind the name box and turn pale. Each bet lies in front of its player with the amount under the chips, in the same places in all three kinds of game, and the pot's chips sit on its label. Fold, Check, Call, Bet and Raise show in the player's box for about a second and a half. Held sideways, on small phones and on tablets everything has its own room. Sit & Go and tournaments use whole chips, cash games steps of 0.05, and a second line under the title says what you play.
+- **Also in 1.0.13** A Sit & Go or tournament whose last hand was decided by the blinds alone could stay unfinished and pay no prize. Now it ends and pays, and saved games stuck like that are put right when they open.
 
 ## By the numbers
 
